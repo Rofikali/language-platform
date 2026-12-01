@@ -1,7 +1,7 @@
-import {MAX_WAV_BYTES,MAX_SECONDS,RATE} from './audio-wav.js';
+import {MAX_WAV_BYTES,MAX_SECONDS,RATE,SOURCE_RATES} from './audio-wav.js';
 const TIMEOUT_MS=10000;
 export function validAudioResult(r){
- if(!r||r.sampleRate!==RATE||!['WebAssembly','JavaScript'].includes(r.backend)||![r.durationSeconds,r.rms,r.peak].every(Number.isFinite))return false;
+ if(!r||r.sampleRate!==RATE||!SOURCE_RATES.includes(r.sourceRate)||!['WebAssembly','JavaScript'].includes(r.backend)||![r.durationSeconds,r.rms,r.peak].every(Number.isFinite))return false;
  const samples=r.durationSeconds*RATE;
  return samples>=1&&samples<=MAX_SECONDS*RATE&&Math.abs(samples-Math.round(samples))<1e-7&&r.rms>=0&&r.peak>=0&&r.peak<=1&&r.rms<=r.peak+1e-12;
 }
@@ -27,8 +27,8 @@ export function createAudioController({makeWorker,onState,schedule=setTimeout,un
    w.onmessage=event=>{
     if(job!==j)return;
     const r=event.data?.result;
-    if(event.data?.ok!==true||!validAudioResult(r)){release(j,'Unsupported or invalid WAV. Use 16 kHz PCM16, mono or stereo, up to 30 seconds.');return;}
-    release(j,r.backend+' · '+r.sampleRate+' Hz · '+r.durationSeconds.toFixed(3)+' s · RMS '+r.rms.toFixed(4)+' · peak '+r.peak.toFixed(4));
+    if(event.data?.ok!==true||!validAudioResult(r)){release(j,'Unsupported or invalid WAV. Use supported-rate PCM16, mono or stereo, up to 30 seconds and 2 MiB.');return;}
+    release(j,r.backend+' · '+r.sampleRate+' Hz · '+r.durationSeconds.toFixed(3)+' s · RMS '+r.rms.toFixed(4)+' · peak '+r.peak.toFixed(4)+(r.sourceRate!==RATE?' · resampled from '+r.sourceRate+' Hz':''));
    };
    w.onerror=()=>release(j,'Local worker failed; no audio was submitted.');
    w.onmessageerror=()=>release(j,'Invalid local worker response.');

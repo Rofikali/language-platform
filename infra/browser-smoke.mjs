@@ -60,11 +60,15 @@ try{
  await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('Unsupported or invalid WAV')"),'invalid WAV UI refusal');
  await evaluate("(()=>{const input=document.querySelector('#audio-file');const d=new DataTransfer();d.items.add(window.lpGoodFile);delete window.lpGoodFile;input.files=d.files;input.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
  await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'valid WAV recovery');
+ // Real offline conversion from a common recording rate (48 kHz) to 16 kHz.
+ await evaluate("(()=>{const b=new ArrayBuffer(1004),v=new DataView(b);for(const [p,t] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<4;i++)v.setUint8(p+i,t.charCodeAt(i));v.setUint32(4,996,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,48000,true);v.setUint32(28,96000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,960,true);for(let i=44;i<1004;i+=2)v.setInt16(i,8192,true);const d=new DataTransfer();d.items.add(new File([b],'48khz.wav'));const el=document.querySelector('#audio-file');el.files=d.files;el.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
+ await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('resampled from 48000 Hz')"),'offline 48 kHz resampling');
+ assert.match(await evaluate("document.querySelector('#audio-status').textContent"),/WebAssembly · 16000 Hz · 0\.010 s · RMS 0\.2500 · peak 0\.2500/);
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
