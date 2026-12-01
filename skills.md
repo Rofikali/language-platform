@@ -13,3 +13,5 @@
 - Workspace: grouped repertoire, native IME guard, explicit Roman candidate acceptance, bounded TXT import and browser print. `pnpm bench:wasm` measures scalar PCM RMS (Node-only, fixed 64 KiB memory, includes copy/validation). Use research/speech/metrics.mjs for bounded WER/CER fixtures. Synthetic checks are not ASR or mobile validation.
 
 - Release evidence: `pnpm test:http` for actual HTTP status/headers and denial checks; `pnpm release:prepare` for exact Git-blob staging, SHA-256 manifest and fresh temp directory. No Cloudflare credential or publication action; inspect evidence and retain noindex until launch approval. Update allowlist intentionally in any static asset PR.
+
+- Offline: service worker module, manifest, static allowlist, same-origin GET/no query, versioned shell cache, no document/audio caching. Test activation, cache update, offline reopen and removal on real browsers. Model intake: verify exact card/license, immutable artifact hash, tensor signature, tokenizer, runtime, distribution and consented evaluation.
