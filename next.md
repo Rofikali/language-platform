@@ -1,10 +1,11 @@
 # Roadmap and next decision
 
-Repository initialized. This foundation change proposes the experimental character palette, native typing, selection-aware insertion, grapheme deletion, copy/TXT export, local-only speech adapter, tests and policies. Browser, real microphone, remote CI and publication evidence must be recorded separately.
+Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static CI run 46621320401 succeeded. Browser, microphone and publication evidence remain pending. This change proposes pinned pnpm and a free local WASM evaluation policy; verify new revision separately.
 
 | Order | Work | Exit evidence |
 |---|---|---|
-| 0 | Foundation PR and static CI | Remote commit, green check, branch protection review |
+| 0 | pnpm migration and WASM architecture | Frozen lockfile, pinned version, exact remote CI, review branch protection |
+| 0A | WASM research spike (parallel with language work) | JS baseline, reproducible candidate, license, bounds, timing and memory measurements; no production header relaxation |
 | 1 | Assamese keyboard review | Native speaker review, approved repertoire, InScript/phonetic mapping and mixed-script fixtures |
 | 2 | Speech feasibility (parallel priority) | Actual recordings, WER/CER, latency, local privacy, model rights |
 | 3 | Accessible mobile MVP | Android/desktop keyboard, IME, copy/export and failure tests |

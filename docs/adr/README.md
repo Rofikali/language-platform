@@ -10,3 +10,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0006 Hosting](0006-hosting.md)
 - [0007 Business](0007-business.md)
 - [0008 Data](0008-data.md)
+
+- [0009 pnpm and selective WASM](0009-pnpm-wasm.md)

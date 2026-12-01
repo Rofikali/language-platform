@@ -11,4 +11,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm test
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable pnpm
+          test "$(pnpm --version)" = "10.32.0"
+      - name: Frozen dependency resolution
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - name: Verify lockfile unchanged
+        run: git diff --exit-code -- pnpm-lock.yaml

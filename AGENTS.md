@@ -7,3 +7,6 @@ The owner's phrase **go ahead** (case insensitive) means continue the highest-pr
 
 ## Review lenses
 L1 correctness; L2 implementation/tests; L3 module quality; L4 architecture/integration; L5 strategy; L6 research/reliability; L7 lifecycle governance. CA financial controls; MBA positioning; management milestones/risks; CISSP threat/privacy; CCIE DNS/TLS/cache; Linux/SRE reproducibility/resources/rollback; Assamese linguistic review for grammar, orthography, morphology, pronunciation, dialect fairness. These are review perspectives, not actual credentialed signoffs. Obtain qualified independent review where required.
+
+## Package manager and WASM policy
+Use pinned pnpm only for dependency management and scripts; no npm, npx, yarn or alternate lockfiles. Corepack is a permitted bootstrap, never disable integrity verification. Require frozen lockfile, no lifecycle scripts by default and review all dependencies. Prefer licensed local WebAssembly for measurable compute workloads; use JS/browser APIs for DOM, input and accessibility. Evaluate reusable WASM libraries first; write C/Rust modules only with scoped evidence. No unconditional native/server CI. Preserve existing strict CSP until reviewed WASM integration warrants narrowly scoped changes. No paid inference or external fallback. See ADR-0009 and docs/architecture/wasm.md.
