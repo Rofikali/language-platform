@@ -13,3 +13,6 @@ Use pinned pnpm only for dependency management and scripts; no npm, npx, yarn or
 
 ## Workspace research boundary
 Grouped palette and limited Roman suggestions are not approved InScript/phonetic IMEs. Never auto-replace unknown text or interrupt IME composition. Imports bounded, strict UTF-8, replace only with consent. Keep research WASM and speech evaluation outside public/ until browser, linguistic, security and license evidence. Report synthetic benchmark separately from real speech and mobile performance. See ADR-0010.
+
+## Release candidate control
+Run HTTP smoke and review-only candidate generation on the exact committed revision. Stage only explicitly allowlisted regular Git blobs; reject unknown assets and dirty worktrees. Keep manifest separate from upload assets. Candidate creation is not owner deployment approval, licensing clearance or device validation. Do not upload until release gates pass. See ADR-0011.
