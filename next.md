@@ -1,18 +1,18 @@
 # Roadmap and next decision
 
-Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static CI run 46621320401 succeeded. Browser, microphone and publication evidence remain pending. PR #2 merged at 74808fb14d64617e46e1dff0ea905bc907d57e20; static-ci 46622382625 passed. This batch implements grouped palette, limited Roman suggestions, TXT import/print, IME protection, WASM RMS and speech scoring. PR #3 merged e4c8d33e33e7d315ced0df3b09f9ed58f7c3cde9; static-ci 46623674718 passed 15 tests and synthetic WASM benchmark. This batch adds HTTP smoke and review-only static staging; verify exact revision CI. PR #4 merged d26e14a9957d28cd5c0eb45150eb52b61b9f2605; CI 46624111978 passed HTTP and candidate checks. PR #5 merged a5dbfa7fa19f70d4cc2b57ed961bb851bd0b85a2; CI 46625017036 passed. This batch adds Chromium integration and pinned advertised model metadata/local hash checker. Verify exact revision CI. Browser evidence remains pending.
+Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static CI run 46621320401 succeeded. Browser, microphone and publication evidence remain pending. PR #2 merged at 74808fb14d64617e46e1dff0ea905bc907d57e20; static-ci 46622382625 passed. This batch implements grouped palette, limited Roman suggestions, TXT import/print, IME protection, WASM RMS and speech scoring. PR #3 merged e4c8d33e33e7d315ced0df3b09f9ed58f7c3cde9; static-ci 46623674718 passed 15 tests and synthetic WASM benchmark. This batch adds HTTP smoke and review-only static staging; verify exact revision CI. PR #4 merged d26e14a9957d28cd5c0eb45150eb52b61b9f2605; CI 46624111978 passed HTTP and candidate checks. PR #5 merged a5dbfa7fa19f70d4cc2b57ed961bb851bd0b85a2; CI 46625017036 passed. PR #6 merged c4909030705b4f2a5b318efa92ae3cd35d2b96a1; CI 46625517656 passed 20 tests and real Chromium offline smoke. This batch adds bounded research inference adapters and descriptor-based artifact verification; exact revision CI pending. Physical browser and model evidence remain pending.
 
 | Order | Work | Exit evidence |
 |---|---|---|
 | 0 | Offline shell verification | Exact CI, Chromium activation/offline/removal, update/rollback and Android evidence |
-| 0D | Model intake | Immutable revisions, hashes, rights and ONNX signatures; see docs/language/model-candidates.md |
+| 0D | Model intake and runtime integration | Verify weights/config/vocab, license, ONNX signatures, pinned local ONNX Runtime Web and real inference; see docs/language/inference-integration.md |
 | 0C | Browser and linguistic verification | Real device browser, IME, print, privacy, native review |
 | 0B | WASM research decision | Synthetic RMS measurements; device/worker evidence before runtime adoption |
 | 0A | WASM research spike (parallel with language work) | JS baseline, reproducible candidate, license, bounds, timing and memory measurements; no production header relaxation |
 | 1 | Assamese keyboard review | Native speaker review, approved repertoire, InScript/phonetic mapping and mixed-script fixtures |
 | 2 | Speech feasibility (parallel priority) | Actual recordings, WER/CER, latency, local privacy, model rights |
 | 3 | Accessible mobile MVP | Android/desktop keyboard, IME, copy/export and failure tests |
-| 4 | Full transliteration | Limited explicit candidate list implemented; licensed data/model and reviewed examples still required |
+| 4 | Full transliteration | Greedy adapter and synthetic tests added; real model, worker, ranked candidates and native reviewed examples required |
 | 5 | Private preview/release assessment | Security, rights, cost, language, accessibility and owner approval |
 | 6 | Cloudflare Free publication | Exact revision, HTTPS/headers, no paid resources, public smoke and rollback |
 | 7 | Free expansion | Templates, PDF/DOCX, OCR, audio transcription, subtitles, dictionary |

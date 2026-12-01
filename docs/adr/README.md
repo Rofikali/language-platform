@@ -20,3 +20,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0012 Opt-in offline shell](0012-offline-shell.md)
 
 - [0013 Browser verification and model artifact intake](0013-browser-model-intake.md)
+
+- [0014 Inference contracts and local audio](0014-inference-contracts.md)

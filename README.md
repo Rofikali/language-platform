@@ -21,3 +21,6 @@ Explicit opt-in service worker caches allowlisted application assets only; remov
 
 ## Browser verification and model intake
 `pnpm test:browser` requires installed Chromium-compatible Google Chrome (override CHROME_BIN); uses isolated temporary profile and synthetic text, verifies online typing and offline cache behavior. Not a physical device/microphone test. `pnpm model:verify <candidate-id> <local-model-path>` checks a manually supplied model against advertised upstream hash, without downloading. Research only; no inference or distribution.
+
+## Language inference research
+Original IndicXlit greedy decoder adapter for documented encoder/decoder contracts, bounded CTC collapse and 16 kHz PCM16 WAV parsing are in research/ with synthetic contract tests. The adapter accepts injected local runtime sessions; no real ONNX weights or runtime dependency, and no model inference/accuracy claim. See [ADR-0014](docs/adr/0014-inference-contracts.md) and [integration protocol](docs/language/inference-integration.md).

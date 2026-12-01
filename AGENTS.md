@@ -22,3 +22,6 @@ ADR-0012 permits only explicitly opted-in shell caching, same-origin static requ
 
 ## Browser and artifact evidence
 Run browser smoke in isolated loopback CI with synthetic text only, no credentials or remote sites. It uses hosted Chrome; sandbox bypass is limited to disposable CI tests, never recommended for end users. Record browser version and exact result. Model metadata pin is not proof of artifact verification; stream-hash local model files, reject bounds and mismatch, keep weights outside public/ and no network downloads in CI.
+
+## Inference research boundary
+Use original bounded adapters and injected sessions; validate actual ONNX signatures and full tokenizer/config provenance before a runtime integration. Reject unknown source characters, invalid/nonfinite tensors, nonterminating decodes and unsupported audio, never silently drop input. Release research tensors; cancellation is cooperative between calls, use a worker for real hard cancellation. No public assets or CSP change in ADR-0014. Record independently measured hashes and actual runtime evidence separately from synthetic tests.

@@ -13,3 +13,5 @@ References: https://pnpm.io/installation ; https://developer.mozilla.org/en-US/d
 research/wasm/audio-energy.mjs emits original scalar WASM, one fixed 64 KiB page, max 16384 finite normalized Float32 samples; JS oracle and little-endian copy. `pnpm bench:wasm` reports cold compile, p50/p95 including validation and copy, runtime and CPU. Timing descriptive; correctness gated. Research outside public/, CSP unchanged. Device, worker and real workload evidence required before adoption.
 
 Offline shell is separate from runtime WASM. No WASM compilation permission or model cache added. Model candidate register is docs/language/model-candidates.md.
+
+ADR-0014 adds JS orchestration and preprocessing contract research outside public/; ONNX Runtime Web WASM remains the planned local inference provider. Do not claim actual neural inference based on injected synthetic sessions. Verify all model and runtime artifacts, tensor contracts, worker lifecycle and mobile resource evidence before browser integration.
