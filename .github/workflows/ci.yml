@@ -18,7 +18,11 @@ jobs:
       - name: Frozen dependency resolution
         run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm test
+      - name: HTTP preview smoke
+        run: pnpm test:http
       - name: WASM research measurements (no performance gate)
         run: pnpm bench:wasm
+      - name: Build review-only static candidate
+        run: pnpm release:prepare
       - name: Verify lockfile unchanged
         run: git diff --exit-code -- pnpm-lock.yaml

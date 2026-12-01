@@ -7,7 +7,9 @@
     "test": "node --test tests/*.test.js && node infra/check.mjs",
     "check": "node infra/check.mjs",
     "dev": "node infra/serve.mjs",
-    "bench:wasm": "node research/wasm/benchmark.mjs"
+    "bench:wasm": "node research/wasm/benchmark.mjs",
+    "test:http": "node infra/http-smoke.mjs",
+    "release:prepare": "node infra/release-candidate.mjs"
   },
   "engines": {
     "node": ">=22",

@@ -11,3 +11,5 @@
 - WASM: compare JS reference with scalar WASM and optional SIMD/WebGPU; use worker isolation, bounded memory and buffers, no private data network access, license/provenance and same-origin asset integrity. Evaluate ONNX Runtime Web, local audio DSP, OCR, document codecs and shaping. Benchmark realistic workloads and low-end Android before selecting a backend; preserve JS manual typing fallback. See docs/architecture/wasm.md.
 
 - Workspace: grouped repertoire, native IME guard, explicit Roman candidate acceptance, bounded TXT import and browser print. `pnpm bench:wasm` measures scalar PCM RMS (Node-only, fixed 64 KiB memory, includes copy/validation). Use research/speech/metrics.mjs for bounded WER/CER fixtures. Synthetic checks are not ASR or mobile validation.
+
+- Release evidence: `pnpm test:http` for actual HTTP status/headers and denial checks; `pnpm release:prepare` for exact Git-blob staging, SHA-256 manifest and fresh temp directory. No Cloudflare credential or publication action; inspect evidence and retain noindex until launch approval. Update allowlist intentionally in any static asset PR.

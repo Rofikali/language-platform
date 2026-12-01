@@ -14,3 +14,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0009 pnpm and selective WASM](0009-pnpm-wasm.md)
 
 - [0010 Workspace and isolated research](0010-workspace.md)
+
+- [0011 Static candidate and HTTP verification](0011-candidate.md)
