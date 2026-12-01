@@ -24,3 +24,6 @@ Explicit opt-in service worker caches allowlisted application assets only; remov
 
 ## Language inference research
 Original IndicXlit greedy decoder adapter for documented encoder/decoder contracts, bounded CTC collapse and 16 kHz PCM16 WAV parsing are in research/ with synthetic contract tests. The adapter accepts injected local runtime sessions; no real ONNX weights or runtime dependency, and no model inference/accuracy claim. See [ADR-0014](docs/adr/0014-inference-contracts.md) and [integration protocol](docs/language/inference-integration.md).
+
+## Local WAV audio check
+Choose a 16 kHz PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analyze in a disposable module worker. Actual scalar WASM RMS with equivalent JS fallback; peak and duration, not transcription or audio-quality certification. No upload or autosave. Offline shell includes code only. ADR-0015 documents scoped wasm-unsafe-eval permission; browser test exercises real WASM offline.

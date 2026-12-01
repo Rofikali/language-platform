@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const allowed=['_headers','app.js','documents.js','icon.svg','index.html','keyboard.js','manifest.webmanifest','offline-policy.js','offline.js','speech.js','style.css','sw.js','text.js'];
+const allowed=['_headers','app.js','audio-analysis.js','audio-energy.js','audio-ui.js','audio-wav.js','audio-worker.js','documents.js','icon.svg','index.html','keyboard.js','manifest.webmanifest','offline-policy.js','offline.js','speech.js','style.css','sw.js','text.js'];
 const git=(args,options={})=>execFileSync('git',args,{maxBuffer:26*1024*1024,...options});
 const sha=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 assert.match(sha,/^[a-f0-9]{40}$/);

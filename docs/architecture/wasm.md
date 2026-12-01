@@ -15,3 +15,5 @@ research/wasm/audio-energy.mjs emits original scalar WASM, one fixed 64 KiB page
 Offline shell is separate from runtime WASM. No WASM compilation permission or model cache added. Model candidate register is docs/language/model-candidates.md.
 
 ADR-0014 adds JS orchestration and preprocessing contract research outside public/; ONNX Runtime Web WASM remains the planned local inference provider. Do not claim actual neural inference based on injected synthetic sessions. Verify all model and runtime artifacts, tensor contracts, worker lifecycle and mobile resource evidence before browser integration.
+
+ADR-0015 supersedes the prior no-runtime-WASM statement only for the original scalar audio RMS kernel, now shared in public/audio-energy.js. Research benchmark re-exports the exact runtime implementation. Disposable module worker parses bounded PCM16 WAV and computes weighted RMS/peak, with explicit JS fallback and actual backend display. Scoped wasm-unsafe-eval permitted, no general unsafe-eval. Model inference and model distribution still excluded. Actual browser/physical device evidence recorded separately.

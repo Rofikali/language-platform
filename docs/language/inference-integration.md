@@ -10,3 +10,5 @@ AAII describes raw audio frontend and CTC. Strict WAV parser accepts only PCM16 
 2. Select and pin local ONNX Runtime Web and matching WASM files; use WASM CPU, no CDN or paid API. Verify actual local sessions, operator support, peak memory and latency.
 3. Integrate worker with bounded queue, abort, explicit activation, manual fallback, no external requests; review CSP narrowly and model distribution limits (speech file exceeds single Pages asset limit).
 4. Native-speaker linguistic and physical low-end Android testing, independent validation of privacy, performance and cost; reviewed release candidate and owner approval.
+
+Runtime audio preflight (ADR-0015) shares the original bounded PCM16 parser and scalar RMS kernel in a worker. Signal level is diagnostic only, not transcription. Registry DNS and pinned config access failed in the review environment; do not guess config or lockfile. Actual ONNX inference remains pending.

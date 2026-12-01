@@ -22,3 +22,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0013 Browser verification and model artifact intake](0013-browser-model-intake.md)
 
 - [0014 Inference contracts and local audio](0014-inference-contracts.md)
+
+- [0015 Runtime WASM audio preflight](0015-audio-preflight.md)

@@ -25,3 +25,6 @@ Run browser smoke in isolated loopback CI with synthetic text only, no credentia
 
 ## Inference research boundary
 Use original bounded adapters and injected sessions; validate actual ONNX signatures and full tokenizer/config provenance before a runtime integration. Reject unknown source characters, invalid/nonfinite tensors, nonterminating decodes and unsupported audio, never silently drop input. Release research tensors; cancellation is cooperative between calls, use a worker for real hard cancellation. No public assets or CSP change in ADR-0014. Record independently measured hashes and actual runtime evidence separately from synthetic tests.
+
+## Runtime WASM audio scope
+ADR-0015 approves only original bounded audio RMS/peak preflight in a disposable worker. Keep code local, no audio cache/storage/network requests, no remote speech fallback, no general unsafe-eval. Bump shell cache for any public change, synchronize HTTP and candidate allowlists, verify actual browser WASM offline. Model integration still separately gated; no paid service or production authorization.

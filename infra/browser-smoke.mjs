@@ -43,11 +43,15 @@ try{
  await send('Page.reload',{ignoreCache:false});
  await until(()=>evaluate("!navigator.onLine&&!!document.querySelector('#keyboard button')&&document.querySelector('#editor').value===''"),'offline reload');
  assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
+ // Exercise actual WAV UI and WASM worker while offline using synthetic PCM samples.
+ await evaluate("(()=>{const b=new ArrayBuffer(48),v=new DataView(b);for(const [p,t] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<4;i++)v.setUint8(p+i,t.charCodeAt(i));v.setUint32(4,40,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,4,true);v.setInt16(44,-16384,true);v.setInt16(46,16384,true);const d=new DataTransfer();d.items.add(new File([b],'fixture.wav',{type:'audio/wav'}));const el=document.querySelector('#audio-file');el.files=d.files;el.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
+ await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'offline WASM audio UI');
+ assert.match(await evaluate("document.querySelector('#audio-status').textContent"),/RMS 0\.5000 · peak 0\.5000/);
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
