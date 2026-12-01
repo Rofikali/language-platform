@@ -20,6 +20,8 @@ jobs:
       - run: pnpm test
       - name: HTTP preview smoke
         run: pnpm test:http
+      - name: Chromium browser smoke (synthetic data only)
+        run: pnpm test:browser
       - name: WASM research measurements (no performance gate)
         run: pnpm bench:wasm
       - name: Build review-only static candidate

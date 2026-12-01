@@ -1,0 +1,55 @@
+// Real headless Chromium integration; no user speech or private data.
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import assert from 'node:assert/strict';
+import {SHELL,CACHE_NAME} from '../public/offline-policy.js';
+const chrome=process.env.CHROME_BIN||'google-chrome';
+console.log(execFileSync(chrome,['--version'],{encoding:'utf8'}).trim());
+const profile=await mkdtemp(join(tmpdir(),'lp-chrome-'));
+let server,browser,ws;const pending=new Map();let sequence=0;
+async function until(fn,label,timeout=20000){const end=Date.now()+timeout;let last;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch(e){last=e;}await delay(100);}throw Error(label+' timed out'+(last?': '+last.message:''));}
+function send(method,params={}){return new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+try{
+ server=spawn(process.execPath,['infra/serve.mjs'],{env:{...process.env,PREVIEW_PORT:'0'},stdio:['ignore','pipe','inherit']});let output='';server.stdout.on('data',c=>{output+=c;});const origin=await until(()=>output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],'HTTP preview startup');
+ // CI uses an isolated ephemeral browser profile with synthetic data and loopback only.
+ // No-sandbox is permitted here for hosted runner compatibility, not in users' browsers.
+ browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});browser.on('error',e=>console.error(e.message));
+ const port=await until(async()=>{const p=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];return /^\d+$/.test(p)?p:null;},'Chrome debug startup');
+ const target=await until(async()=>{const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return targets.find(t=>t.type==='page'&&t.webSocketDebuggerUrl)?.webSocketDebuggerUrl;},'Chrome target');
+ ws=new WebSocket(target);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP socket failed')),{once:true});});
+ const exceptions=[];const requests=[];
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);else if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
+ await until(()=>evaluate("!!document.querySelector('#keyboard button')"),'keyboard startup');
+ assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
+ assert.equal(await evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),true,'no implicit worker');
+ assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
+ assert.equal(await evaluate("(()=>{const r=document.querySelector('#roman');r.value='moi';r.dispatchEvent(new Event('input'));document.querySelector('#use-candidate').click();return document.querySelector('#editor').value})()"),'অমই');
+ assert.equal(await evaluate("(()=>{const e=document.querySelector('#editor');e.focus();e.setSelectionRange(0,e.value.length);document.querySelector('#backspace').click();return e.value})()"),'');
+ assert.equal(await evaluate("(()=>{const l=document.querySelector('#language');l.value='en-IN';l.dispatchEvent(new Event('change'));document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'q');
+ assert.equal(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.focus();return e.value})()"),'');
+ await send('Input.insertText',{text:'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া'});
+ assert.equal(await evaluate("document.querySelector('#editor').value"),'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া');
+ await evaluate("document.querySelector('#enable-offline').click()");
+ await until(()=>evaluate("!!navigator.serviceWorker.controller"),'offline worker activation');
+ const cached=await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");return (await c.keys()).map(r=>new URL(r.url).pathname).sort()})()");
+ assert.deepEqual(cached,[...SHELL].sort());
+ assert.equal(await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");for(const r of await c.keys())if((await (await c.match(r)).text()).includes('PRIVATE_SYNTHETIC_FIXTURE_76A'))return false;return true})()"),true,'document not in cached assets');
+ await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+ await send('Page.reload',{ignoreCache:false});
+ await until(()=>evaluate("!navigator.onLine&&!!document.querySelector('#keyboard button')&&document.querySelector('#editor').value===''"),'offline reload');
+ assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
+ await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+ await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
+ await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
+ assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+}finally{
+ if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
+ for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
+ await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100});
+}
