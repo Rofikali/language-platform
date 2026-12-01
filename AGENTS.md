@@ -31,3 +31,6 @@ ADR-0015 approves only original bounded audio RMS/peak preflight in a disposable
 
 ## IMGENGINE Free engineering adoption (ADR-0016)
 Read docs/engineering/principles.md, hld-lld.md, algorithms.md, verification.md and docs/releases/free/evidence-matrix.md. Apply KISS/DRY/YAGNI/SOLID proportionately; justify patterns, structures, complexity, math units/precision, ownership and limits. One active milestone, same-PR remediation, CI-first concise exact evidence, postmerge main verification, no arbitrary PR quota or automatic status fabrication. Static registry is explicit and security-sensitive; preserve independent tests, no wildcard admission. No unrelated native/API/Pro tests, no paid infrastructure, no publication without separate owner approval. Do not copy IMGENGINE private/account data or unrelated contracts.
+
+## Resource lifecycle (ADR-0017)
+Do not release an admission slot until noninterruptible file reads settle. Audio controller owns one job, worker and timer, detaches callbacks on release, validates worker results and rejects late publication; UI only observes state. Text import independently single flight. Do not claim termination proves immediate memory reclamation or global memory bounds. Verify cancellation, stale results, bounds and recovery, including offline browser regression. No generic scheduler until needed.

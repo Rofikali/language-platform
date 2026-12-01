@@ -30,3 +30,6 @@ Choose a 16 kHz PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analy
 
 ## Engineering constitution (IMGENGINE Free adaptation)
 [KISS, DRY, YAGNI, SOLID, patterns and review](docs/engineering/principles.md) · [HLD/LLD](docs/engineering/hld-lld.md) · [DSA and mathematics](docs/engineering/algorithms.md) · [CI-first](docs/engineering/verification.md) · [Free release gates](docs/releases/free/evidence-matrix.md). Static registry is one explicit source for HTTP/cache/candidate contracts; no backend, paid scope or unrelated native CI. ADR-0016 records adoption boundaries.
+
+## Resource lifecycle
+The audio controller admits one local read or worker at a time; a cancelled noninterruptible read drains before another can start. Worker termination, timer cleanup and validated result publication are explicit. Text imports have their own single-read admission. See ADR-0017 and HLD/LLD; no whole-browser memory or speech-accuracy claim.

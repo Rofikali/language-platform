@@ -4,7 +4,7 @@ import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {localRecognition} from './speech.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
-let recognition=null,epoch=0,composition=false,documentRevision=0;
+let recognition=null,epoch=0,composition=false,documentRevision=0,importPending=false;
 function count(){const m=textMetrics(editor.value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
 function apply(result){documentRevision++;editor.value=result.text;editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
 function insert(text){if(composition){status.textContent='Finish composing first.';return;}apply(insertText(editor.value,editor.selectionStart,editor.selectionEnd,text));}
@@ -20,10 +20,11 @@ $('roman').addEventListener('input',()=>{proposed=suggestion($('roman').value);$
 $('use-candidate').onclick=()=>{if(proposed)insert(proposed);};
 $('import').addEventListener('change',async()=>{
  const input=$('import'),file=input.files?.[0];input.value='';if(!file)return;
+ if(importPending){status.textContent='Wait for the current text file read to finish.';return;}
  if(composition){status.textContent='Finish composing before opening a file.';return;}
  if(file.size>MAX_TEXT_BYTES){status.textContent='File exceeds 1 MiB.';return;}
- const rev=documentRevision;
- try{const value=decodeText(new Uint8Array(await file.arrayBuffer()));if(composition||rev!==documentRevision){status.textContent='Document changed while reading; open the file again.';return;}if(editor.value&&!confirm('Replace the current document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:value,cursor:0});status.textContent='Opened local UTF-8 text.';}catch{status.textContent='Unable to open this file as UTF-8 text.';}
+ const rev=documentRevision;importPending=true;input.disabled=true;
+ try{const bytes=await file.arrayBuffer();if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==file.size)throw new Error('Invalid file size');const value=decodeText(new Uint8Array(bytes));if(composition||rev!==documentRevision){status.textContent='Document changed while reading; open the file again.';return;}if(editor.value&&!confirm('Replace the current document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:value,cursor:0});status.textContent='Opened local UTF-8 text.';}catch{if(rev===documentRevision)status.textContent='Unable to open this file as UTF-8 text.';}finally{importPending=false;input.disabled=false;}
 });
 $('print').onclick=()=>{if(composition)return;$('print-document').textContent=editor.value;window.print();};
 window.addEventListener('afterprint',()=>{$('print-document').textContent='';});
@@ -40,4 +41,4 @@ start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composi
  }catch(e){if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
-window.addEventListener('pagehide',cancel);render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();});render();count();

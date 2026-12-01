@@ -26,3 +26,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0015 Runtime WASM audio preflight](0015-audio-preflight.md)
 
 - [0016 IMGENGINE Free engineering adoption](0016-imgengine-free-adoption.md)
+
+- [0017 Single-flight resource lifecycle](0017-resource-lifecycle.md)
