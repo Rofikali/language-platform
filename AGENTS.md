@@ -43,3 +43,6 @@ Keep all actual model/runtime inputs outside repository. Require exact registere
 
 ## Bounded audio conversion (ADR-0020)
 Diagnostic WAV input may opt into the explicit supported-rate set and resample to 16 kHz mono in the existing worker. Preserve strict 16 kHz research parser default, 2 MiB input and 30 s duration, normalized finite PCM, bounded phase table and output. Resampling is JS, RMS may use WASM. Do not claim microphone support, speech accuracy, real device latency or full frequency-response validation.
+
+## Text fidelity (ADR-0021)
+Validate DOM UTF-16 ranges; never split valid surrogate pairs in custom edits. Preserve intentional partial combining-mark selection (no automatic normalization); grapheme backspace when Segmenter exists, complete code-point fallback otherwise. Document UTF-8 BOM removal and CRLF/CR-to-LF import transformation. Native beforeprint snapshots displayed text only using textContent; cleanup afterprint/pagehide, never inject HTML. Synthetic browser print events/CSS are not physical print or generated PDF evidence.

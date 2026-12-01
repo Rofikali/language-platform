@@ -32,6 +32,21 @@ try{
  assert.equal(await evaluate("(()=>{const e=document.querySelector('#editor');e.focus();e.setSelectionRange(0,e.value.length);document.querySelector('#backspace').click();return e.value})()"),'');
  assert.equal(await evaluate("(()=>{const l=document.querySelector('#language');l.value='en-IN';l.dispatchEvent(new Event('change'));document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'q');
  assert.equal(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.focus();return e.value})()"),'');
+ // Programmatic UTF-16 boundary and native print snapshot lifecycle (synthetic event).
+ assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='a😀b';e.dispatchEvent(new Event('input'));e.focus();e.setSelectionRange(2,2);document.querySelector('#space').click();return {text:e.value,caret:e.selectionStart}})()"),{text:'a😀 b',caret:4});
+ assert.equal(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='aকিb';e.dispatchEvent(new Event('input'));e.setSelectionRange(2,2);document.querySelector('#backspace').click();return e.value})()"),'ab');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='ৰৱ <sample>';e.dispatchEvent(new Event('input'));window.dispatchEvent(new Event('beforeprint'))})()");
+ assert.equal(await evaluate("document.querySelector('#print-document').textContent"),'ৰৱ <sample>');
+ assert.equal(await evaluate("document.querySelector('#print-document').childElementCount"),0);
+ await send('Emulation.setEmulatedMedia',{media:'print'});
+ assert.equal(await evaluate("getComputedStyle(document.querySelector('#print-document')).display"),'block');
+ await send('Emulation.setEmulatedMedia',{media:''});
+ await evaluate("window.dispatchEvent(new Event('afterprint'))");
+ assert.equal(await evaluate("document.querySelector('#print-document').textContent"),'');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));const input=document.querySelector('#import'),d=new DataTransfer();d.items.add(new File([new TextEncoder().encode(String.fromCharCode(65279)+'ৰৱ'+String.fromCharCode(13,10)+'কি'+String.fromCharCode(13)+'😀')],'fixture.txt'));input.files=d.files;input.dispatchEvent(new Event('change'))})()");
+ await until(()=>evaluate("document.querySelector('#status').textContent==='Opened local UTF-8 text.'"),'UTF-8 editor import');
+ assert.equal(await evaluate("document.querySelector('#editor').value"),'ৰৱ\nকি\n😀');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.focus()})()");
  await send('Input.insertText',{text:'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া'});
  assert.equal(await evaluate("document.querySelector('#editor').value"),'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া');
  await evaluate("document.querySelector('#enable-offline').click()");
@@ -68,7 +83,7 @@ try{
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}

@@ -26,8 +26,11 @@ $('import').addEventListener('change',async()=>{
  const rev=documentRevision;importPending=true;input.disabled=true;
  try{const bytes=await file.arrayBuffer();if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==file.size)throw new Error('Invalid file size');const value=decodeText(new Uint8Array(bytes));if(composition||rev!==documentRevision){status.textContent='Document changed while reading; open the file again.';return;}if(editor.value&&!confirm('Replace the current document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:value,cursor:0});status.textContent='Opened local UTF-8 text.';}catch{if(rev===documentRevision)status.textContent='Unable to open this file as UTF-8 text.';}finally{importPending=false;input.disabled=false;}
 });
-$('print').onclick=()=>{if(composition)return;$('print-document').textContent=editor.value;window.print();};
-window.addEventListener('afterprint',()=>{$('print-document').textContent='';});
+function preparePrint(){const snapshot=$('print-document');snapshot.lang=editor.lang;snapshot.textContent=editor.value;}
+function clearPrint(){$('print-document').textContent='';}
+$('print').onclick=()=>{if(composition)return;preparePrint();try{window.print();}catch{clearPrint();status.textContent='Printing unavailable.';}};
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',clearPrint);
 start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composing first.';return;}
  const token=++epoch;start.disabled=true;stop.disabled=false;speechStatus.textContent='Checking local speech availability…';
  try{
@@ -41,4 +44,4 @@ start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composi
  }catch(e){if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();});render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();});render();count();
