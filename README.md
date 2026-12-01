@@ -45,3 +45,6 @@ One `go ahead` means complete as much useful, serially verified engineering work
 
 ## Audio sample-rate conversion
 Local WAV check accepts PCM16 mono/stereo at 8/16/22.05/24/32/44.1/48 kHz within 30 s and 2 MiB. Bounded polyphase windowed-sinc JS conversion to 16 kHz mono precedes RMS (WASM or JS). Signal levels are post-conversion, not ASR. ADR-0020; physical-device and speech quality evaluation remain pending.
+
+## Text and print fidelity
+Custom keyboard edits use validated UTF-16 ranges; collapsed carets inside a surrogate pair snap after it, selected split pairs expand to whole pairs. Backspace uses grapheme segmentation where available, code-point fallback otherwise. Strict UTF-8 import removes a leading BOM and converts CRLF/CR to LF (not byte-identical import/export); no Unicode normalization or script substitution. Browser native beforeprint and explicit print button snapshot displayed text as textContent, with afterprint/pagehide cleanup. Actual physical printing, OS IME and native linguistic review remain separate. ADR-0021.
