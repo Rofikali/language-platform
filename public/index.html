@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="as">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="অসমীয়া আৰু ইংৰাজী লিখাৰ বাবে এটা বিনামূলীয়া পৰীক্ষামূলক সঁজুলি। Free Assamese and English typing prototype.">
+<meta name="robots" content="noindex,nofollow"><title>অসমীয়া | Language Platform — Prototype</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body><main>
+<header><p class="eyebrow" lang="en">LANGUAGE PLATFORM · DEVELOPMENT PROTOTYPE</p><h1>অসমীয়া লিখন</h1><p lang="en">Assamese-first writing workspace · free · no account</p></header>
+<section aria-labelledby="editor-heading"><h2 id="editor-heading">লিখনী <span lang="en">/ Editor</span></h2>
+<label for="language" lang="en">Keyboard and speech language</label><select id="language"><option value="as-IN">অসমীয়া</option><option value="en-IN">English</option></select>
+<label for="editor" lang="en">Document text</label><textarea id="editor" lang="as" rows="9" spellcheck="false" autocomplete="off" placeholder="ইয়াত লিখক…"></textarea>
+<div class="toolbar"><button id="copy" type="button">Copy</button><button id="download" type="button">Download TXT</button><button id="clear" type="button">Clear</button><span id="count" lang="en">0 code points</span></div></section>
+<section aria-labelledby="keyboard-heading"><h2 id="keyboard-heading">কীবৰ্ড <span lang="en">/ Keyboard</span></h2><p lang="en">Character palette (experimental, not an approved InScript or phonetic layout). Physical typing uses your installed device keyboard.</p><div id="keyboard" class="keyboard" role="group" aria-label="Character keys"></div><div class="toolbar"><button id="space" type="button">Space</button><button id="backspace" type="button">Backspace</button><button id="newline" type="button">Enter</button></div></section>
+<section aria-labelledby="speech-heading" lang="en"><h2 id="speech-heading">On-device speech experiment</h2><p>Only starts if the browser reports an installed local recognition pack. No remote speech fallback; Assamese availability is not guaranteed. Review all recognition results.</p><div class="toolbar"><button id="start" type="button">Start local speech</button><button id="stop" type="button" disabled>Stop</button></div><p id="speech-status" role="status">Not recording.</p></section>
+<p id="status" role="status" lang="en"></p><footer lang="en">Prototype. No document autosave, analytics or ads. Text is held in this tab; exported copies and clipboard content are controlled by your device. Hosting may process ordinary request metadata. Language quality and release approval are pending.</footer>
+</main></body></html>

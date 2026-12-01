@@ -1,0 +1,2 @@
+# System architecture and boundaries
+GitHub source and static CI -> reviewed Cloudflare Pages assets -> browser. UI owns DOM, speech adapter checks local capability, pure text module owns insertion/deletion and repertoire. No backend or cross-device sync. Development HTTP server binds loopback only. Future separate adapters for transliteration, speech models, workers, export and storage. Do not add native C/Rust/WASM until justified by benchmark and accepted ADR. Keep private content out of telemetry and isolate future third-party content.

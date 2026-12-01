@@ -1,0 +1,2 @@
+# ADR-0006 — Static delivery
+Decision: GitHub PR CI and Cloudflare Pages Free, manually reviewed Direct Upload initially. Alternative: automatic production Git integration (deferred). No Functions, Workers, databases, paid resources or secrets in frontend. Validate current plan limits, output directory public/, DNS/TLS, headers, exact commit, rollback and owner release decision. Noindex is not access control.
