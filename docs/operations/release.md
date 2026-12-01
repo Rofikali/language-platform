@@ -8,3 +8,5 @@ Candidate preparation: on clean exact checkout run pnpm test, pnpm test:http, pn
 Offline shell now includes service worker and manifest; confirm module-worker MIME, CSP, cache version, browser activation/update/offline/removal and rollback before launch. No model assets in candidate. Review ADR-0012.
 
 ADR-0015 adds five explicit local audio JS assets and scoped wasm-unsafe-eval. Verify exact public asset manifest, offline browser WASM, cancellation, mobile resource use, cache version and CSP. No model weights or user audio included. Candidate still review-only.
+
+ADR-0020 adds one explicit local audio resampling JS asset; shell v6, unchanged CSP, no model assets. Verify candidate inventory and offline worker conversion/cancellation. No hosting authorization.

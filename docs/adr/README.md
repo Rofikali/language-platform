@@ -32,3 +32,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0018 Numerical and recovery evidence](0018-math-recovery.md)
 
 - [0019 Verified local IndicXlit intake](0019-local-xlit-intake.md)
+
+- [0020 Bounded audio resampling and maximum-progress continuation](0020-audio-resampling.md)

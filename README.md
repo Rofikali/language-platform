@@ -39,3 +39,9 @@ The audio controller admits one local read or worker at a time; a cancelled noni
 
 ## Verified local IndicXlit intake (research)
 The local-only harness checks the five-file bundle, hashes exact model buffers, validates codec and session names, then uses an operator-reviewed external pinned ONNX Runtime Web to run fixed words. See [research handoff](docs/language/xlit-local-research.md). Actual upstream weights/runtime have not been retrieved or executed; CI uses synthetic injected sessions only. No public asset or dependency change.
+
+## Maximum-progress manual workflow
+One `go ahead` means complete as much useful, serially verified engineering work as possible during that session, including synchronized docs. Continue to independent unblocked tasks after verified milestones; stop at real evidence, permission, resource or session limits. No automatic recurring schedule or release authorization.
+
+## Audio sample-rate conversion
+Local WAV check accepts PCM16 mono/stereo at 8/16/22.05/24/32/44.1/48 kHz within 30 s and 2 MiB. Bounded polyphase windowed-sinc JS conversion to 16 kHz mono precedes RMS (WASM or JS). Signal levels are post-conversion, not ASR. ADR-0020; physical-device and speech quality evaluation remain pending.

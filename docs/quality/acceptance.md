@@ -6,3 +6,5 @@ Offline browser gates: activation, offline reload, cache update while old tab op
 Audio preflight acceptance: known synthetic WAV RMS/peak and JS/WASM equivalence across block boundaries, reject bad format and excessive duration, browser offline worker actual WASM, no cache of audio, cancel and timeout tests on physical devices. No speech recognition accuracy implied.
 
 ADR-0018 adds independent numerical oracles and actual browser UI recovery with deliberately delayed synthetic file read, then real offline WASM retry and malformed-file refusal. Keep physical OS/device cancellation, memory and native linguistic validation separate.
+
+ADR-0020 sample-rate acceptance: supported-rate PCM16 only, preserve strict 16 kHz research default, 2 MiB/30 s caps, reject malformed/rate/length/finite violations, DC and known sine/alias suppression tests, actual browser offline 48 kHz conversion plus WASM RMS, previous cancellation/recovery regression. Physical device and full frequency response remain pending.
