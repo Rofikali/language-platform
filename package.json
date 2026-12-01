@@ -1,0 +1,1 @@
+{"name":"language-platform","version":"0.0.1","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js && node infra/check.mjs","check":"node infra/check.mjs"},"engines":{"node":">=22"}}

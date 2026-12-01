@@ -1,0 +1,12 @@
+# Architecture decision register
+
+Record decisions with context, alternatives, consequences and validation. Supersede rather than silently rewrite.
+
+- [0001 Static](0001-static.md)
+- [0002 Language](0002-language.md)
+- [0003 Speech](0003-speech.md)
+- [0004 Keyboard](0004-keyboard.md)
+- [0005 Models](0005-models.md)
+- [0006 Hosting](0006-hosting.md)
+- [0007 Business](0007-business.md)
+- [0008 Data](0008-data.md)

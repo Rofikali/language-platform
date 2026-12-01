@@ -1,0 +1,2 @@
+# ADR-0003 — Speech privacy
+Decision: experimental local-only browser adapter, fail closed if installed on-device pack unavailable. No network fallback, automatic download or recording on load. Alternatives: provider API (rejected initially), independently bundled model (research). Consequence: speech may be unavailable even on supported browsers. Validate real devices, microphone state, network inspection and accuracy before public claims.
