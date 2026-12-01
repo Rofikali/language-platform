@@ -17,3 +17,5 @@
 - Offline: service worker module, manifest, static allowlist, same-origin GET/no query, versioned shell cache, no document/audio caching. Test activation, cache update, offline reopen and removal on real browsers. Model intake: verify exact card/license, immutable artifact hash, tensor signature, tokenizer, runtime, distribution and consented evaluation.
 
 - Browser integration: `pnpm test:browser` drives installed Chrome via Node WebSocket/CDP, ephemeral loopback and synthetic data. Validate service worker and cache removal; still require Android, IME, print and microphone tests. `pnpm model:verify` uses a local file and pinned advertised SHA-256; no download or production approval.
+
+- Inference contracts: IndicXlit encoder/decoder autoregression with int64 token tensors, bounded greedy decoding and explicit EOS; CTC repeat collapse and blank separation; bounded strict PCM16 WAV parser. Inject sessions for synthetic fixtures. Test tensor disposal, malformed inputs and cancellation. Artifact verifier uses Linux descriptor-based no-follow read and bounds. See ADR-0014 and docs/language/inference-integration.md.

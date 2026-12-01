@@ -10,3 +10,5 @@ PR #3: head 7cffc5b34971d49a36f9920a3adccbc82018f049; static-ci run 46623674718 
 PR #4: CI 46624111978 succeeded for 9776e754faf6cd597d29cb60248af1955bc57098; merged d26e14a9957d28cd5c0eb45150eb52b61b9f2605. HTTP smoke and review-only staging passed; no browser proof. Offline/model intake batch requires new CI and real browser evidence. No model weights or production deployment.
 
 PR #5: exact head a9844dd6817561e0ac22c4bbff2f5c1e17ae8212 CI 46625017036 passed static, HTTP, WASM and review-only staging; merged a5dbfa7fa19f70d4cc2b57ed961bb851bd0b85a2. Browser integration and local model verification change pending exact CI. Advertised hashes are not downloaded file measurements.
+
+PR #6: CI 46625517656 passed 20/20 tests, 13 assets, HTTP, Chromium 158.0.8127.36 typing, offline activation/reload/removal, synthetic cache privacy and no external page HTTP requests, WASM research and candidate staging; merged c4909030705b4f2a5b318efa92ae3cd35d2b96a1. Candidate hash 8f76ee75f166951d668537a61524ac6353a5814e54decc9870d088cd609cdf3a (PR CI revision only). ADR-0014 research requires separate CI; no real model, mobile, microphone or production proof.
