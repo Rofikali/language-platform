@@ -16,3 +16,6 @@ Grouped palette and limited Roman suggestions are not approved InScript/phonetic
 
 ## Release candidate control
 Run HTTP smoke and review-only candidate generation on the exact committed revision. Stage only explicitly allowlisted regular Git blobs; reject unknown assets and dirty worktrees. Keep manifest separate from upload assets. Candidate creation is not owner deployment approval, licensing clearance or device validation. Do not upload until release gates pass. See ADR-0011.
+
+## Offline and model gates
+ADR-0012 permits only explicitly opted-in shell caching, same-origin static requests and scoped cache removal. Bump CACHE_NAME on every shell content change; verify cache migration/rollback and no user document caching. No force activation. No remote inference. Model candidates require immutable revision, SHA-256, rights/attribution, runtime compatibility and real-device accuracy before adoption.

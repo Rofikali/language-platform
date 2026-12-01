@@ -15,3 +15,6 @@ Grouped Assamese/English palette, IME composition guard, explicit limited Roman-
 
 ## Review-only static candidate
 `pnpm test:http` exercises the local server's actual HTTP responses and denied nonpublic paths (not a browser test). After clean checkout and passing tests, `pnpm release:prepare` stages allowlisted committed public blobs in a fresh temporary directory and records SHA-256 per asset and manifest tree hash. The result is explicitly review-only; it is not a deployment or authorization. See release runbook and ADR-0011.
+
+## Optional offline shell
+Explicit opt-in service worker caches allowlisted application assets only; remove with the UI or browser settings. No document/audio cache or autosave. Manifest included; actual installability and offline browser behavior need validation. CSP permits same-origin connections for static caching only; no application upload path. See ADR-0012 and model candidate register.

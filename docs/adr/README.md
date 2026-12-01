@@ -16,3 +16,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0010 Workspace and isolated research](0010-workspace.md)
 
 - [0011 Static candidate and HTTP verification](0011-candidate.md)
+
+- [0012 Opt-in offline shell](0012-offline-shell.md)

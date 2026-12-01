@@ -1,10 +1,11 @@
 # Roadmap and next decision
 
-Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static CI run 46621320401 succeeded. Browser, microphone and publication evidence remain pending. PR #2 merged at 74808fb14d64617e46e1dff0ea905bc907d57e20; static-ci 46622382625 passed. This batch implements grouped palette, limited Roman suggestions, TXT import/print, IME protection, WASM RMS and speech scoring. PR #3 merged e4c8d33e33e7d315ced0df3b09f9ed58f7c3cde9; static-ci 46623674718 passed 15 tests and synthetic WASM benchmark. This batch adds HTTP smoke and review-only static staging; verify exact revision CI. Browser evidence remains pending.
+Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static CI run 46621320401 succeeded. Browser, microphone and publication evidence remain pending. PR #2 merged at 74808fb14d64617e46e1dff0ea905bc907d57e20; static-ci 46622382625 passed. This batch implements grouped palette, limited Roman suggestions, TXT import/print, IME protection, WASM RMS and speech scoring. PR #3 merged e4c8d33e33e7d315ced0df3b09f9ed58f7c3cde9; static-ci 46623674718 passed 15 tests and synthetic WASM benchmark. This batch adds HTTP smoke and review-only static staging; verify exact revision CI. PR #4 merged d26e14a9957d28cd5c0eb45150eb52b61b9f2605; CI 46624111978 passed HTTP and candidate checks. This batch adds optional offline shell and model intake; verify exact revision separately. Browser evidence remains pending.
 
 | Order | Work | Exit evidence |
 |---|---|---|
-| 0 | Candidate verification | Exact remote CI, HTTP checks, review-only manifest, branch protection review |
+| 0 | Offline shell verification | Exact CI, browser activation/offline/update/removal, candidate allowlist |
+| 0D | Model intake | Immutable revisions, hashes, rights and ONNX signatures; see docs/language/model-candidates.md |
 | 0C | Browser and linguistic verification | Real device browser, IME, print, privacy, native review |
 | 0B | WASM research decision | Synthetic RMS measurements; device/worker evidence before runtime adoption |
 | 0A | WASM research spike (parallel with language work) | JS baseline, reproducible candidate, license, bounds, timing and memory measurements; no production header relaxation |

@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const allowed=['_headers','app.js','documents.js','index.html','keyboard.js','speech.js','style.css','text.js'];
+const allowed=['_headers','app.js','documents.js','icon.svg','index.html','keyboard.js','manifest.webmanifest','offline-policy.js','offline.js','speech.js','style.css','sw.js','text.js'];
 const git=(args,options={})=>execFileSync('git',args,{maxBuffer:26*1024*1024,...options});
 const sha=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 assert.match(sha,/^[a-f0-9]{40}$/);
@@ -23,7 +23,7 @@ for(const entry of entries){
 }
 assert.deepEqual([...blobs.keys()].sort(),[...allowed].sort());
 assert.match(blobs.get('_headers').toString('utf8'),/X-Robots-Tag:\s*noindex/);
-assert.match(blobs.get('_headers').toString('utf8'),/connect-src 'none'/);
+assert.match(blobs.get('_headers').toString('utf8'),/connect-src 'self'/);
 assert.match(blobs.get('index.html').toString('utf8'),/content="noindex,nofollow"/);
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const assets=allowed.map(path=>({path,bytes:blobs.get(path).length,sha256:sha256(blobs.get(path))}));
