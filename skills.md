@@ -6,3 +6,6 @@
 - Security/SRE: least privilege CI, immutable action revisions, CSP, headers, asset limits, network inspection, browser matrix, rollback and evidence.
 - Business/finance: zero recurring infrastructure commitment, actual cash ledger, time cost, demand interviews, sponsorship research only; no payments or ads in initial build.
 - Continuation: "go ahead" invokes AGENTS.md and next.md. Read current state first, verify exact revision, sync all four root documents, do not claim a green check before confirmation.
+
+- Toolchain: Node 22 + pinned pnpm 10.32.0 via Corepack; frozen lockfile, ignore scripts, use `pnpm test` and `pnpm dev`. No npm/npx/yarn commands.
+- WASM: compare JS reference with scalar WASM and optional SIMD/WebGPU; use worker isolation, bounded memory and buffers, no private data network access, license/provenance and same-origin asset integrity. Evaluate ONNX Runtime Web, local audio DSP, OCR, document codecs and shaping. Benchmark realistic workloads and low-end Android before selecting a backend; preserve JS manual typing fallback. See docs/architecture/wasm.md.
