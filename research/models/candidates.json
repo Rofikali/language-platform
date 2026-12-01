@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "RESEARCH_METADATA_ONLY",
+  "candidates": [
+    {
+      "id": "assamese-asr",
+      "repo": "aaiiaxom/indicconformer-assamese-onnx-int8",
+      "revision": "171389d94c147c2af165ba2e34e52c1d6457e0c0",
+      "advertisedLicense": "CC-BY-4.0",
+      "artifacts": [
+        {
+          "path": "model_cpu_int8.onnx",
+          "sha256": "2357d51e3fc52757f6a4eeea9937279761b9a4aee3a015ff4e26d9c376564865",
+          "approximateMB": 199
+        }
+      ],
+      "notes": "Model card and upstream advertised pointer digest only; weights not fetched or verified."
+    },
+    {
+      "id": "assamese-xlit",
+      "repo": "aaiiaxom/indicxlit-roman-to-assamese-onnx-int8",
+      "revision": "c4065f395489f928cec58ca9a1840f68589a4b9b",
+      "advertisedLicense": "MIT",
+      "artifacts": [
+        {
+          "path": "encoder.int8.onnx",
+          "sha256": "d2e15471c23648413facbdb9540144e9e5a6483c60052e8c8890198e665312d6",
+          "approximateMB": 6.1
+        },
+        {
+          "path": "decoder.int8.onnx",
+          "sha256": "8dfcc9db399df96ebeb44dff4f676485102c18297c960805127f65945a6e5932",
+          "approximateMB": 8.3
+        }
+      ],
+      "notes": "Weights not fetched or verified; config/vocab provenance still required."
+    }
+  ]
+}

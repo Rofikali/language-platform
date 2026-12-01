@@ -19,3 +19,6 @@ Run HTTP smoke and review-only candidate generation on the exact committed revis
 
 ## Offline and model gates
 ADR-0012 permits only explicitly opted-in shell caching, same-origin static requests and scoped cache removal. Bump CACHE_NAME on every shell content change; verify cache migration/rollback and no user document caching. No force activation. No remote inference. Model candidates require immutable revision, SHA-256, rights/attribution, runtime compatibility and real-device accuracy before adoption.
+
+## Browser and artifact evidence
+Run browser smoke in isolated loopback CI with synthetic text only, no credentials or remote sites. It uses hosted Chrome; sandbox bypass is limited to disposable CI tests, never recommended for end users. Record browser version and exact result. Model metadata pin is not proof of artifact verification; stream-hash local model files, reject bounds and mismatch, keep weights outside public/ and no network downloads in CI.

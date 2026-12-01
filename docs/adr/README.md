@@ -18,3 +18,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0011 Static candidate and HTTP verification](0011-candidate.md)
 
 - [0012 Opt-in offline shell](0012-offline-shell.md)
+
+- [0013 Browser verification and model artifact intake](0013-browser-model-intake.md)

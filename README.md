@@ -18,3 +18,6 @@ Grouped Assamese/English palette, IME composition guard, explicit limited Roman-
 
 ## Optional offline shell
 Explicit opt-in service worker caches allowlisted application assets only; remove with the UI or browser settings. No document/audio cache or autosave. Manifest included; actual installability and offline browser behavior need validation. CSP permits same-origin connections for static caching only; no application upload path. See ADR-0012 and model candidate register.
+
+## Browser verification and model intake
+`pnpm test:browser` requires installed Chromium-compatible Google Chrome (override CHROME_BIN); uses isolated temporary profile and synthetic text, verifies online typing and offline cache behavior. Not a physical device/microphone test. `pnpm model:verify <candidate-id> <local-model-path>` checks a manually supplied model against advertised upstream hash, without downloading. Research only; no inference or distribution.

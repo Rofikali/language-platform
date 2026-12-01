@@ -15,3 +15,5 @@
 - Release evidence: `pnpm test:http` for actual HTTP status/headers and denial checks; `pnpm release:prepare` for exact Git-blob staging, SHA-256 manifest and fresh temp directory. No Cloudflare credential or publication action; inspect evidence and retain noindex until launch approval. Update allowlist intentionally in any static asset PR.
 
 - Offline: service worker module, manifest, static allowlist, same-origin GET/no query, versioned shell cache, no document/audio caching. Test activation, cache update, offline reopen and removal on real browsers. Model intake: verify exact card/license, immutable artifact hash, tensor signature, tokenizer, runtime, distribution and consented evaluation.
+
+- Browser integration: `pnpm test:browser` drives installed Chrome via Node WebSocket/CDP, ephemeral loopback and synthetic data. Validate service worker and cache removal; still require Android, IME, print and microphone tests. `pnpm model:verify` uses a local file and pinned advertised SHA-256; no download or production approval.

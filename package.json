@@ -9,7 +9,9 @@
     "dev": "node infra/serve.mjs",
     "bench:wasm": "node research/wasm/benchmark.mjs",
     "test:http": "node infra/http-smoke.mjs",
-    "release:prepare": "node infra/release-candidate.mjs"
+    "release:prepare": "node infra/release-candidate.mjs",
+    "test:browser": "node infra/browser-smoke.mjs",
+    "model:verify": "node research/models/verify-artifact.mjs"
   },
   "engines": {
     "node": ">=22",
