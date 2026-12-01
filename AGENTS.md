@@ -46,3 +46,6 @@ Diagnostic WAV input may opt into the explicit supported-rate set and resample t
 
 ## Text fidelity (ADR-0021)
 Validate DOM UTF-16 ranges; never split valid surrogate pairs in custom edits. Preserve intentional partial combining-mark selection (no automatic normalization); grapheme backspace when Segmenter exists, complete code-point fallback otherwise. Document UTF-8 BOM removal and CRLF/CR-to-LF import transformation. Native beforeprint snapshots displayed text only using textContent; cleanup afterprint/pagehide, never inject HTML. Synthetic browser print events/CSS are not physical print or generated PDF evidence.
+
+## Microphone experiment (ADR-0022)
+Only explicit user gesture requests getUserMedia. One per-page lease shared with browser speech; pending permission holds lease until settlement, active capture stops tracks and closes context before releasing; speech releases on end or failed startup. No force permission, recording persistence, export, remote upload or ASR claim. Five-second bounded AudioWorklet PCM16, silent output, existing WAV analysis worker. Fake-device Chromium tests only; physical permission/device evidence separate. Preserve CSP and same-origin shell.

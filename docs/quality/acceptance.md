@@ -8,3 +8,5 @@ Audio preflight acceptance: known synthetic WAV RMS/peak and JS/WASM equivalence
 ADR-0018 adds independent numerical oracles and actual browser UI recovery with deliberately delayed synthetic file read, then real offline WASM retry and malformed-file refusal. Keep physical OS/device cancellation, memory and native linguistic validation separate.
 
 ADR-0020 sample-rate acceptance: supported-rate PCM16 only, preserve strict 16 kHz research default, 2 MiB/30 s caps, reject malformed/rate/length/finite violations, DC and known sine/alias suppression tests, actual browser offline 48 kHz conversion plus WASM RMS, previous cancellation/recovery regression. Physical device and full frequency response remain pending.
+
+ADR-0022: deterministic lease, PCM writer, denied/pending permission, cancellation, stale result, track/context cleanup tests; actual headless Chromium fake microphone via getUserMedia/AudioWorklet and offline WASM analysis, synthetic track end assertion. Fake browser permission acceptance is not physical consent/device evidence; real Android and desktop permission refusal/cancel, visibility, latency, audio quality and privacy remain required.

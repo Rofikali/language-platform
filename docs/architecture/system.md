@@ -6,3 +6,5 @@ Optional opt-in service worker caches only explicit static paths, with versioned
 Local audio preflight: file picker -> bounded ArrayBuffer transfer -> disposable same-origin module worker -> PCM16 parser -> WASM RMS or JS fallback -> descriptive result. No ASR, storage or upload. See ADR-0015.
 
 ADR-0020: optional supported-rate PCM16 decode/downmix -> bounded 64-tap JS polyphase resampler -> 16 kHz mono -> existing WASM/JS RMS. Original rate labelled in result. Same disposable worker and single-flight ownership; no microphone or ASR.
+
+ADR-0022: explicitly admitted getUserMedia -> AudioContext mono AudioWorklet -> bounded PCM16 -> in-memory WAV -> existing single-flight analysis worker. Shared page microphone lease with browser speech. Silent output, no persisted audio, no upload or ASR. Track stop and context cleanup precede analysis handoff.

@@ -16,3 +16,5 @@ Runtime audio preflight (ADR-0015) shares the original bounded PCM16 parser and 
 ADR-0019 adds local external-directory verified bundle and single-thread WASM research runner; five-file manifest, exact registered weight hashes and reviewed metadata hashes. No production integration or real execution evidence. See xlit-local-research.md.
 
 ADR-0020 adds diagnostic resampling for common WAV rates to 16 kHz mono, independent of blocked ONNX intake. Strict speech parser default remains 16 kHz; before ASR integration confirm model preprocessing, audio quality, microphone capture and native WER/CER. Local DNS failures and inaccessible pinned config remain; no unverified artifacts adopted.
+
+ADR-0022 local microphone signal experiment captures bounded mono PCM16 via AudioWorklet, hands in-memory WAV to existing diagnostic resampling and RMS worker. This is not model inference or transcription; physical device, model-specific front end and native linguistic evaluation still pending. No changes to pinned model intake gate.

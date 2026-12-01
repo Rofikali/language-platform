@@ -34,3 +34,5 @@
 - Audio conversion: supported PCM16 rates, exact rational phase, 64-tap Blackman-windowed sinc, 16 kHz output, normalized finite bounds, explicit clamping and rounded output count. Test DC, pass/stop tones, duration, malformed input and real offline browser. JS conversion; WASM RMS only. ADR-0020.
 
 - Text fidelity: validate UTF-16 indices, snap collapsed pair-interior carets after pair, expand split selections to complete surrogate pairs, Segmenter grapheme backspace and O(1) code-point fallback index lookup. Strict UTF-8 import, leading BOM removal, CRLF/CR-to-LF, no NFC/NFD. Test exhaustive short ranges and actual DOM, print snapshot textContent/event cleanup and print CSS. ADR-0021.
+
+- Local microphone: acquire page lease, explicit getUserMedia, supported-rate AudioContext, bounded silent AudioWorklet, PCM16 WAV in memory, stop tracks/disconnect/close before handoff to existing single-flight worker. Cancellation while permission pending drains late stream; no new admission. Test fake sessions and Chromium fake device, never real private audio in CI. ADR-0022.

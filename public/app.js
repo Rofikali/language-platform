@@ -2,6 +2,7 @@ import {insertText,deletePrevious} from './text.js';
 import {keyGroups,suggestion} from './keyboard.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {localRecognition} from './speech.js';
+import {microphoneLock} from './microphone-lock.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
 let recognition=null,epoch=0,composition=false,documentRevision=0,importPending=false;
@@ -32,16 +33,18 @@ $('print').onclick=()=>{if(composition)return;preparePrint();try{window.print();
 window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',clearPrint);
 start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composing first.';return;}
+ const release= microphoneLock.acquire();
+ if(!release){speechStatus.textContent='Microphone already in use or stopping.';return;}
  const token=++epoch;start.disabled=true;stop.disabled=false;speechStatus.textContent='Checking local speech availability…';
  try{
   const r=await localRecognition(window.SpeechRecognition||window.webkitSpeechRecognition,language.value);
-  if(token!==epoch)return;recognition=r;
+  if(token!==epoch){release();return;}recognition=r;
   r.onstart=()=>{if(token===epoch)speechStatus.textContent='Recording locally…';};
   r.onresult=e=>{if(token!==epoch)return;for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){if(composition){cancel();speechStatus.textContent='Speech stopped during manual composition.';return;}insert(e.results[i][0].transcript);}}};
   r.onerror=e=>{if(token!==epoch)return;cancel();speechStatus.textContent='Speech stopped: '+e.error+'. Manual typing remains available.';};
-  r.onend=()=>{if(token!==epoch)return;recognition=null;start.disabled=false;stop.disabled=true;speechStatus.textContent='Not recording. Review transcription.';};
+  r.onend=()=>{release();if(token!==epoch)return;recognition=null;start.disabled=false;stop.disabled=true;speechStatus.textContent='Not recording. Review transcription.';};
   r.start();
- }catch(e){if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
+ }catch(e){release();if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
 window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();});render();count();
