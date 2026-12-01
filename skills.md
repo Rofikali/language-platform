@@ -23,3 +23,5 @@
 - Browser WASM: local PCM16 WAV check in disposable module worker, transferable ArrayBuffer, 30 s/2 MiB caps, 64 KiB fixed WASM memory per block, weighted RMS and peak, cancellation/timeout by termination. Native JS fallback. Test offline WASM in Chromium and verify same-origin asset allowlists; no audio retention claim beyond application behavior.
 
 - IMGENGINE Free adaptation: review principles/HLD/LLD/DSA math register and CI-first policy; formulate hypothesis, invariant, complexity, ownership, bounds, security, cost and rollback. Use immutable registry for shared asset contract, tests for exact inventory and explicit exclusions. Review actual PR/head/main evidence, only concise failed-step excerpts. Independent Free release matrix; no automatic release.
+
+- Single-flight lifecycle: inject worker/timer/observer; idle -> reading -> running -> idle, or reading -> draining -> idle on cancel/timeout. Own job identity, detach handlers/terminate/clear timer; validate finite output and bounds, transfer once. Test deferred promises and stale callbacks. Keep text import read slot through finally. ADR-0017.

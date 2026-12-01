@@ -4,6 +4,7 @@ export const ASSETS=Object.freeze([
  ['_headers',null,false],
  ['app.js',JS,true],
  ['audio-analysis.js',JS,true],
+ ['audio-controller.js',JS,true],
  ['audio-energy.js',JS,true],
  ['audio-ui.js',JS,true],
  ['audio-wav.js',JS,true],
