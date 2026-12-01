@@ -34,3 +34,6 @@ Read docs/engineering/principles.md, hld-lld.md, algorithms.md, verification.md 
 
 ## Resource lifecycle (ADR-0017)
 Do not release an admission slot until noninterruptible file reads settle. Audio controller owns one job, worker and timer, detaches callbacks on release, validates worker results and rejects late publication; UI only observes state. Text import independently single flight. Do not claim termination proves immediate memory reclamation or global memory bounds. Verify cancellation, stale results, bounds and recovery, including offline browser regression. No generic scheduler until needed.
+
+## Mathematical and recovery evidence
+Use independent numerical or algorithmic oracles, deterministic edge cases and bounded exhaustive/property-style tests before accepting compute changes. Distinguish mock delayed file reads from actual worker execution and physical OS/device evidence. No changing acceptance tolerance to hide a failure. See docs/engineering/algorithms.md and ADR-0018.
