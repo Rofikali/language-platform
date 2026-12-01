@@ -11,7 +11,7 @@ WebAssembly is preferred for suitable measured compute workloads, not DOM or sim
 Read [AGENTS.md](AGENTS.md), [skills.md](skills.md), [next.md](next.md), [architecture](docs/architecture/system.md), [ADR index](docs/adr/README.md), [Assamese requirements](docs/language/assamese.md), [security](docs/security/threat-model.md), [business](docs/business/strategy.md), [quality](docs/quality/acceptance.md), [rights](docs/licensing/register.md), [release](docs/operations/release.md). No production deployment until release gates are met. Public source visibility is not a grant of third-party rights or deployment approval.
 
 ## Expanded workspace prototype
-Grouped Assamese/English palette, IME composition guard, explicit limited Roman-word suggestions, bounded local UTF-8 TXT import, text counts and browser Print/Save PDF. No dedicated PDF engine, DOCX/OCR or independent ASR model. `pnpm bench:wasm` runs scalar PCM RMS research outside public/; no runtime WASM or speed claim. See [ADR-0010](docs/adr/0010-workspace.md) and [speech evaluation](docs/language/speech-evaluation.md).
+Grouped Assamese/English palette, IME composition guard, explicit limited Roman-word suggestions, bounded local UTF-8 TXT import, text counts and browser Print/Save PDF. No dedicated PDF engine, DOCX/OCR or independent ASR model. `pnpm bench:wasm` benchmarks the shared scalar PCM RMS kernel in Node; runtime WAV WASM is implemented, no general speed claim. See [ADR-0010](docs/adr/0010-workspace.md) and [speech evaluation](docs/language/speech-evaluation.md).
 
 ## Review-only static candidate
 `pnpm test:http` exercises the local server's actual HTTP responses and denied nonpublic paths (not a browser test). After clean checkout and passing tests, `pnpm release:prepare` stages allowlisted committed public blobs in a fresh temporary directory and records SHA-256 per asset and manifest tree hash. The result is explicitly review-only; it is not a deployment or authorization. See release runbook and ADR-0011.
@@ -27,3 +27,6 @@ Original IndicXlit greedy decoder adapter for documented encoder/decoder contrac
 
 ## Local WAV audio check
 Choose a 16 kHz PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analyze in a disposable module worker. Actual scalar WASM RMS with equivalent JS fallback; peak and duration, not transcription or audio-quality certification. No upload or autosave. Offline shell includes code only. ADR-0015 documents scoped wasm-unsafe-eval permission; browser test exercises real WASM offline.
+
+## Engineering constitution (IMGENGINE Free adaptation)
+[KISS, DRY, YAGNI, SOLID, patterns and review](docs/engineering/principles.md) · [HLD/LLD](docs/engineering/hld-lld.md) · [DSA and mathematics](docs/engineering/algorithms.md) · [CI-first](docs/engineering/verification.md) · [Free release gates](docs/releases/free/evidence-matrix.md). Static registry is one explicit source for HTTP/cache/candidate contracts; no backend, paid scope or unrelated native CI. ADR-0016 records adoption boundaries.
