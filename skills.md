@@ -27,3 +27,5 @@
 - Single-flight lifecycle: inject worker/timer/observer; idle -> reading -> running -> idle, or reading -> draining -> idle on cancel/timeout. Own job identity, detach handlers/terminate/clear timer; validate finite output and bounds, transfer once. Test deferred promises and stale callbacks. Keep text import read slot through finally. ADR-0017.
 
 - Numerical verification: exact PCM extrema, unequal RMS blocks, 30 s admission, malformed RIFF, independent full-matrix edit distance and exhaustive tiny CTC sequences. Browser recovery: defer a synthetic File.arrayBuffer in isolated test only, cancel via actual UI, hold slot through settlement, restore native method, actual offline WASM retry and invalid WAV recovery. No private inputs.
+
+- Local IndicXlit research: five-file manifest, exact pinned weight hashes, independently reviewed metadata hashes, bounded descriptor reads, strict codec, exact session names, single-thread WASM provider, session release. External reviewed pnpm runtime only. Run pnpm model:xlit using the local handoff; never equate mock tests or three words with accuracy.

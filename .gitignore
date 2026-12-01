@@ -3,3 +3,8 @@ node_modules/
 .DS_Store
 coverage/
 *.log
+
+# Never commit local model/runtime research artifacts.
+*.onnx
+*.onnx_data
+*.ort

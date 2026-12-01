@@ -36,3 +36,6 @@ The audio controller admits one local read or worker at a time; a cancelled noni
 
 ## Numerical and recovery verification
 `pnpm test` includes deterministic independent PCM RMS and edit-distance oracles, boundary and malformed-container checks, and exhaustive small CTC fixtures. Chromium smoke includes a deliberately deferred synthetic file read, UI cancellation, real offline WASM retry and invalid WAV recovery. No physical memory, model accuracy or native-language validation implied.
+
+## Verified local IndicXlit intake (research)
+The local-only harness checks the five-file bundle, hashes exact model buffers, validates codec and session names, then uses an operator-reviewed external pinned ONNX Runtime Web to run fixed words. See [research handoff](docs/language/xlit-local-research.md). Actual upstream weights/runtime have not been retrieved or executed; CI uses synthetic injected sessions only. No public asset or dependency change.
