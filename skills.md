@@ -9,3 +9,5 @@
 
 - Toolchain: Node 22 + pinned pnpm 10.32.0 via Corepack; frozen lockfile, ignore scripts, use `pnpm test` and `pnpm dev`. No npm/npx/yarn commands.
 - WASM: compare JS reference with scalar WASM and optional SIMD/WebGPU; use worker isolation, bounded memory and buffers, no private data network access, license/provenance and same-origin asset integrity. Evaluate ONNX Runtime Web, local audio DSP, OCR, document codecs and shaping. Benchmark realistic workloads and low-end Android before selecting a backend; preserve JS manual typing fallback. See docs/architecture/wasm.md.
+
+- Workspace: grouped repertoire, native IME guard, explicit Roman candidate acceptance, bounded TXT import and browser print. `pnpm bench:wasm` measures scalar PCM RMS (Node-only, fixed 64 KiB memory, includes copy/validation). Use research/speech/metrics.mjs for bounded WER/CER fixtures. Synthetic checks are not ASR or mobile validation.

@@ -1,0 +1,4 @@
+# ADR-0010 — Local workspace and isolated WASM research
+Decision: grouped original palette, explicit small Roman candidate table, IME guard, bounded UTF-8 TXT import and browser print. Retain JS UI. Not standard keyboard or full transliteration. Reject invalid UTF-8/oversize, require replacement confirmation. Print uses native dialog, not PDF codec.
+Research: original scalar PCM RMS WASM emitter and JS oracle outside public/, fixed memory, finite normalized input, timing includes copy and validation. Bounded whitespace WER/code-point CER scoring. No runtime WASM, model, worker or CSP changes. Alternatives: opaque model, auto-replacement and PDF/DOCX deferred.
+Validation: CI executes WASM, compares JS, tests invalid inputs and text roundtrip. Browser, language, real recordings, rights, mobile and security gates remain. Rollback revert PR; no deployed assets. No paid services.
