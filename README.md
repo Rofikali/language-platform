@@ -9,3 +9,6 @@ WebAssembly is preferred for suitable measured compute workloads, not DOM or sim
 
 ## Governance
 Read [AGENTS.md](AGENTS.md), [skills.md](skills.md), [next.md](next.md), [architecture](docs/architecture/system.md), [ADR index](docs/adr/README.md), [Assamese requirements](docs/language/assamese.md), [security](docs/security/threat-model.md), [business](docs/business/strategy.md), [quality](docs/quality/acceptance.md), [rights](docs/licensing/register.md), [release](docs/operations/release.md). No production deployment until release gates are met. Public source visibility is not a grant of third-party rights or deployment approval.
+
+## Expanded workspace prototype
+Grouped Assamese/English palette, IME composition guard, explicit limited Roman-word suggestions, bounded local UTF-8 TXT import, text counts and browser Print/Save PDF. No dedicated PDF engine, DOCX/OCR or independent ASR model. `pnpm bench:wasm` runs scalar PCM RMS research outside public/; no runtime WASM or speed claim. See [ADR-0010](docs/adr/0010-workspace.md) and [speech evaluation](docs/language/speech-evaluation.md).

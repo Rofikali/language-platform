@@ -8,3 +8,6 @@ JS UI -> capability adapter -> worker -> WASM bounded memory and optional SIMD. 
 ## Finance
 No paid APIs, GPUs, servers, model downloads charged to operator or paid compiler tools. Model distribution cost/terms and device computation are separate risks. Record all costs and rights before adoption.
 References: https://pnpm.io/installation ; https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src ; https://onnxruntime.ai/docs/tutorials/web/
+
+## First experiment
+research/wasm/audio-energy.mjs emits original scalar WASM, one fixed 64 KiB page, max 16384 finite normalized Float32 samples; JS oracle and little-endian copy. `pnpm bench:wasm` reports cold compile, p50/p95 including validation and copy, runtime and CPU. Timing descriptive; correctness gated. Research outside public/, CSP unchanged. Device, worker and real workload evidence required before adoption.

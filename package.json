@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test tests/*.test.js && node infra/check.mjs",
     "check": "node infra/check.mjs",
-    "dev": "node infra/serve.mjs"
+    "dev": "node infra/serve.mjs",
+    "bench:wasm": "node research/wasm/benchmark.mjs"
   },
   "engines": {
     "node": ">=22",

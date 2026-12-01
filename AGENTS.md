@@ -10,3 +10,6 @@ L1 correctness; L2 implementation/tests; L3 module quality; L4 architecture/inte
 
 ## Package manager and WASM policy
 Use pinned pnpm only for dependency management and scripts; no npm, npx, yarn or alternate lockfiles. Corepack is a permitted bootstrap, never disable integrity verification. Require frozen lockfile, no lifecycle scripts by default and review all dependencies. Prefer licensed local WebAssembly for measurable compute workloads; use JS/browser APIs for DOM, input and accessibility. Evaluate reusable WASM libraries first; write C/Rust modules only with scoped evidence. No unconditional native/server CI. Preserve existing strict CSP until reviewed WASM integration warrants narrowly scoped changes. No paid inference or external fallback. See ADR-0009 and docs/architecture/wasm.md.
+
+## Workspace research boundary
+Grouped palette and limited Roman suggestions are not approved InScript/phonetic IMEs. Never auto-replace unknown text or interrupt IME composition. Imports bounded, strict UTF-8, replace only with consent. Keep research WASM and speech evaluation outside public/ until browser, linguistic, security and license evidence. Report synthetic benchmark separately from real speech and mobile performance. See ADR-0010.

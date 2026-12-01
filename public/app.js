@@ -1,25 +1,39 @@
-import {layouts,insertText,deletePrevious} from './text.js';
+import {insertText,deletePrevious} from './text.js';
+import {keyGroups,suggestion} from './keyboard.js';
+import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {localRecognition} from './speech.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
-let recognition=null,epoch=0;
-function count(){ $('count').textContent=Array.from(editor.value).length+' code points'; }
-function apply(result){editor.value=result.text;editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
-function insert(text){apply(insertText(editor.value,editor.selectionStart,editor.selectionEnd,text));}
-function render(){keyboard.replaceChildren();editor.lang=language.value.split('-')[0];for(const key of layouts[language.value]){const btn=document.createElement('button');btn.type='button';btn.textContent=key;btn.lang=editor.lang;btn.addEventListener('pointerdown',e=>e.preventDefault());btn.addEventListener('click',()=>insert(key));keyboard.append(btn);}}
+let recognition=null,epoch=0,composition=false,documentRevision=0;
+function count(){const m=textMetrics(editor.value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
+function apply(result){documentRevision++;editor.value=result.text;editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
+function insert(text){if(composition){status.textContent='Finish composing first.';return;}apply(insertText(editor.value,editor.selectionStart,editor.selectionEnd,text));}
+function render(){keyboard.replaceChildren();editor.lang=language.value.split('-')[0];for(const group of keyGroups(language.value)){const field=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=group.label;legend.lang=editor.lang;field.append(legend);const row=document.createElement('div');row.className='keyboard';for(const key of group.keys){const btn=document.createElement('button');btn.type='button';btn.textContent=key;btn.lang=editor.lang;btn.addEventListener('pointerdown',e=>e.preventDefault());btn.addEventListener('click',()=>insert(key));row.append(btn);}field.append(row);keyboard.append(field);}}
 function cancel(){epoch++;const previous=recognition;recognition=null;if(previous){try{previous.abort();}catch{}}start.disabled=false;stop.disabled=true;}
-language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('input',count);
-$('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('backspace').onclick=()=>apply(deletePrevious(editor.value,editor.selectionStart,editor.selectionEnd));
-$('clear').onclick=()=>{if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
+language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('input',()=>{documentRevision++;count();});editor.addEventListener('compositionstart',()=>{composition=true;});editor.addEventListener('compositionend',()=>{composition=false;count();});
+$('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('backspace').onclick=()=>{if(!composition)apply(deletePrevious(editor.value,editor.selectionStart,editor.selectionEnd));};
+$('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='document.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-start.onclick=async()=>{
+let proposed=null;
+$('roman').addEventListener('input',()=>{proposed=suggestion($('roman').value);$('candidate').textContent=proposed||'No candidate in the small experimental list.';$('use-candidate').disabled=!proposed;});
+$('use-candidate').onclick=()=>{if(proposed)insert(proposed);};
+$('import').addEventListener('change',async()=>{
+ const input=$('import'),file=input.files?.[0];input.value='';if(!file)return;
+ if(composition){status.textContent='Finish composing before opening a file.';return;}
+ if(file.size>MAX_TEXT_BYTES){status.textContent='File exceeds 1 MiB.';return;}
+ const rev=documentRevision;
+ try{const value=decodeText(new Uint8Array(await file.arrayBuffer()));if(composition||rev!==documentRevision){status.textContent='Document changed while reading; open the file again.';return;}if(editor.value&&!confirm('Replace the current document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:value,cursor:0});status.textContent='Opened local UTF-8 text.';}catch{status.textContent='Unable to open this file as UTF-8 text.';}
+});
+$('print').onclick=()=>{if(composition)return;$('print-document').textContent=editor.value;window.print();};
+window.addEventListener('afterprint',()=>{$('print-document').textContent='';});
+start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composing first.';return;}
  const token=++epoch;start.disabled=true;stop.disabled=false;speechStatus.textContent='Checking local speech availability…';
  try{
   const r=await localRecognition(window.SpeechRecognition||window.webkitSpeechRecognition,language.value);
   if(token!==epoch)return;recognition=r;
   r.onstart=()=>{if(token===epoch)speechStatus.textContent='Recording locally…';};
-  r.onresult=e=>{if(token!==epoch)return;for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){insert(e.results[i][0].transcript);}}};
+  r.onresult=e=>{if(token!==epoch)return;for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){if(composition){cancel();speechStatus.textContent='Speech stopped during manual composition.';return;}insert(e.results[i][0].transcript);}}};
   r.onerror=e=>{if(token!==epoch)return;cancel();speechStatus.textContent='Speech stopped: '+e.error+'. Manual typing remains available.';};
   r.onend=()=>{if(token!==epoch)return;recognition=null;start.disabled=false;stop.disabled=true;speechStatus.textContent='Not recording. Review transcription.';};
   r.start();
