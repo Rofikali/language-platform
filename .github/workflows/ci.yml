@@ -28,3 +28,28 @@ jobs:
         run: pnpm release:prepare
       - name: Verify lockfile unchanged
         run: git diff --exit-code -- pnpm-lock.yaml
+
+  verify-merged-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '3cd89733db0a941b0fc16c635c56efb5f42437ac'
+          persist-credentials: false
+      - name: Assert exact merged source
+        run: test "$(git rev-parse HEAD)" = "3cd89733db0a941b0fc16c635c56efb5f42437ac" && git rev-parse HEAD && git status --porcelain
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable pnpm
+          test "$(pnpm --version)" = "10.32.0"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - run: pnpm test:http
+      - run: pnpm test:browser
+      - run: pnpm bench:wasm
+      - run: pnpm release:prepare
+      - run: git diff --exit-code -- pnpm-lock.yaml
