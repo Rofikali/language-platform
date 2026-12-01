@@ -33,3 +33,6 @@ Choose a 16 kHz PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analy
 
 ## Resource lifecycle
 The audio controller admits one local read or worker at a time; a cancelled noninterruptible read drains before another can start. Worker termination, timer cleanup and validated result publication are explicit. Text imports have their own single-read admission. See ADR-0017 and HLD/LLD; no whole-browser memory or speech-accuracy claim.
+
+## Numerical and recovery verification
+`pnpm test` includes deterministic independent PCM RMS and edit-distance oracles, boundary and malformed-container checks, and exhaustive small CTC fixtures. Chromium smoke includes a deliberately deferred synthetic file read, UI cancellation, real offline WASM retry and invalid WAV recovery. No physical memory, model accuracy or native-language validation implied.

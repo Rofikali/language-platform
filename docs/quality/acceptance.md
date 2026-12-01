@@ -4,3 +4,5 @@ Run pinned pnpm with `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm
 Offline browser gates: activation, offline reload, cache update while old tab open, removal, failed install, same-origin requests only, no document/audio storage and installability. Check cache version changes on shell updates. Verify model intake independently; static tests do not prove offline browser behavior.
 
 Audio preflight acceptance: known synthetic WAV RMS/peak and JS/WASM equivalence across block boundaries, reject bad format and excessive duration, browser offline worker actual WASM, no cache of audio, cancel and timeout tests on physical devices. No speech recognition accuracy implied.
+
+ADR-0018 adds independent numerical oracles and actual browser UI recovery with deliberately delayed synthetic file read, then real offline WASM retry and malformed-file refusal. Keep physical OS/device cancellation, memory and native linguistic validation separate.

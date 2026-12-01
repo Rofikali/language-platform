@@ -25,3 +25,5 @@
 - IMGENGINE Free adaptation: review principles/HLD/LLD/DSA math register and CI-first policy; formulate hypothesis, invariant, complexity, ownership, bounds, security, cost and rollback. Use immutable registry for shared asset contract, tests for exact inventory and explicit exclusions. Review actual PR/head/main evidence, only concise failed-step excerpts. Independent Free release matrix; no automatic release.
 
 - Single-flight lifecycle: inject worker/timer/observer; idle -> reading -> running -> idle, or reading -> draining -> idle on cancel/timeout. Own job identity, detach handlers/terminate/clear timer; validate finite output and bounds, transfer once. Test deferred promises and stale callbacks. Keep text import read slot through finally. ADR-0017.
+
+- Numerical verification: exact PCM extrema, unequal RMS blocks, 30 s admission, malformed RIFF, independent full-matrix edit distance and exhaustive tiny CTC sequences. Browser recovery: defer a synthetic File.arrayBuffer in isolated test only, cancel via actual UI, hold slot through settlement, restore native method, actual offline WASM retry and invalid WAV recovery. No private inputs.

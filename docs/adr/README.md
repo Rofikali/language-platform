@@ -28,3 +28,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0016 IMGENGINE Free engineering adoption](0016-imgengine-free-adoption.md)
 
 - [0017 Single-flight resource lifecycle](0017-resource-lifecycle.md)
+
+- [0018 Numerical and recovery evidence](0018-math-recovery.md)

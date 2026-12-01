@@ -47,11 +47,24 @@ try{
  await evaluate("(()=>{const b=new ArrayBuffer(48),v=new DataView(b);for(const [p,t] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<4;i++)v.setUint8(p+i,t.charCodeAt(i));v.setUint32(4,40,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,4,true);v.setInt16(44,-16384,true);v.setInt16(46,16384,true);const d=new DataTransfer();d.items.add(new File([b],'fixture.wav',{type:'audio/wav'}));const el=document.querySelector('#audio-file');el.files=d.files;el.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
  await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'offline WASM audio UI');
  assert.match(await evaluate("document.querySelector('#audio-status').textContent"),/RMS 0\.5000 · peak 0\.5000/);
+ // Browser UI with a deliberately deferred file read; real worker is used on retry.
+ const cancellation=await evaluate("(()=>{const input=document.querySelector('#audio-file'),run=document.querySelector('#audio-run'),cancel=document.querySelector('#audio-cancel'),file=input.files[0];let reads=0;const original=File.prototype.arrayBuffer;window.lpRestoreRead=()=>{File.prototype.arrayBuffer=original;delete window.lpRestoreRead};File.prototype.arrayBuffer=function(){if(this!==file)return original.call(this);reads++;return new Promise(resolve=>{window.lpSettleRead=async()=>{resolve(await original.call(file));delete window.lpSettleRead;};});};run.click();cancel.click();run.click();return {reads,disabled:run.disabled,draining:document.querySelector('#audio-status').textContent.includes('Waiting for file read')}})()");
+ assert.deepEqual(cancellation,{reads:1,disabled:true,draining:true});
+ await evaluate("window.lpSettleRead()");
+ await until(()=>evaluate("!document.querySelector('#audio-run').disabled&&document.querySelector('#audio-status').textContent==='Analysis cancelled.'"),'cancelled read settlement');
+ await evaluate("window.lpRestoreRead();document.querySelector('#audio-run').click()");
+ await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'real offline WASM retry');
+ assert.match(await evaluate("document.querySelector('#audio-status').textContent"),/RMS 0\.5000 · peak 0\.5000/);
+ // Malformed file must fail closed; valid file can be selected and used again.
+ await evaluate("(()=>{const input=document.querySelector('#audio-file');window.lpGoodFile=input.files[0];const d=new DataTransfer();d.items.add(new File([new Uint8Array(48)],'invalid.wav'));input.files=d.files;input.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
+ await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('Unsupported or invalid WAV')"),'invalid WAV UI refusal');
+ await evaluate("(()=>{const input=document.querySelector('#audio-file');const d=new DataTransfer();d.items.add(window.lpGoodFile);delete window.lpGoodFile;input.files=d.files;input.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
+ await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'valid WAV recovery');
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
