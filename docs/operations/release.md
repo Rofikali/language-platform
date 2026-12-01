@@ -10,3 +10,5 @@ Offline shell now includes service worker and manifest; confirm module-worker MI
 ADR-0015 adds five explicit local audio JS assets and scoped wasm-unsafe-eval. Verify exact public asset manifest, offline browser WASM, cancellation, mobile resource use, cache version and CSP. No model weights or user audio included. Candidate still review-only.
 
 ADR-0020 adds one explicit local audio resampling JS asset; shell v6, unchanged CSP, no model assets. Verify candidate inventory and offline worker conversion/cancellation. No hosting authorization.
+
+ADR-0022 adds four explicit same-origin microphone modules, shell v8, unchanged CSP and microphone=(self). Verify fake-device CI and physical permission/cleanup tests separately; no production release authorization, recording assets or model weights.

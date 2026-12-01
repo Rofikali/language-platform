@@ -36,3 +36,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0020 Bounded audio resampling and maximum-progress continuation](0020-audio-resampling.md)
 
 - [0021 Unicode editor and print fidelity](0021-text-print-fidelity.md)
+
+- [0022 Bounded local microphone signal capture](0022-microphone-capture.md)

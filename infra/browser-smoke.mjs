@@ -17,7 +17,7 @@ try{
  server=spawn(process.execPath,['infra/serve.mjs'],{env:{...process.env,PREVIEW_PORT:'0'},stdio:['ignore','pipe','inherit']});let output='';server.stdout.on('data',c=>{output+=c;});const origin=await until(()=>output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],'HTTP preview startup');
  // CI uses an isolated ephemeral browser profile with synthetic data and loopback only.
  // No-sandbox is permitted here for hosted runner compatibility, not in users' browsers.
- browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});browser.on('error',e=>console.error(e.message));
+ browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});browser.on('error',e=>console.error(e.message));
  const port=await until(async()=>{const p=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];return /^\d+$/.test(p)?p:null;},'Chrome debug startup');
  const target=await until(async()=>{const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return targets.find(t=>t.type==='page'&&t.webSocketDebuggerUrl)?.webSocketDebuggerUrl;},'Chrome target');
  ws=new WebSocket(target);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP socket failed')),{once:true});});
@@ -79,11 +79,19 @@ try{
  await evaluate("(()=>{const b=new ArrayBuffer(1004),v=new DataView(b);for(const [p,t] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<4;i++)v.setUint8(p+i,t.charCodeAt(i));v.setUint32(4,996,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,48000,true);v.setUint32(28,96000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,960,true);for(let i=44;i<1004;i+=2)v.setInt16(i,8192,true);const d=new DataTransfer();d.items.add(new File([b],'48khz.wav'));const el=document.querySelector('#audio-file');el.files=d.files;el.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
  await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('resampled from 48000 Hz')"),'offline 48 kHz resampling');
  assert.match(await evaluate("document.querySelector('#audio-status').textContent"),/WebAssembly · 16000 Hz · 0\.010 s · RMS 0\.2500 · peak 0\.2500/);
+ // Actual getUserMedia + AudioWorklet using Chromium's synthetic fake device only.
+ const gesture=await send('Runtime.evaluate',{expression:"(()=>{const media=navigator.mediaDevices,original=media.getUserMedia.bind(media);media.getUserMedia=async c=>{const stream=await original(c);window.lpSyntheticStream=stream;return stream;};document.querySelector('#mic-start').click()})()",userGesture:true,returnByValue:true});
+ assert.equal(gesture.exceptionDetails,undefined);
+ await until(()=>evaluate("document.querySelector('#mic-status').textContent.includes('Recording microphone locally')"),'fake microphone capture startup');
+ await delay(400);
+ await evaluate("document.querySelector('#mic-finish').click()");
+ await until(()=>evaluate("document.querySelector('#mic-status').textContent.includes('Captured locally')&&document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')&&!document.querySelector('#mic-start').disabled"),'fake microphone offline analysis');
+ assert.equal(await evaluate("window.lpSyntheticStream.getTracks().every(t=>t.readyState==='ended')"),true,'synthetic microphone tracks stopped');
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, removal, no external page HTTP requests. No microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, synthetic microphone AudioWorklet/track cleanup, removal, no external page HTTP requests. Fake microphone only; no physical microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}

@@ -48,3 +48,6 @@ Local WAV check accepts PCM16 mono/stereo at 8/16/22.05/24/32/44.1/48 kHz within
 
 ## Text and print fidelity
 Custom keyboard edits use validated UTF-16 ranges; collapsed carets inside a surrogate pair snap after it, selected split pairs expand to whole pairs. Backspace uses grapheme segmentation where available, code-point fallback otherwise. Strict UTF-8 import removes a leading BOM and converts CRLF/CR to LF (not byte-identical import/export); no Unicode normalization or script substitution. Browser native beforeprint and explicit print button snapshot displayed text as textContent, with afterprint/pagehide cleanup. Actual physical printing, OS IME and native linguistic review remain separate. ADR-0021.
+
+## Local microphone signal experiment
+Explicit opt-in microphone capture uses AudioWorklet with a five-second bounded mono PCM16 buffer; supported context rates only. Captured bytes feed the existing local WAV analysis worker, not ASR. No audio export, upload or persistence; stop tracks, disconnect nodes and close context on completion/cancel/hidden/pagehide. Shared per-page microphone lease with browser speech; permission requests cannot be interrupted, so admission remains held until settlement. CI uses Chromium fake device only. ADR-0022.
