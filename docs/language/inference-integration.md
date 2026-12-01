@@ -12,3 +12,5 @@ AAII describes raw audio frontend and CTC. Strict WAV parser accepts only PCM16 
 4. Native-speaker linguistic and physical low-end Android testing, independent validation of privacy, performance and cost; reviewed release candidate and owner approval.
 
 Runtime audio preflight (ADR-0015) shares the original bounded PCM16 parser and scalar RMS kernel in a worker. Signal level is diagnostic only, not transcription. Registry DNS and pinned config access failed in the review environment; do not guess config or lockfile. Actual ONNX inference remains pending.
+
+ADR-0019 adds local external-directory verified bundle and single-thread WASM research runner; five-file manifest, exact registered weight hashes and reviewed metadata hashes. No production integration or real execution evidence. See xlit-local-research.md.

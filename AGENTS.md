@@ -37,3 +37,6 @@ Do not release an admission slot until noninterruptible file reads settle. Audio
 
 ## Mathematical and recovery evidence
 Use independent numerical or algorithmic oracles, deterministic edge cases and bounded exhaustive/property-style tests before accepting compute changes. Distinguish mock delayed file reads from actual worker execution and physical OS/device evidence. No changing acceptance tolerance to hide a failure. See docs/engineering/algorithms.md and ADR-0018.
+
+## Local IndicXlit intake (ADR-0019)
+Keep all actual model/runtime inputs outside repository. Require exact registered weight digests and independently reviewed metadata provenance, strict byte bounds and hash the same buffers passed to inference. External runtime lock/audit/rights and network isolation require operator review. No automatic model downloads in CI; injected mocks are not real inference. Do not ship a runtime, model or CDN fallback before separate acceptance. See docs/language/xlit-local-research.md.

@@ -11,7 +11,8 @@
     "test:http": "node infra/http-smoke.mjs",
     "release:prepare": "node infra/release-candidate.mjs",
     "test:browser": "node infra/browser-smoke.mjs",
-    "model:verify": "node research/models/verify-artifact.mjs"
+    "model:verify": "node research/models/verify-artifact.mjs",
+    "model:xlit": "node research/xlit/run-local.mjs"
   },
   "engines": {
     "node": ">=22",
