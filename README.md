@@ -63,3 +63,6 @@ The existing 16-entry experimental word list now supports explicitly previewing 
 
 ## Session custom Roman dictionary
 Users may enter up to 128 `roman=word` mappings (16,384 source units, 1–32 ASCII-letter key, 1–64 Bengali-Assamese-block letter/mark units with internal joiners). Explicit apply atomically replaces the custom list; duplicates and invalid entries are rejected without modifying the active snapshot. Custom keys override built-ins and the count is shown. Both word and phrase tools share the active snapshot, with stale previews invalidated; clear and pagehide reset the custom draft/list. No storage, download, network, linguistic validation or new corpus. ADR-0026.
+
+## Ranked Roman dictionary candidates
+Exact lookup remains unchanged. For two or more ASCII letters show up to five alternative dictionary keys: prefix completions first (fewest additional characters), then ordinary Levenshtein distance at most two for queries of three or more letters, then ASCII key order. Explicit insertion only; no phrase auto-correction, Assamese spelling judgment, probability or neural inference. Custom mapping precedence and stale source/snapshot guards remain. ADR-0027.
