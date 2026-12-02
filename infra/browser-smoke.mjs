@@ -54,6 +54,28 @@ try{
  assert.deepEqual(await evaluate("({text:document.querySelector('#editor').value,focused:document.activeElement.id})"),{text:'অঅ',focused:'backspace'});
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0);e.focus()})()");
  console.log('Mobile layout and keyboard focus PASS: 320/390 CSS px, palette targets, native Enter/Space/Tab and backspace focus.');
+ // Computed-color contrast of representative controls in both themes.
+ function luminance(rgb){
+  const m=/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(rgb);assert.ok(m,'opaque computed RGB: '+rgb);
+  const v=m.slice(1).map(x=>{const c=Number(x)/255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4;});
+  return .2126*v[0]+.7152*v[1]+.0722*v[2];
+ }
+ const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ for(const theme of ['light','dark']){
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:theme}]});
+  await until(()=>evaluate("matchMedia('(prefers-color-scheme: "+theme+")').matches"),'theme switch');
+  const samples=await evaluate("(()=>{const selectors=['#editor','#roman','#search-term','#language','#keyboard button','.workspace-links a'];return selectors.map(s=>{const e=document.querySelector(s),c=getComputedStyle(e);let p=e,b;while(p){b=getComputedStyle(p).backgroundColor;if(b!=='rgba(0, 0, 0, 0)')break;p=p.parentElement;}return {selector:s,text:c.color,bg:b,border:c.borderTopColor,placeholder:e.matches('input[type=text],textarea')?getComputedStyle(e,'::placeholder').color:null}})})()");
+  let minimumText=Infinity,minimumBorder=Infinity;
+  for(const s of samples){const t=ratio(s.text,s.bg),b=ratio(s.border,s.bg);minimumText=Math.min(minimumText,t);minimumBorder=Math.min(minimumBorder,b);assert.ok(t>=4.5,theme+' text '+s.selector+' '+t);assert.ok(b>=3,theme+' border '+s.selector+' '+b);if(s.placeholder)assert.ok(ratio(s.placeholder,s.bg)>=4.5,theme+' placeholder '+s.selector);}
+  await evaluate("document.querySelector('#keyboard button').focus()");
+  await press('Tab','Tab',9);
+  const focus=await evaluate("(()=>{const e=document.activeElement,c=getComputedStyle(e);let p=e,b;while(p){b=getComputedStyle(p).backgroundColor;if(b!=='rgba(0, 0, 0, 0)')break;p=p.parentElement;}return {color:c.outlineColor,bg:b,width:c.outlineWidth,style:c.outlineStyle}})()");
+  assert.equal(focus.style,'solid');assert.ok(parseFloat(focus.width)>=3);assert.ok(ratio(focus.color,focus.bg)>=3,theme+' focus contrast');
+  console.log('Contrast '+theme+' PASS: text min '+minimumText.toFixed(2)+':1, control border min '+minimumBorder.toFixed(2)+':1, focus '+ratio(focus.color,focus.bg).toFixed(2)+':1.');
+ }
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await evaluate("document.querySelector('#editor').focus()");
+
 
  assert.equal(await evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),true,'no implicit worker');
  assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');

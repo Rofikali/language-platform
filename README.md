@@ -100,3 +100,6 @@ Manual `go ahead` remains maximum useful verified progress per invocation, not a
 
 ## Narrow-screen and keyboard navigation
 Workspace shortcuts jump to editor, palette, Roman tools and offline settings. Native palette and editing buttons preserve focus after keyboard Enter/Space activation, allowing repeated insertion and Tab traversal without returning to the editor each time. Pointer behavior and IME guards retained. Chromium tests check 320/390 CSS-pixel layouts and palette target sizes plus actual key events. Not a physical Android, screen-reader or WCAG conformance claim. Cache v18, ADR-0037.
+
+## Representative contrast verification (ADR-0038)
+Explicit light/dark control borders, input and placeholder colors, visible focus and forced-colors support. Chromium samples representative computed text, placeholder, border and keyboard focus contrast against actual background; target 4.5:1 text and 3:1 control/focus. English control language annotations improved. Not full WCAG conformance or assistive-technology evidence. Cache v19.

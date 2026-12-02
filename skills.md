@@ -69,3 +69,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 - Shell integrity: regenerate canonical SHA-256 map via pnpm shell:integrity after cache bump; CI exact digest check, native SRI Request on install, no redirects, failure cleanup. Synthetic server recomputes expected fixture hashes separately and deliberately corrupts one response. ADR-0036.
 
 - Keyboard/mobile usability: native buttons with activation-origin focus behavior, workspace anchor links, visible focus and bounded flex/grid widths. CDP 320/390 viewport, page overflow and palette dimensions, real Enter/Space/Tab activation and focus assertions. No physical device/AT claim. ADR-0037.
+
+- Contrast checks: WCAG relative luminance and ratio using actual Chromium computed opaque RGB, representative text/placeholder/border and native keyboard focus, light/dark themes. Preserve OS forced colors and native semantics; no full accessibility claim. ADR-0038.
