@@ -70,3 +70,6 @@ Preserve existing count semantics with single-pass O(1) scalar counters, no whol
 
 ## Writing templates (ADR-0029)
 Keep original, immutable generic text scaffolds; no official forms, legal guarantees, imported corpus or sensitive defaults. Preview before explicit insertion; confirm nonempty selection replacement and revalidate revision, text, range and current template identity before mutation. Guard IME and cancel speech on accepted mutation. Never store drafts or automatically fill personal data. Offline DOM evidence, native linguistic review separate.
+
+## Local DOCX export (ADR-0030)
+Export only, fixed three-part WordprocessingML ZIP with no compression, arbitrary paths, macros, external links, embedded fonts or network. Bound source, paragraphs and archive; reject invalid XML 1.0 text; escape all user markup; preserve tabs, spaces and paragraph breaks. Independent central-directory/Node CRC and Chromium XML/Blob roundtrip tests; do not claim Word/LibreOffice rendering before actual open tests. No new dependency or general ZIP parser; explicit download and object URL cleanup.

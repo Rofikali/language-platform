@@ -13,6 +13,7 @@ export const ASSETS=Object.freeze([
  ['document-search.js',JS,true],
  ['document-templates.js',JS,true],
  ['documents.js',JS,true],
+ ['docx-export.js',JS,true],
  ['icon.svg','image/svg+xml',true],
  ['index.html','text/html;charset=utf-8',true],
  ['keyboard.js',JS,true],
