@@ -75,3 +75,6 @@ Six original generic Assamese/English letter, notice and meeting-note scaffolds.
 
 ## Local DOCX export
 Plain-text A4 WordprocessingML export with three fixed ZIP parts, store-only deterministic archive, CRC-32, XML escaping, preserved tabs/paragraphs/whitespace, no macros or external relationships. Up to 65,536 UTF-16 units, 4,096 paragraphs and 2 MiB output. Reject malformed XML text without modifying document. Explicit local download; no import/rich styling/embedded fonts. Automated package/CRC and Chromium XML roundtrip are not actual Word/LibreOffice compatibility evidence. ADR-0030.
+
+## Optional office compatibility verification
+`pnpm test:docx:office` runs an isolated synthetic DOCX check using existing local LibreOffice and unzip, then deletes its temporary files. No install, network, CI requirement or runtime dependency. Verified exact exporter blob 8f6ab7185134e0d93e97b41d4e1657b6c999a05a in LibreOffice 25.2.3.2 with UTF-8 recovery and one-page visual review; one terminal LF added by Writer. Microsoft Word, physical devices and broader font/format coverage remain unverified. ADR-0031.

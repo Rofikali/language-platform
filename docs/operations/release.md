@@ -14,3 +14,5 @@ ADR-0020 adds one explicit local audio resampling JS asset; shell v6, unchanged 
 ADR-0022 adds four explicit same-origin microphone modules, shell v8, unchanged CSP and microphone=(self). Verify fake-device CI and physical permission/cleanup tests separately; no production release authorization, recording assets or model weights.
 
 ADR-0030 adds one explicitly allowlisted DOCX export JS module, cache v15, no package or CSP changes. Verify independent ZIP/XML evidence and actual Word/LibreOffice rendering and physical-device download before compatibility claims. No production authorization.
+
+ADR-0031: optional office smoke needs operator-installed LibreOffice/unzip only; not a deployed dependency or required normal CI. Actual one-fixture Writer open/render evidence recorded; verify Word/mobile and broader fonts before broader compatibility claims.

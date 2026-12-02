@@ -52,3 +52,5 @@
 - Original writing templates: frozen catalog, strict ID lookup, readonly preview, explicit selection replacement consent with revision/range/source guard, IME protection and existing editor insertion contract. Test Unicode adjacency, unknown keys, catalog bounds and offline DOM. ADR-0029.
 
 - DOCX export: fixed OPC content types, root relationship and main WordprocessingML part; literal escaped text, w:tab and paragraph boundaries, bounded stored ZIP headers/central directory/CRC32, deterministic metadata, explicit Blob download and URL cleanup. Independent Node CRC/central-directory and Chromium DOMParser text roundtrip. Actual office-app compatibility separate. ADR-0030.
+
+- Optional DOCX office smoke: operator-provided LibreOffice/unzip, isolated temp profile and synthetic fixture, unzip integrity, Writer text recovery, PDF conversion, finally cleanup; record exact source and actual tool version. Manual visual inspection and Word/mobile validation separate. ADR-0031.

@@ -16,3 +16,5 @@ ADR-0028 read-only Unicode selection snapshot: 128 UTF-16 units maximum, absolut
 ADR-0029: generic letter, notice and meeting notes in Assamese and English, read-only preview, explicit insertion, replacement consent, stale snapshot guard. User edits placeholders; no personal-data autofill, storage or official form claim.
 
 ADR-0030: bounded export-only plain text DOCX, A4 and fixed margins, preserved paragraphs/tabs/spaces, invalid XML text refused. No rich styling or DOCX import. Browser test intercepts actual Blob and filename and verifies XML roundtrip; does not demonstrate disk download or actual office app rendering.
+
+ADR-0031 records actual LibreOffice fixture evidence and optional repeatable isolated smoke. Writer text export adds one terminal LF; no other mismatch in tested content. No claim of all-document or all-editor compatibility.

@@ -54,3 +54,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0029 Original local writing templates](0029-writing-templates.md)
 
 - [0030 Bounded local DOCX export](0030-local-docx-export.md)
+
+- [0031 Optional office compatibility evidence](0031-office-compatibility.md)
