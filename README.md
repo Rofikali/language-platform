@@ -17,7 +17,7 @@ Grouped Assamese/English palette, IME composition guard, explicit limited Roman-
 `pnpm test:http` exercises the local server's actual HTTP responses and denied nonpublic paths (not a browser test). After clean checkout and passing tests, `pnpm release:prepare` stages allowlisted committed public blobs in a fresh temporary directory and records SHA-256 per asset and manifest tree hash. The result is explicitly review-only; it is not a deployment or authorization. See release runbook and ADR-0011.
 
 ## Optional offline shell
-Explicit opt-in service worker caches allowlisted application assets only; remove with the UI or browser settings. No document/audio cache or autosave. Manifest included; actual installability and offline browser behavior need validation. CSP permits same-origin connections for static caching only; no application upload path. See ADR-0012 and model candidate register.
+Explicit opt-in service worker caches allowlisted application assets only; remove with the UI or browser settings. No document/audio cache or autosave. Manifest included; offline behavior verified in Chromium with synthetic data; physical-device installability still requires validation. CSP permits same-origin connections for static caching only; no application upload path. See ADR-0012 and model candidate register.
 
 ## Browser verification and model intake
 `pnpm test:browser` requires installed Chromium-compatible Google Chrome (override CHROME_BIN); uses isolated temporary profile and synthetic text, verifies online typing and offline cache behavior. Not a physical device/microphone test. `pnpm model:verify <candidate-id> <local-model-path>` checks a manually supplied model against advertised upstream hash, without downloading. Research only; no inference or distribution.
@@ -26,7 +26,7 @@ Explicit opt-in service worker caches allowlisted application assets only; remov
 Original IndicXlit greedy decoder adapter for documented encoder/decoder contracts, bounded CTC collapse and 16 kHz PCM16 WAV parsing are in research/ with synthetic contract tests. The adapter accepts injected local runtime sessions; no real ONNX weights or runtime dependency, and no model inference/accuracy claim. See [ADR-0014](docs/adr/0014-inference-contracts.md) and [integration protocol](docs/language/inference-integration.md).
 
 ## Local WAV audio check
-Choose a 16 kHz PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analyze in a disposable module worker. Actual scalar WASM RMS with equivalent JS fallback; peak and duration, not transcription or audio-quality certification. No upload or autosave. Offline shell includes code only. ADR-0015 documents scoped wasm-unsafe-eval permission; browser test exercises real WASM offline.
+Choose a supported-rate PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analyze in a disposable module worker. Actual scalar WASM RMS with equivalent JS fallback; peak and duration, not transcription or audio-quality certification. No upload or autosave. Offline shell includes code only. ADR-0015 documents scoped wasm-unsafe-eval permission; browser test exercises real WASM offline.
 
 ## Engineering constitution (IMGENGINE Free adaptation)
 [KISS, DRY, YAGNI, SOLID, patterns and review](docs/engineering/principles.md) · [HLD/LLD](docs/engineering/hld-lld.md) · [DSA and mathematics](docs/engineering/algorithms.md) · [CI-first](docs/engineering/verification.md) · [Free release gates](docs/releases/free/evidence-matrix.md). Static registry is one explicit source for HTTP/cache/candidate contracts; no backend, paid scope or unrelated native CI. ADR-0016 records adoption boundaries.
@@ -51,3 +51,6 @@ Custom keyboard edits use validated UTF-16 ranges; collapsed carets inside a sur
 
 ## Local microphone signal experiment
 Explicit opt-in microphone capture uses AudioWorklet with a five-second bounded mono PCM16 buffer; supported context rates only. Captured bytes feed the existing local WAV analysis worker, not ASR. No audio export, upload or persistence; stop tracks, disconnect nodes and close context on completion/cancel/hidden/pagehide. Shared per-page microphone lease with browser speech; permission requests cannot be interrupted, so admission remains held until settlement. CI uses Chromium fake device only. ADR-0022.
+
+## CI revision integrity
+`static-checks` tests and asserts the event checkout; `verify-merged-source` tests the immutable base revision of each substantive PR, and is skipped on push. Both PR jobs run the full static suite. This supersedes temporary verification PRs (ADR-0023). Original main push-run visibility may be limited; exact-source execution and observed push status are distinct.
