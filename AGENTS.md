@@ -76,3 +76,6 @@ Export only, fixed three-part WordprocessingML ZIP with no compression, arbitrar
 
 ## Office compatibility evidence (ADR-0031)
 Optional local `pnpm test:docx:office` requires operator-provided LibreOffice/unzip; no auto-install or CI/production dependency. Synthetic fixed fixture only, fresh private temp profile, no user paths, bounded subprocess time/output and cleanup in finally. Verify exact exporter source, archive CRC, text roundtrip (only LF normalization and one documented extra terminal LF permitted), PDF conversion. Visual review separate; never extrapolate one LibreOffice fixture to Word/all fonts/devices. Record actual tool/version/source and limits.
+
+## Browser PDF evidence (ADR-0032)
+Keep browser Print / Save PDF distinct from custom PDF generation. Verify actual offline Chromium Page.printToPDF on synthetic content, native before/afterprint events, PDF signature/end marker, snapshot cleanup, unchanged editor and cache exclusion. If preinstalled pdftotext exists, independently check literal text and named UI exclusion; report absence as NOT RUN, never install automatically or claim visual/physical/font validation. No PDF fixture in public assets, no user data.

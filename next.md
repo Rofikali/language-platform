@@ -25,3 +25,5 @@ Foundation PR #1 merged at 9b0463770937399fd319f49241114bc6d7314696; its static 
 Manual go ahead continues as many serially verified, useful unblocked tasks as possible in the current session, without another go ahead after each accepted PR. Document actual blockers and choose independent work where possible; never bypass verification or separate approval. No fixed PR quota. No paid tier, ads or sponsorship scripts in this release. Do not claim milestone completion without evidence.
 
 Authoritative adoption: docs/engineering/principles.md; HLD/LLD, algorithms and verification linked there and in README. Free release evidence: docs/releases/free/evidence-matrix.md. Continue actual ONNX intake when verified artifacts/runtime available; no speculative dependency or paid service.
+
+PR #31 merged f294e8bb05e86d1595f5ad680b60ce30748753ff, CI 46797238458 both jobs passed; optional Writer smoke and recorded actual local compatibility. ADR-0032 candidate extends real offline Chromium PDF verification. Actual model intake and native/physical evidence still gated.
