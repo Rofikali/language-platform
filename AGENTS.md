@@ -99,3 +99,6 @@ Every cached shell path must match the committed SHA-256 manifest for its cache 
 
 ## Keyboard and narrow-screen usability (ADR-0037)
 Preserve native control semantics and existing selection/IME guards; keyboard-activated palette and editing buttons retain their own focus, pointer insertion returns to editor as before. Provide workspace anchors and visible focus. Test actual Chromium keyboard events, 320/390 CSS-pixel page overflow and palette target dimensions; do not infer physical Android/screen-reader/full accessibility conformance. Regenerate shell integrity and bump cache version for public changes.
+
+## Contrast evidence (ADR-0038)
+Use explicit theme control/focus/placeholder colors, preserve forced-colors behavior and native controls. Verify actual computed representative contrast >=4.5:1 text/placeholder and >=3:1 border/focus in light/dark Chromium. Do not equate sampled checks with WCAG conformance, forced-colors actual rendering, screen reader or physical device evidence. Update integrity and cache version with public changes.

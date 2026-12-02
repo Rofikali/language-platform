@@ -68,3 +68,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0036 Integrity-checked offline shell installation](0036-shell-integrity.md)
 
 - [0037 Narrow-screen and keyboard navigation](0037-keyboard-mobile.md)
+
+- [0038 Representative contrast and language annotations](0038-contrast.md)
