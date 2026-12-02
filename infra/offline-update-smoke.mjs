@@ -114,6 +114,8 @@ try{
  await closeTab(b);
  assert.equal(await evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),true);
  assert.equal(await pageGeneration(a,original),true);
+ // Deliberate discard of synthetic work before closing the old client.
+ await evaluate(a,"(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();}finally{window.confirm=old}})()");
  await closeTab(a);
  // A newly opened client may race activation. Close any old-generation client
  // before retrying; do not force skipWaiting or claim an active old client.
@@ -153,6 +155,7 @@ try{
  await evaluate(c,"window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate(c,"(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),'updated registration removed');
  await until(async()=>JSON.stringify(await keys(c))===JSON.stringify([unrelated]),'owned cache removal preserves unrelated cache');
+ await evaluate(c,"(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();}finally{window.confirm=old}})()");
  await closeTab(c);
  const recovered=await openTab();
  assert.equal(await evaluate(recovered,"(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),true);

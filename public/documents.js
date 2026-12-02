@@ -73,3 +73,15 @@ export function createDocumentHistory(initial){
  return Object.freeze({record,reset,undo:value=>move(value,past,future),redo:value=>move(value,future,past),
   state:()=>Object.freeze({canUndo:past.length>0,canRedo:future.length>0,tracked:current!==null,states:past.length+future.length,units:units()})});
 }
+
+// A conservative acknowledgement tracker: never infer a saved file from an export request.
+// Identity tokens contain no document text, filesystem handle or persistent data.
+export function createUnsavedTracker(){
+ let revision=Object.freeze({}),acknowledged=revision;
+ return Object.freeze({
+  edited(){revision=Object.freeze({});},
+  token:()=>revision,
+  dirty:()=>revision!==acknowledged,
+  acknowledge(token){if(token!==revision)return false;acknowledged=revision;return true;}
+ });
+}
