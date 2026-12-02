@@ -16,3 +16,5 @@ ADR-0022 adds four explicit same-origin microphone modules, shell v8, unchanged 
 ADR-0030 adds one explicitly allowlisted DOCX export JS module, cache v15, no package or CSP changes. Verify independent ZIP/XML evidence and actual Word/LibreOffice rendering and physical-device download before compatibility claims. No production authorization.
 
 ADR-0031: optional office smoke needs operator-installed LibreOffice/unzip only; not a deployed dependency or required normal CI. Actual one-fixture Writer open/render evidence recorded; verify Word/mobile and broader fonts before broader compatibility claims.
+
+ADR-0032 adds real Chromium PDF generation regression with optional preinstalled extractor; no public asset changes or cache bump. Record actual CI and separate physical/visual print and office compatibility gates.

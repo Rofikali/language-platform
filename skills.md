@@ -54,3 +54,5 @@
 - DOCX export: fixed OPC content types, root relationship and main WordprocessingML part; literal escaped text, w:tab and paragraph boundaries, bounded stored ZIP headers/central directory/CRC32, deterministic metadata, explicit Blob download and URL cleanup. Independent Node CRC/central-directory and Chromium DOMParser text roundtrip. Actual office-app compatibility separate. ADR-0030.
 
 - Optional DOCX office smoke: operator-provided LibreOffice/unzip, isolated temp profile and synthetic fixture, unzip integrity, Writer text recovery, PDF conversion, finally cleanup; record exact source and actual tool version. Manual visual inspection and Word/mobile validation separate. ADR-0031.
+
+- PDF browser smoke: CDP Page.printToPDF with CSS page size and no browser headers, synthetic content, verify signature/EOF and actual print events, cleanup/cache exclusion; optional preinstalled pdftotext literal text/selected UI exclusion check with explicit NOT RUN if missing. No physical print/visual claim. ADR-0032.

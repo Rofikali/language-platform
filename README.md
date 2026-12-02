@@ -78,3 +78,6 @@ Plain-text A4 WordprocessingML export with three fixed ZIP parts, store-only det
 
 ## Optional office compatibility verification
 `pnpm test:docx:office` runs an isolated synthetic DOCX check using existing local LibreOffice and unzip, then deletes its temporary files. No install, network, CI requirement or runtime dependency. Verified exact exporter blob 8f6ab7185134e0d93e97b41d4e1657b6c999a05a in LibreOffice 25.2.3.2 with UTF-8 recovery and one-page visual review; one terminal LF added by Writer. Microsoft Word, physical devices and broader font/format coverage remain unverified. ADR-0031.
+
+## Browser PDF verification (ADR-0032)
+The existing Print / Save PDF feature uses browser print rendering, not a custom PDF engine. CI now requests a real synthetic PDF through Chromium DevTools while offline, verifies PDF signature/end marker, actual print events, document preservation and cleanup, and checks shell cache exclusion. If already available, pdftotext independently verifies literal text and absence of selected UI labels. Extractor absence is explicitly NOT RUN. Physical printing, visual/font review and mobile export remain separate.

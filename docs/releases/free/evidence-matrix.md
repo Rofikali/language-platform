@@ -4,7 +4,7 @@ Status: NOT RELEASED. No paid edition. Review-only candidate is not deployable.
 |---|---|---|
 | Exact source | clean committed revision, static allowlist, SHA-256 manifest, reproducibility | previous PR CI passed; reverify final freeze |
 | Functional | keyboard, editor, speech capability refusal, WAV and offline | previous Chromium synthetic passed; real Assamese ASR not demonstrated |
-| Browser/accessibility | desktop/mobile Chromium, Firefox/WebKit, physical Android, IME, screen reader, print | partial; manual evidence NOT RUN |
+| Browser/accessibility | desktop/mobile Chromium, Firefox/WebKit, physical Android, IME, screen reader, print | partial; synthetic Chromium print and local Writer fixture verified; physical/mobile/accessibility/native review outstanding |
 | Language/model | qualified native review, artifact hashes/rights, tokenizer, real WER/CER | NOT RUN for actual weights |
 | Security/privacy | worker lifecycle, network inspection, CSP, no user uploads/cache, vulnerability review | partial synthetic evidence only |
 | Supply chain | exact pins, generated lock, dependency audit, notices/SBOM where applicable | no runtime dependencies; independent release review pending |

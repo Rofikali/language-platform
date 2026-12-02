@@ -18,3 +18,5 @@ ADR-0029: generic letter, notice and meeting notes in Assamese and English, read
 ADR-0030: bounded export-only plain text DOCX, A4 and fixed margins, preserved paragraphs/tabs/spaces, invalid XML text refused. No rich styling or DOCX import. Browser test intercepts actual Blob and filename and verifies XML roundtrip; does not demonstrate disk download or actual office app rendering.
 
 ADR-0031 records actual LibreOffice fixture evidence and optional repeatable isolated smoke. Writer text export adds one terminal LF; no other mismatch in tested content. No claim of all-document or all-editor compatibility.
+
+ADR-0032 real browser print PDF fixture uses CDP printToPDF with CSS page size and no headers; verifies actual native events, PDF signature, snapshot cleanup and unchanged text, optional independent extraction. No custom PDF engine or universal export guarantee.
