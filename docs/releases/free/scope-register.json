@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scope": "proposed-static-editor-preview",
+  "authorization": "NOT_AUTHORIZED",
+  "included": [
+    "manual Assamese/English editor",
+    "experimental character palette",
+    "experimental exact and related Roman dictionary",
+    "session custom dictionary and explicit TXT import/export",
+    "literal search and replace",
+    "Unicode inspection",
+    "generic writing templates",
+    "TXT and DOCX export",
+    "browser print/Save PDF",
+    "opt-in application shell cache"
+  ],
+  "conditional": [
+    "browser-local speech experiment",
+    "local WAV signal analysis",
+    "microphone signal analysis"
+  ],
+  "excluded": [
+    "ONNX model weights",
+    "ONNX Runtime browser integration",
+    "neural transliteration",
+    "independent ASR",
+    "real-model storage",
+    "paid services",
+    "analytics",
+    "accounts",
+    "advertisements"
+  ],
+  "gates": [
+    {
+      "id": "scope",
+      "state": "PENDING",
+      "evidence": "Owner to approve whether conditional audio/speech experiments remain; remove/disable and retest any excluded reachable feature."
+    },
+    {
+      "id": "source",
+      "state": "PENDING",
+      "evidence": "Final exact freeze and both CI checks with staged manifest and independent verification."
+    },
+    {
+      "id": "language",
+      "state": "PENDING",
+      "evidence": "Native review of palette, existing dictionary and Assamese UI/templates for included features."
+    },
+    {
+      "id": "devices",
+      "state": "PENDING",
+      "evidence": "Physical Android/desktop IME, keyboard and assistive technology; real exports and included audio feature permission tests."
+    },
+    {
+      "id": "privacy",
+      "state": "PENDING",
+      "evidence": "Approve accurate privacy notice, actual hosting metadata/retention, support data handling and legal applicability."
+    },
+    {
+      "id": "rights",
+      "state": "PENDING",
+      "evidence": "Confirm source ownership, redistribution authority and notices for exact static inventory."
+    },
+    {
+      "id": "security",
+      "state": "PENDING",
+      "evidence": "Independent review of exact source, CSP, permissions, cache/update, local data and hosted behavior."
+    },
+    {
+      "id": "hosting",
+      "state": "PENDING",
+      "evidence": "Confirm Free account, assets-only provider configuration, no billing or analytics, TLS/routing and rollback."
+    },
+    {
+      "id": "support",
+      "state": "PENDING",
+      "evidence": "Verified operator identity and controlled support/private security contact; response and retention arrangements."
+    },
+    {
+      "id": "authorization",
+      "state": "PENDING",
+      "evidence": "Separate owner approval of exact source and manifest, scope and hosting path."
+    }
+  ]
+}

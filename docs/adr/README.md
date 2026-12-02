@@ -116,3 +116,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0060 Portable custom dictionary](0060-custom-dictionary-file.md)
 
 - [0061 Static release candidate verification and hosting decision](0061-static-release-verification.md)
+
+- [0062 Static scope and public-trust readiness](0062-static-public-trust.md)
