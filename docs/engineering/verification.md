@@ -10,3 +10,5 @@ ADR-0031: optional office compatibility smoke is separately invoked with install
 ADR-0032: distinguish synthetic print event/CSS checks from actual browser PDF bytes and independent optional text extraction. Record exact result and extractor availability; do not infer visual/font or physical printing success. No user data or new runner install.
 
 ADR-0033: mandatory PR static-checks transition compares exact base/event public trees with canonical version check; shallow depth 2 to access merge parents. Failure blocks merge; no auto rewrite. Direct push still runs full static suite but does not run PR transition comparison. No runtime cache migration proof implied.
+
+ADR-0034 adds actual multi-tab update test to both named CI suites through pnpm test:offline:update; synthetic in-memory generations, isolated loopback/browser and bounded cleanup, no source edits or deployment. Mandatory lifecycle evidence complements monotonic cache transition check; do not equate synthetic update with real hosting rollback or device evidence.

@@ -82,3 +82,6 @@ Keep browser Print / Save PDF distinct from custom PDF generation. Verify actual
 
 ## Offline cache transition (ADR-0033)
 Every PR changing committed public/ assets (including headers/worker/registry) must increase the canonical numeric shell cache version, preserve ownership prefix, and use a fresh version even for content rollback. Check immutable base vs event Git snapshots, never dirty worktree or user-controlled shell interpolation. No automatic version rewrite or bypass. Docs-only changes need no bump. PR transition check does not prove service-worker activation, multi-tab migration or direct push enforcement.
+
+## Offline update integration (ADR-0034)
+Keep actual Chromium multi-tab transition smoke in both existing static jobs. Use isolated browser profile, synthetic in-memory server generations only, real worker lifecycle without skipWaiting, failed install rollback to active shell, waiting update while old clients remain, removal refusal, activation after old clients close, cache inventory and unrelated-cache preservation. No private content or deployment, no claims of actual hosting rollback or physical-device behavior. Fail CI on required browser lifecycle assertion failure.

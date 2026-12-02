@@ -26,3 +26,5 @@ ADR-0029 templates are original fixed plain text, strict Map ID lookup, no HTML,
 ADR-0030: fixed export-only package names and internal relationship, escaped XML text, strict XML character and resource bounds, no external relationships/macros/arbitrary archive paths, no ZIP parser/import. Explicit local Blob download; revoke URL after request; browser/OS manages exported copies. CRC detects accidental corruption, not malicious tampering. No network or persistence added.
 
 ADR-0033 reduces accidental stale cache namespace reuse: stable ownership prefix, monotonically increasing version for any committed public changes, including rollback. Exact commit comparisons with bounded Git subprocesses, no user shell interpretation. Runtime mixed-version/eviction and tab races remain separate risks.
+
+ADR-0034 exercises failed precache cleanup, waiting update and no forced activation with old clients, guarded removal, owned cache cleanup and unrelated cache preservation with synthetic data. App runtime unchanged. Cache eviction/mixed-version network fallback, origin-level contention, physical browser and hosting deployment remain separate risks.

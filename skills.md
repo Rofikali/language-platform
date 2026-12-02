@@ -58,3 +58,5 @@
 - PDF browser smoke: CDP Page.printToPDF with CSS page size and no browser headers, synthetic content, verify signature/EOF and actual print events, cleanup/cache exclusion; optional preinstalled pdftotext literal text/selected UI exclusion check with explicit NOT RUN if missing. No physical print/visual claim. ADR-0032.
 
 - Cache transition: exact Git base/event SHA, shallow two-parent checkout, committed public tree diff, stable ownership prefix, strictly increasing canonical version on changes, reject stale rollback; fixture tests in disposable Git directory. No auto rewrite; separate browser update/migration evidence. ADR-0033.
+
+- Offline update smoke: real Chromium browser-level CDP, isolated profile, loopback current assets with synthetic version/comment changes and a deliberate 503 during install; two old clients, waiting worker, failed namespace cleanup, guarded removal, activation after close, offline new shell reload and unrelated-cache preservation. Run pnpm test:offline:update. ADR-0034.
