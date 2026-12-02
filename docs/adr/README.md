@@ -74,3 +74,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0039 Bounded external research intake](0039-external-research-intake.md)
 
 - [0040 Pinned Xlit artifact acquisition](0040-pinned-xlit-acquisition.md)
+
+- [0041 Read-only manual model acquisition inspection](0041-manual-model-inspection.md)
