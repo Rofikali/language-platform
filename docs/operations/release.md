@@ -12,3 +12,5 @@ ADR-0015 adds five explicit local audio JS assets and scoped wasm-unsafe-eval. V
 ADR-0020 adds one explicit local audio resampling JS asset; shell v6, unchanged CSP, no model assets. Verify candidate inventory and offline worker conversion/cancellation. No hosting authorization.
 
 ADR-0022 adds four explicit same-origin microphone modules, shell v8, unchanged CSP and microphone=(self). Verify fake-device CI and physical permission/cleanup tests separately; no production release authorization, recording assets or model weights.
+
+ADR-0030 adds one explicitly allowlisted DOCX export JS module, cache v15, no package or CSP changes. Verify independent ZIP/XML evidence and actual Word/LibreOffice rendering and physical-device download before compatibility claims. No production authorization.

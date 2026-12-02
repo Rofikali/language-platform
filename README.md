@@ -72,3 +72,6 @@ Select up to 128 UTF-16 units for a read-only snapshot of absolute UTF-16 offset
 
 ## Writing templates
 Six original generic Assamese/English letter, notice and meeting-note scaffolds. Select and preview, then explicitly insert at the current caret or confirm replacing selected text. Edit bracketed placeholders. No official form, legal or linguistic approval; no automatic storage or external corpus. Stale template/revision and IME guards; offline shell v14. ADR-0029.
+
+## Local DOCX export
+Plain-text A4 WordprocessingML export with three fixed ZIP parts, store-only deterministic archive, CRC-32, XML escaping, preserved tabs/paragraphs/whitespace, no macros or external relationships. Up to 65,536 UTF-16 units, 4,096 paragraphs and 2 MiB output. Reject malformed XML text without modifying document. Explicit local download; no import/rich styling/embedded fonts. Automated package/CRC and Chromium XML roundtrip are not actual Word/LibreOffice compatibility evidence. ADR-0030.

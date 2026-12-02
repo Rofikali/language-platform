@@ -2,6 +2,7 @@ import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
 import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection} from './documents.js';
+import {exportDocx,DOCX_MIME} from './docx-export.js';
 import {TEMPLATES,getTemplate} from './document-templates.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
@@ -34,7 +35,13 @@ language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not r
 $('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('backspace').onclick=()=>{if(!composition)apply(deletePrevious(editor.value,editor.selectionStart,editor.selectionEnd));};
 $('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
-$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='document.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);try{const link=document.createElement('a');link.href=url;link.download=name;link.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}}
+$('download').onclick=()=>{if(composition){status.textContent='Finish composing first.';return;}try{downloadBlob(new Blob([editor.value],{type:'text/plain;charset=utf-8'}),'document.txt');}catch{status.textContent='TXT download unavailable.';}};
+$('download-docx').onclick=()=>{
+ if(composition){status.textContent='Finish composing first.';return;}
+ try{const bytes=exportDocx(editor.value);downloadBlob(new Blob([bytes],{type:DOCX_MIME}),'document.docx');status.textContent='DOCX download requested. Check the file in your document editor.';}
+ catch(e){status.textContent=e instanceof Error?e.message:'DOCX export unavailable.';}
+};
 const templateSelect=$('template-select'),templatePreview=$('template-preview'),templateInsert=$('template-insert'),templateStatus=$('template-status');
 let templateSnapshot=null;
 for(const t of TEMPLATES){

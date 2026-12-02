@@ -24,3 +24,5 @@ ADR-0027: transliteration module owns immutable custom key list, bounded distanc
 ADR-0028 documents module owns pure streaming metrics and bounded read-only selection inspector; editor owns text, live-count admission and snapshot lifecycle. UI renders numeric rows only via textContent, clears stale results on mutation/composition/pagehide; selection changes alone retain labeled snapshot. No external Unicode database, no storage/worker/network. Cache v13.
 
 ADR-0029: document-templates module owns frozen original catalog and strict ID lookup; UI owns selected ID and read-only preview; editor owns insertion, selection consent, revision and composition. No external corpus or stored data. Cache v14.
+
+ADR-0030: docx-export module owns fixed package parts, bounded XML serialization and stored ZIP output; editor owns snapshot and composition gate; download helper owns explicit Blob/URL lifetime. No arbitrary archive import, network or dependency. Cache v15.

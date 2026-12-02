@@ -18,3 +18,5 @@ ADR-0027: ranked Roman keys, at most five, deterministic prefix/edit/tie orderin
 ADR-0028 acceptance: streaming metrics agree with prior counter; live metrics pause beyond 1048576 UTF-16 units without rejecting editing. Inspect bounded selected text only, refuse split pairs, code-point/UTF-16/UTF-8 widths independently tested, read-only DOM snapshot and clear on edits. Native language validation and physical latency separate.
 
 ADR-0029: six bounded immutable original generic templates, explicit preview and insertion, nonempty selection consent, exact snapshot/document/range revalidation and IME guard. Verify offline actual DOM and Unicode adjacency; native review and official use not approved.
+
+ADR-0030 acceptance: fixed three XML parts, correct internal root relationship, independent ZIP header/offset/CRC validation, XML well-formedness and synthetic Unicode/text roundtrip in Chromium, explicit download and bounded invalid input refusal. Actual office application open/render, font shaping and mobile downloads remain separate.
