@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {performance} from 'node:perf_hooks';
 import {loadBundle,outsideRepo,parseJson,readBounded,MODEL_REVISION} from './local-bundle.mjs';
 import {decodeWord} from './decoder.mjs';
+import {withOwnedResources,releaseSessions} from './ownership.mjs';
 import {compareDraft} from './compare-draft.mjs';
 import {measureLifecycle} from './lifecycle.mjs';
 export const RUNTIME_VERSION='1.23.2'; // evaluation pin, not a production dependency or latest-version assertion
@@ -17,12 +18,12 @@ export async function withResearchSessions(ort,bundle,task){
  ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
  const opts={executionProviders:['wasm'],graphOptimizationLevel:'all'};
  let encoder,decoder;const begin=performance.now();
- try{
+ return withOwnedResources(async()=>{
   encoder=await ort.InferenceSession.create(bundle.encoder,opts);
   decoder=await ort.InferenceSession.create(bundle.decoder,opts);
   if(!sameNames(encoder.inputNames,['src_tokens'])||!sameNames(encoder.outputNames,['encoder_out','encoder_padding_mask'])||!sameNames(decoder.inputNames,['prev_output_tokens','encoder_out','encoder_padding_mask'])||!sameNames(decoder.outputNames,['logits']))throw new Error('Unexpected ONNX session signature');
   return await task({encoder,decoder,Tensor:ort.Tensor,codec:bundle.codec,sessionLoadMs:performance.now()-begin});
- }finally{try{await decoder?.release();}finally{await encoder?.release();}}
+ },errors=>releaseSessions([decoder,encoder],errors));
 }
 const identity=()=>({revision:MODEL_REVISION,runtime:RUNTIME_VERSION,provider:'wasm',threads:1});
 export async function runResearch(ort,bundle){
