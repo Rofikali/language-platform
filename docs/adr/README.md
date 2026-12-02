@@ -62,3 +62,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0033 Offline shell cache transition guard](0033-cache-transition.md)
 
 - [0034 Chromium multi-tab offline update lifecycle](0034-offline-update-lifecycle.md)
+
+- [0035 Fail-closed offline cache miss](0035-cache-miss.md)
