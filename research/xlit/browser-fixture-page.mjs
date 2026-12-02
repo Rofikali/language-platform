@@ -46,4 +46,26 @@ async function runVerifiedSession(){
  const w=new Worker('/fixture-verified-worker.mjs',{type:'module'});
  try{return await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Verified fixture timeout')),5000);w.onmessage=e=>{clearTimeout(timer);e.data?.ok?resolve(e.data.stats):reject(new Error('Verified session fixture failed'));};w.onerror=()=>{clearTimeout(timer);reject(new Error('Verified worker failed'));};w.postMessage('start');});}finally{w.terminate();}
 }
-(async()=>({...await run(),persistent:await runPersistent(),verified:await runVerifiedSession()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
+async function runOriginLease(){
+ const a=new Worker('/fixture-lease-worker.mjs',{type:'module'}),b=new Worker('/fixture-lease-worker.mjs',{type:'module'});
+ function send(w,kind){return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{w.onmessage=null;reject(new Error('Lease fixture timeout'));},5000);
+  w.onmessage=e=>{clearTimeout(timer);w.onmessage=null;resolve(e.data);};
+  w.onerror=()=>{clearTimeout(timer);reject(new Error('Lease fixture worker error'));};w.postMessage(kind);
+ });}
+ try{
+  expect((await send(a,'acquire')).ok===true,'first worker lease');
+  const blocked=await send(b,'acquire');expect(!blocked.ok&&blocked.contended,'cross-worker contention');
+  expect((await send(a,'release')).ok===true,'first worker release');
+  expect((await send(b,'acquire')).ok===true,'second worker lease');
+  b.terminate();
+  const end=performance.now()+4000;let recovered=false;
+  while(performance.now()<end){
+   const result=await send(a,'acquire');if(result.ok){recovered=true;break;}
+   expect(result.contended,'unexpected lease failure');await new Promise(r=>setTimeout(r,20));
+  }
+  expect(recovered,'lease unavailable after worker termination');expect((await send(a,'release')).ok===true,'final release');
+  return {crossWorkerContention:true,released:true,recoveredAfterTermination:true};
+ }finally{a.terminate();b.terminate();}
+}
+(async()=>({...await run(),persistent:await runPersistent(),verified:await runVerifiedSession(),lease:await runOriginLease()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
