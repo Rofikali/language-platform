@@ -104,3 +104,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0054 Exact runtime archive audit](0054-xlit-runtime-archive.md)
 
 - [0055 Private verified model storage research](0055-xlit-model-store.md)
+
+- [0056 Explicit private model session lifecycle](0056-xlit-model-lifecycle.md)
