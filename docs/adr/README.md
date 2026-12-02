@@ -38,3 +38,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0021 Unicode editor and print fidelity](0021-text-print-fidelity.md)
 
 - [0022 Bounded local microphone signal capture](0022-microphone-capture.md)
+
+- [0023 CI event and current-base revision integrity](0023-ci-revision-integrity.md)

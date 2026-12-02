@@ -36,3 +36,5 @@
 - Text fidelity: validate UTF-16 indices, snap collapsed pair-interior carets after pair, expand split selections to complete surrogate pairs, Segmenter grapheme backspace and O(1) code-point fallback index lookup. Strict UTF-8 import, leading BOM removal, CRLF/CR-to-LF, no NFC/NFD. Test exhaustive short ranges and actual DOM, print snapshot textContent/event cleanup and print CSS. ADR-0021.
 
 - Local microphone: acquire page lease, explicit getUserMedia, supported-rate AudioContext, bounded silent AudioWorklet, PCM16 WAV in memory, stop tracks/disconnect/close before handoff to existing single-flight worker. Cancellation while permission pending drains late stream; no new admission. Test fake sessions and Chromium fake device, never real private audio in CI. ADR-0022.
+
+- CI baseline integrity: verify event SHA and immutable PR base SHA in separate existing named jobs; no fixed historical commit, no temporary diagnostic merge, no duplicate push job. Compare PR base with current main immediately before expected-head merge. Reconcile independent base results on next substantive PR; do not claim unseen push results. ADR-0023.
