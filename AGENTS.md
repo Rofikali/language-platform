@@ -58,3 +58,6 @@ KMP search and replace are exact case-sensitive UTF-16 literal operations, not r
 
 ## Roman phrase preview (ADR-0025)
 Share one original experimental dictionary across one-word and phrase tools. Whole letter/mark/number/underscore runs: convert only exact ASCII-letter keys, preserve unmatched and mixed tokens and all separators. No silent normalization or inferred linguistic approval. Bound input/output; reject malformed UTF-16/NUL; require explicit preview and current source identity before insertion, respect both composition states. No new external dictionary/model rights or storage. Verify actual browser literal replacement fixture uses literal dollar-ampersand, not generated substitution syntax.
+
+## Session custom dictionary (ADR-0026)
+Parse bounded user-supplied literal roman=word snapshots before activation; ASCII raw key before casefold, Bengali-Assamese block letters/marks with internal joiners only, reject duplicates and invalid lines, no silent partial apply. Explicit custom precedence with override count. Snapshot closure is read-only; refresh word and invalidate phrase after apply/clear; guard IME and stale input identity. No autosave, upload, corpus adoption or linguistic correctness claim. Reset draft and active mapping on clear/pagehide; inserted document text remains user-controlled.

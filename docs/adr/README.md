@@ -44,3 +44,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0024 Bounded literal document search](0024-document-search.md)
 
 - [0025 Bounded dictionary phrase preview](0025-roman-phrase.md)
+
+- [0026 Session custom Roman dictionary](0026-custom-roman-dictionary.md)
