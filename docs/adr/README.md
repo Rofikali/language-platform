@@ -92,3 +92,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0048 Isolated Xlit worker boundary](0048-xlit-worker.md)
 
 - [0049 Synthetic Chromium Xlit worker verification](0049-xlit-browser-worker.md)
+
+- [0050 Persistent Xlit worker session research](0050-xlit-persistent-worker.md)
