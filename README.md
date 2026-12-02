@@ -103,3 +103,5 @@ Workspace shortcuts jump to editor, palette, Roman tools and offline settings. N
 
 ## Representative contrast verification (ADR-0038)
 Explicit light/dark control borders, input and placeholder colors, visible focus and forced-colors support. Chromium samples representative computed text, placeholder, border and keyboard focus contrast against actual background; target 4.5:1 text and 3:1 control/focus. English control language annotations improved. Not full WCAG conformance or assistive-technology evidence. Cache v19.
+
+Research intake hardening (ADR-0039): bounded descriptor metadata reads, local runtime package/entry containment, reported lock SHA-256. Still research-only; actual model artifacts/runtime, dependency/rights review and inference unavailable. No public assets changed.

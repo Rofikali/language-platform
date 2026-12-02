@@ -21,20 +21,27 @@ export function planBundle(manifest){
   return Object.freeze({name,sha256:record.sha256,bytes:record.bytes,limit});
  });
 }
-export async function readVerified(path,{sha256,bytes,limit}){
- if(typeof constants.O_NOFOLLOW!=='number')throw new Error('Linux no-follow required');
- if(!SHA.test(sha256)||!Number.isSafeInteger(bytes)||bytes<1||!Number.isSafeInteger(limit)||bytes>limit||limit>25*1024*1024)throw new Error('Invalid read budget');
+// Bounded single-descriptor read; optional exact size. Not an adversarial filesystem sandbox.
+export async function readBounded(path,limit,expectedBytes){
+ if(typeof constants.O_NOFOLLOW!=='number'||typeof constants.O_NONBLOCK!=='number')throw new Error('Linux no-follow/nonblocking required');
+ if(!Number.isSafeInteger(limit)||limit<1||limit>25*1024*1024||
+ (expectedBytes!==undefined&&(!Number.isSafeInteger(expectedBytes)||expectedBytes<1||expectedBytes>limit)))throw new Error('Invalid read budget');
  const fd=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
  try{
   const before=await fd.stat({bigint:true});
-  if(!before.isFile()||before.size!==BigInt(bytes))throw new Error('Artifact size or file type mismatch');
-  const data=new Uint8Array(bytes);let pos=0;
+  if(!before.isFile()||before.size<1n||before.size>BigInt(limit)||(expectedBytes!==undefined&&before.size!==BigInt(expectedBytes)))throw new Error('Artifact size or file type mismatch');
+  const bytes=Number(before.size),data=new Uint8Array(bytes);let pos=0;
   while(pos<bytes){const {bytesRead}=await fd.read(data,pos,Math.min(65536,bytes-pos),pos);if(!bytesRead)throw new Error('Truncated artifact');pos+=bytesRead;}
   const extra=new Uint8Array(1);if((await fd.read(extra,0,1,bytes)).bytesRead)throw new Error('Artifact grew');
   const after=await fd.stat({bigint:true});for(const k of ['size','mtimeNs','ctimeNs'])if(before[k]!==after[k])throw new Error('Artifact changed while reading');
-  if(createHash('sha256').update(data).digest('hex')!==sha256)throw new Error('Artifact SHA-256 mismatch');
-  return data; // pass these exact verified bytes to runtime, never reopen graph paths
+  return data;
  }finally{await fd.close();}
+}
+export async function readVerified(path,{sha256,bytes,limit}){
+ if(typeof sha256!=='string'||!SHA.test(sha256)||!Number.isSafeInteger(bytes)||bytes<1)throw new Error('Invalid verified read budget');
+ const data=await readBounded(path,limit,bytes);
+ if(createHash('sha256').update(data).digest('hex')!==sha256)throw new Error('Artifact SHA-256 mismatch');
+ return data;
 }
 export function parseJson(bytes){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
 export async function outsideRepo(directory,repository){

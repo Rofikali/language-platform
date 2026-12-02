@@ -28,3 +28,5 @@ ADR-0029: document-templates module owns frozen original catalog and strict ID l
 ADR-0030: docx-export module owns fixed package parts, bounded XML serialization and stored ZIP output; editor owns snapshot and composition gate; download helper owns explicit Blob/URL lifetime. No arbitrary archive import, network or dependency. Cache v15.
 
 ADR-0035: offline-policy owns active-namespace read and inert 503 recovery response; service-worker fetch adapter delegates only admitted shell paths. No network fallback or cache creation on miss/read error; existing UI owns explicit removal and user-controlled recovery. Cache v16. Nonadmitted requests unchanged; installation coherence/hosting separate.
+
+ADR-0039: research reader owns bounded descriptor bytes and stability checks; runtime inspector owns resolved root/package/entry containment and lock digest, not import execution or dependency sandbox. Runner imports only after inspection and verified graph intake. Operator owns immutable directories, provenance, rights and isolation. Public architecture unchanged.

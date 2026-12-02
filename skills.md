@@ -71,3 +71,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 - Keyboard/mobile usability: native buttons with activation-origin focus behavior, workspace anchor links, visible focus and bounded flex/grid widths. CDP 320/390 viewport, page overflow and palette dimensions, real Enter/Space/Tab activation and focus assertions. No physical device/AT claim. ADR-0037.
 
 - Contrast checks: WCAG relative luminance and ratio using actual Chromium computed opaque RGB, representative text/placeholder/border and native keyboard focus, light/dark themes. Preserve OS forced colors and native semantics; no full accessibility claim. ADR-0038.
+
+- Xlit intake: regular descriptor snapshot for metadata/graphs, byte caps and graph hashes, realpath containment of external pnpm package and actual resolved entry, lock digest reporting. Refuse symlink escapes, FIFO, parent fallback and wrong runtime version. Mock fixtures never import external code. ADR-0039.
