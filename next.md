@@ -41,3 +41,5 @@ PR #35 merged 1b92e145a749b3ee85e13b1fb4e3f3048e908d10; CI 46801478559 event job
 PR #36 merged e63b30308a9016386539380f3b8e1dd311a3f943; CI 46802376367 event job 143191801956 passed 120/120, exact manifest and deliberate corrupt HTTP 200 refusal; baseline 143191801578 passed 118/118. ADR-0037 candidate narrow-screen layout and keyboard focus; cache v18. Both jobs required; physical devices and assistive technology pending.
 
 PR #37 merged cf3f2bbbc2da32472db3a53fd23e7eee6efc2222; corrected CI 46802998326 both jobs passed 120/120 and real 320/390 CSS pixel keyboard layout/focus. ADR-0038 candidate representative contrast and language annotations, cache v19; both jobs required. Pinned Xlit config retried and still inaccessible; physical device and real model evidence outstanding.
+
+PR #38 merged 595c7dfbcaa360387118989d08ab7a387042c4c2; CI 46803670332 passed 120/120 both jobs, representative light/dark contrast. ADR-0039 research intake hardening candidate; pinned HF config and revision API inaccessible again, no real artifact/runtime execution. Continue other independent work after CI. No public change.

@@ -102,3 +102,6 @@ Preserve native control semantics and existing selection/IME guards; keyboard-ac
 
 ## Contrast evidence (ADR-0038)
 Use explicit theme control/focus/placeholder colors, preserve forced-colors behavior and native controls. Verify actual computed representative contrast >=4.5:1 text/placeholder and >=3:1 border/focus in light/dark Chromium. Do not equate sampled checks with WCAG conformance, forced-colors actual rendering, screen reader or physical device evidence. Update integrity and cache version with public changes.
+
+## Xlit external intake boundary (ADR-0039)
+Read untrusted external manifest and reviewed runtime package metadata/lock through bounded regular no-follow nonblocking descriptors, not stat then unbounded read. Graph read still requires exact registered SHA-256. Resolve actual runtime package and entry within reviewed external directory (internal pnpm symlink allowed, parent fallback or escape refused), report exact observed lock digest. Operator must keep reviewed directories immutable and independently audit runtime dependencies/WASM, rights and network isolation. Not a filesystem sandbox or lockfile authenticity proof. No download, install or real inference claim from mock tests.

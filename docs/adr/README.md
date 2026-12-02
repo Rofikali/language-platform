@@ -70,3 +70,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0037 Narrow-screen and keyboard navigation](0037-keyboard-mobile.md)
 
 - [0038 Representative contrast and language annotations](0038-contrast.md)
+
+- [0039 Bounded external research intake](0039-external-research-intake.md)
