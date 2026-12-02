@@ -82,3 +82,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0043 Actual Xlit evidence and bounded scoring](0043-xlit-scoring.md)
 
 - [0044 Bounded ranked Xlit research](0044-xlit-ranked.md)
+
+- [0045 Sustained Xlit lifecycle and comparison modes](0045-xlit-lifecycle.md)
