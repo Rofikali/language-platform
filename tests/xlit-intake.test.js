@@ -44,3 +44,5 @@ test('runtime inspection rejects entry symlink escape, lock symlink and oversize
   await writeFile(join(pkg,'package.json'),' '.repeat(65537));await assert.rejects(inspectRuntime(d),/size/);
  }finally{await rm(d,{recursive:true,force:true});}
 });
+
+test('owner-observed pinned target vocabulary size and SHA256 are mandatory',()=>{const m=manifest();assert.equal(m.files['tgt_vocab.json'].bytes,5680);assert.equal(m.files['tgt_vocab.json'].sha256,'8e966333b4891626f8f0d896fb4a2eca54a26d2c8db761add038c64b20efeae8');assert.equal(planBundle(m).length,5);for(const change of [x=>x.bytes=5679,x=>x.sha256='f'.repeat(64)]){const bad=manifest();change(bad.files['tgt_vocab.json']);assert.throws(()=>planBundle(bad),/registered/);}});

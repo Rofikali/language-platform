@@ -76,3 +76,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0040 Pinned Xlit artifact acquisition](0040-pinned-xlit-acquisition.md)
 
 - [0041 Read-only manual model acquisition inspection](0041-manual-model-inspection.md)
+
+- [0042 Owner-verified Xlit bundle and runtime review handoff](0042-verified-xlit-bundle.md)
