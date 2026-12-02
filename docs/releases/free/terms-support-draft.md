@@ -17,3 +17,5 @@ Save your work explicitly. Availability, compatibility and linguistic accuracy a
 - For security reports restrict access, acknowledge, assess affected revision and scope, contain, fix, regression test and coordinate disclosure. Do not promise a response SLA or legal notification deadline until approved.
 - Document retention/deletion and access arrangements for any actual support messages; do not assume the absence of an application database means absence of personal data.
 - Confirm operator contact, rights register, privacy notice, approved scope, accessibility and hosting evidence before release.
+
+**Draft update for editor history and unsaved-work warning:** Recent document versions and selections may remain in bounded tab-memory undo history, including after Clear. No automatic persistence or guarantee of secure erasure. Export and confirm your copy yourself. Acknowledge saved copy or accepted discard only when appropriate; the browser may not show a leave warning, particularly on mobile or forced exit. No recovery guarantee. Verify exact final scope before publishing.

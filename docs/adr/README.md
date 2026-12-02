@@ -122,3 +122,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0063 Local speech privacy admission](0063-local-speech-admission.md)
 
 - [0064 Bounded tab-memory editor history](0064-editor-history.md)
+
+- [0065 Unsaved-work warning and explicit acknowledgement](0065-unsaved-work.md)

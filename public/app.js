@@ -1,7 +1,7 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
 import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions,serializeCustomLexicon,decodeCustomDictionary,MAX_DICTIONARY_BYTES} from './transliteration.js';
-import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection,createDocumentHistory} from './documents.js';
+import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection,createDocumentHistory,createUnsavedTracker} from './documents.js';
 import {exportDocx,DOCX_MIME} from './docx-export.js';
 import {TEMPLATES,getTemplate} from './document-templates.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
@@ -13,7 +13,23 @@ let recognition=null,epoch=0,composition=false,documentRevision=0,importPending=
 const editorSnapshot=()=>({text:editor.value,start:editor.selectionStart,end:editor.selectionEnd,direction:editor.selectionDirection});
 const history=createDocumentHistory(editorSnapshot());let beforeEdit=null,compositionBefore=null;
 function historyControls(){const s=history.state();$('undo').disabled=composition||!s.canUndo;$('redo').disabled=composition||!s.canRedo;$('history-status').textContent=!s.tracked?'History paused for large document.':s.states+' recent edit(s) retained in this tab.';}
-function changed(){clearInspection();documentRevision++;count();historyControls();}
+const unsaved=createUnsavedTracker();let leaveGuardAttached=false;
+function beforeLeave(event){if(unsaved.dirty()){event.preventDefault();event.returnValue=true;}}
+function unsavedControls(){
+ const dirty=unsaved.dirty();
+ if(dirty&&!leaveGuardAttached){window.addEventListener('beforeunload',beforeLeave);leaveGuardAttached=true;}
+ if(!dirty&&leaveGuardAttached){window.removeEventListener('beforeunload',beforeLeave);leaveGuardAttached=false;}
+ $('acknowledge-saved').disabled=!dirty||composition;
+ $('unsaved-status').textContent=dirty?'Changes not acknowledged as saved. Export a copy before leaving.':'No unacknowledged edits. This app does not autosave.';
+}
+function changed(){unsaved.edited();unsavedControls();clearInspection();documentRevision++;count();historyControls();}
+$('acknowledge-saved').onclick=()=>{
+ if(composition||!unsaved.dirty())return;
+ const token=unsaved.token();
+ if(!confirm('Have you saved a copy or decided that these edits may be lost? This does not save a file.'))return;
+ if(composition||!unsaved.acknowledge(token))return;
+ unsavedControls();status.textContent='Leave warning acknowledged. No file was saved by this action.';
+};
 function count(){const value=editor.value;if(value.length>MAX_LIVE_METRIC_UNITS){$('count').textContent='Live counts paused above 1,048,576 UTF-16 units.';return;}const m=textMetrics(value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
 function clearInspection(){ $('inspection-rows').replaceChildren();$('inspection-status').textContent='Select text, then inspect.'; }
 $('clear-inspection').onclick=clearInspection;
@@ -50,7 +66,7 @@ editor.addEventListener('input',event=>{
  }
  beforeEdit=null;changed();
 });
-editor.addEventListener('compositionstart',()=>{composition=true;compositionBefore=editorSnapshot();beforeEdit=null;clearInspection();historyControls();});
+editor.addEventListener('compositionstart',()=>{composition=true;compositionBefore=editorSnapshot();beforeEdit=null;clearInspection();historyControls();unsavedControls();});
 editor.addEventListener('compositionend',()=>{composition=false;history.record(editorSnapshot(),compositionBefore);compositionBefore=null;beforeEdit=null;changed();});
 function restoreHistory(kind,focusEditor=true){
  if(composition)return;
@@ -243,4 +259,4 @@ start.onclick=async()=>{if(document.hidden){speechStatus.textContent='Open this 
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!stop.disabled){cancel();speechStatus.textContent='Speech stopped when page became hidden.';}});
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();beforeEdit=null;compositionBefore=null;history.reset(editorSnapshot());historyControls();});render();count();historyControls();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();beforeEdit=null;compositionBefore=null;history.reset(editorSnapshot());historyControls();});render();count();historyControls();unsavedControls();
