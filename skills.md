@@ -76,3 +76,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 
 - Job-directed Go ahead: resume explicit selected job until acceptance or real blocker; advance next eligible ordered job only after acceptance, or independent substeps compatible with selected job. Reconcile and document exact progress and resumable next action. Maximum useful serial work per invocation, no automatic schedule.
 - Pinned Xlit acquisition: explicit non-CI local command, immutable URL, bounded response streaming, approved HTTPS redirects, exact graph sizes/SHA256 and metadata Git blob checks, validate codec before graphs, observed manifest only after complete success. Partial files stay outside repo; no inference or approval. ADR-0040.
+
+- Manual acquisition fallback: pinned browser download, external directory, read-only bounded descriptor inspection, exact identity and UTF-8/codec verification, per-file partial evidence and nonzero incomplete exit. Observe manifest only after complete success; no automatic rights approval or inference. ADR-0041.
