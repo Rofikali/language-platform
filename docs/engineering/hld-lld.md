@@ -26,3 +26,5 @@ ADR-0028 documents module owns pure streaming metrics and bounded read-only sele
 ADR-0029: document-templates module owns frozen original catalog and strict ID lookup; UI owns selected ID and read-only preview; editor owns insertion, selection consent, revision and composition. No external corpus or stored data. Cache v14.
 
 ADR-0030: docx-export module owns fixed package parts, bounded XML serialization and stored ZIP output; editor owns snapshot and composition gate; download helper owns explicit Blob/URL lifetime. No arbitrary archive import, network or dependency. Cache v15.
+
+ADR-0035: offline-policy owns active-namespace read and inert 503 recovery response; service-worker fetch adapter delegates only admitted shell paths. No network fallback or cache creation on miss/read error; existing UI owns explicit removal and user-controlled recovery. Cache v16. Nonadmitted requests unchanged; installation coherence/hosting separate.

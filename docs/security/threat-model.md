@@ -28,3 +28,5 @@ ADR-0030: fixed export-only package names and internal relationship, escaped XML
 ADR-0033 reduces accidental stale cache namespace reuse: stable ownership prefix, monotonically increasing version for any committed public changes, including rollback. Exact commit comparisons with bounded Git subprocesses, no user shell interpretation. Runtime mixed-version/eviction and tab races remain separate risks.
 
 ADR-0034 exercises failed precache cleanup, waiting update and no forced activation with old clients, guarded removal, owned cache cleanup and unrelated cache preservation with synthetic data. App runtime unchanged. Cache eviction/mixed-version network fallback, origin-level contention, physical browser and hosting deployment remain separate risks.
+
+ADR-0035 mitigates eviction-induced mixed-generation shell bytes: admitted shell request gets active cache response or inert no-store 503, no network fallback/cache recreation. User-controlled recovery preserves open text until user closes; site data clear may remove browser-managed state, save/export first. Not an origin security boundary, atomic deployment or install-time consistency guarantee.
