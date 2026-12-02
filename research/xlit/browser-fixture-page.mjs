@@ -1,3 +1,4 @@
+import {runEditorFixture} from './editor-fixture.mjs';
 // Browser-only synthetic exercise of the same research client and protocol.
 import {createWorkerPredictor} from './worker-client.mjs';
 import {createPersistentWorkerSession} from './persistent-worker.mjs';
@@ -68,4 +69,4 @@ async function runOriginLease(){
   return {crossWorkerContention:true,released:true,recoveredAfterTermination:true};
  }finally{a.terminate();b.terminate();}
 }
-(async()=>({...await run(),persistent:await runPersistent(),verified:await runVerifiedSession(),lease:await runOriginLease()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
+(async()=>({...await run(),persistent:await runPersistent(),verified:await runVerifiedSession(),lease:await runOriginLease(),editor:await runEditorFixture()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
