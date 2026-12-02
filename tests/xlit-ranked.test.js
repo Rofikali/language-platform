@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createCodec,decodeWord} from '../research/xlit/decoder.mjs';
 import {decodeRanked} from '../research/xlit/beam.mjs';
 import {DRAFT_REFERENCES} from '../research/xlit/draft-references.mjs';
+import {compareDraft} from '../research/xlit/compare-draft.mjs';
 import {scoreRows} from '../research/xlit/score.mjs';
 const codec=createCodec({src_lang_token_idx:0,src_eos_idx:1,decoder_start_token_idx:2,tgt_pad_idx:0,tgt_unk_idx:1,tgt_eos_idx:2},['<as>','</s>','a'],['<pad>','<unk>','</s>','ক','খ','গ','x']);
 function fixture(fn){
@@ -37,4 +38,15 @@ test('draft reference inventory is bounded, distinct and diagnostic split explic
  assert.equal(DRAFT_REFERENCES.length,64);assert.equal(DRAFT_REFERENCES.filter(x=>x.split==='diagnostic').length,3);
  const score=scoreRows(DRAFT_REFERENCES.map(x=>({...x,candidates:x.references})));
  assert.equal(score.top1,1);assert.equal(score.cer,0);assert.ok(Object.isFrozen(DRAFT_REFERENCES[0].references));
+});
+
+test('draft comparison uses both algorithms, excludes diagnostics and disposes tensors',async()=>{
+ const f=fixture(p=>p.length===1?[-20,-20,-20,12,-20,-20,-20]:[-20,-20,12,-20,-20,-20,-20]);
+ const all=createCodec({src_lang_token_idx:0,src_eos_idx:1,decoder_start_token_idx:2,tgt_pad_idx:0,tgt_unk_idx:1,tgt_eos_idx:2},['<as>','</s>',...'abcdefghijklmnopqrstuvwxyz'],codec.target);
+ let tick=0;const result=await compareDraft({...f.args,codec:all,width:1,maxSteps:2,now:()=>++tick});
+ assert.equal(result.referenceStatus,'agent-draft-unreviewed');assert.equal(result.diagnosticRows,3);assert.equal(result.evaluationRows,61);assert.equal(result.greedy.rows,61);assert.equal(result.ranked.rows,61);assert.equal(result.rows.length,64);assert.ok(result.rows.every(x=>x.greedy==='ক'&&x.ranked[0]==='ক'&&x.greedyMs===1&&x.rankedMs===1));assert.equal(f.live.size,0);
+});
+test('abort during decoder execution releases result and encoder tensors',async()=>{
+ const controller=new AbortController();const f=fixture(()=>{controller.abort();return [-20,-20,0,1,2,3,0];});
+ await assert.rejects(decodeRanked({...f.args,signal:controller.signal}));assert.equal(f.live.size,0);
 });

@@ -14,6 +14,8 @@ function choices(logits,codec,prefix,width){
   if(id===c.tgt_pad_idx||id===c.tgt_unk_idx||(id===c.decoder_start_token_idx&&id!==c.tgt_eos_idx))continue;
   const logProbability=prefix.logProbability+(logits.data[id]-max)-normalizer;
   if(id===c.tgt_eos_idx){if(prefix.text&&/\p{Script=Bengali}$/u.test(prefix.text))end={...prefix,ids:[...prefix.ids,id],logProbability};continue;}
+  // A full per-prefix list cannot admit a strictly worse score (IDs scanned ascending).
+  if(next.length===width&&logProbability<next.at(-1).logProbability)continue;
   const token=target[id];
   if(!/^[\p{Script=Bengali}\u200c\u200d]+$/u.test(token))continue;
   const text=prefix.text+token;
