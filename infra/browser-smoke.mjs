@@ -218,3 +218,6 @@ try{
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100});
 }
+
+// Separate research-only synthetic worker fixture; no application assets changed.
+await import('./xlit-worker-browser-smoke.mjs');

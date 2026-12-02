@@ -90,3 +90,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0047 Xlit resource ownership](0047-xlit-ownership.md)
 
 - [0048 Isolated Xlit worker boundary](0048-xlit-worker.md)
+
+- [0049 Synthetic Chromium Xlit worker verification](0049-xlit-browser-worker.md)

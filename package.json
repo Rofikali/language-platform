@@ -17,7 +17,8 @@
     "test:offline:update": "node infra/offline-update-smoke.mjs",
     "shell:integrity": "node infra/shell-integrity.mjs --write",
     "model:acquire:xlit": "node research/xlit/acquire-local.mjs",
-    "model:inspect:xlit": "node research/xlit/inspect-local.mjs"
+    "model:inspect:xlit": "node research/xlit/inspect-local.mjs",
+    "test:browser:xlit": "node infra/xlit-worker-browser-smoke.mjs"
   },
   "engines": {
     "node": ">=22",
