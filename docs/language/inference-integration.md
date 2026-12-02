@@ -18,3 +18,5 @@ ADR-0019 adds local external-directory verified bundle and single-thread WASM re
 ADR-0020 adds diagnostic resampling for common WAV rates to 16 kHz mono, independent of blocked ONNX intake. Strict speech parser default remains 16 kHz; before ASR integration confirm model preprocessing, audio quality, microphone capture and native WER/CER. Local DNS failures and inaccessible pinned config remain; no unverified artifacts adopted.
 
 ADR-0022 local microphone signal experiment captures bounded mono PCM16 via AudioWorklet, hands in-memory WAV to existing diagnostic resampling and RMS worker. This is not model inference or transcription; physical device, model-specific front end and native linguistic evaluation still pending. No changes to pinned model intake gate.
+
+ADR-0025 dictionary phrase preview is independent of ONNX and does not establish inference or language accuracy. Pinned Xlit raw model_config.json and tree URL inaccessible during this review; no model bytes or external runtime adopted. Preserve exact artifact provenance, rights and evaluation gates.
