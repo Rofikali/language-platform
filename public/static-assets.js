@@ -24,6 +24,7 @@ export const ASSETS=Object.freeze([
  ['microphone-worklet.js',JS,true],
  ['offline-policy.js',JS,true],
  ['offline.js',JS,true],
+ ['shell-integrity.js',JS,false],
  ['speech.js',JS,true],
  ['static-assets.js',JS,true],
  ['style.css','text/css;charset=utf-8',true],

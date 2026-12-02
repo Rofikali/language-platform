@@ -9,3 +9,5 @@ assert.match(headers,/script-src 'self' 'wasm-unsafe-eval';/);assert.ok(!headers
 
 const publicEntries=await readdir('public',{withFileTypes:true});assert.ok(publicEntries.every(e=>e.isFile()&&!e.isSymbolicLink()),'Flat regular asset contract required');assert.deepEqual(publicEntries.map(e=>e.name).sort(),[...PUBLIC_FILES].sort(),'Public inventory differs from explicit registry');console.log('Canonical static asset inventory passed.');
 for(const p of ['docs/engineering/principles.md','docs/engineering/hld-lld.md','docs/engineering/algorithms.md','docs/engineering/verification.md','docs/releases/free/evidence-matrix.md','docs/adr/0016-imgengine-free-adoption.md'])await access(p);
+
+const {checkIntegrity}=await import('./shell-integrity.mjs');await checkIntegrity();console.log('Shell SHA-256 manifest matches current assets.');

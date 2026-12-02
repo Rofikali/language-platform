@@ -30,3 +30,5 @@ ADR-0033 reduces accidental stale cache namespace reuse: stable ownership prefix
 ADR-0034 exercises failed precache cleanup, waiting update and no forced activation with old clients, guarded removal, owned cache cleanup and unrelated cache preservation with synthetic data. App runtime unchanged. Cache eviction/mixed-version network fallback, origin-level contention, physical browser and hosting deployment remain separate risks.
 
 ADR-0035 mitigates eviction-induced mixed-generation shell bytes: admitted shell request gets active cache response or inert no-store 503, no network fallback/cache recreation. User-controlled recovery preserves open text until user closes; site data clear may remove browser-managed state, save/export first. Not an origin security boundary, atomic deployment or install-time consistency guarantee.
+
+ADR-0036 native SRI precache binds each shell response to expected versioned digest, refuses redirects and failed installation; manifest and worker trusted same-origin modules, not signatures. No defense against origin compromise, worker module replacement, storage tampering or complete deployment atomicity. Cache v17.

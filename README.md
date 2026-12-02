@@ -92,3 +92,8 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 
 ## Offline cache eviction safety (ADR-0035)
 An active service worker serves only its own cached shell bytes for admitted shell requests. A missing entry, missing namespace or cache read error returns inert HTTP 503 with recovery instructions; never fill a hole from a newer network deployment or recreate a missing cache. Save/export open text, remove offline cache, close tabs and reopen online; if UI cannot load, use browser site settings to clear this site's data. Uncached/nonallowlisted requests remain outside this policy. Cache v16. This reduces eviction-induced version mixing, not proof of atomic hosting deployment, mixed installation, origin contention or real rollback.
+
+## Integrity-checked offline install
+Cache v17 uses a version-bound SHA-256 manifest for every shell path, native browser Request integrity and no redirects. Run `pnpm shell:integrity` after changing public assets and increasing cache version; CI checks committed hashes. Wrong bytes must fail installation and preserve the old shell. This is consistency evidence, not a signed release or defense against a compromised origin. ADR-0036.
+
+Manual `go ahead` remains maximum useful verified progress per invocation, not a one-PR limit; document each milestone and continue until a genuine blocker or session boundary.
