@@ -46,3 +46,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0025 Bounded dictionary phrase preview](0025-roman-phrase.md)
 
 - [0026 Session custom Roman dictionary](0026-custom-roman-dictionary.md)
+
+- [0027 Ranked Roman dictionary key candidates](0027-ranked-roman-keys.md)

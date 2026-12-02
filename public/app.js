@@ -1,6 +1,6 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
-import {suggestion,previewPhrase,parseCustomLexicon} from './transliteration.js';
+import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
@@ -42,6 +42,21 @@ function refreshWord(){
  proposed=text?{source,text}:null;
  candidate.textContent=text||(romanComposing?'Finish composing first.':'No candidate in the active experimental dictionary.');
  useCandidate.disabled=!proposed;
+ const ranked=$('ranked-suggestions'),lexicon=customLexicon;
+ ranked.replaceChildren();
+ if(romanComposing)return;
+ for(const entry of rankedSuggestions(source,lexicon)){
+  const button=document.createElement('button');button.type='button';
+  const label=document.createElement('span');label.lang='as';label.textContent=entry.text;
+  const detail=document.createElement('span');detail.lang='en';detail.textContent=' · '+entry.key+' ('+(entry.kind==='prefix'?'prefix':'edit distance '+entry.cost)+')';
+  button.append(label,detail);
+  button.addEventListener('click',()=>{
+   if(romanComposing||composition)return;
+   if(roman.value!==source||customLexicon!==lexicon||!ranked.contains(button)){refreshWord();return;}
+   insert(entry.text);
+  });
+  ranked.append(button);
+ }
 }
 roman.addEventListener('input',refreshWord);
 roman.addEventListener('compositionstart',()=>{romanComposing=true;refreshWord();});

@@ -24,7 +24,7 @@ export function parseCustomLexicon(source){
   if(entries.size>=MAX_CUSTOM_ENTRIES)throw new RangeError('Custom dictionary exceeds '+MAX_CUSTOM_ENTRIES+' entries');
   entries.set(key,word);if(words.has(key))overrides++;
  }
- return Object.freeze({size:entries.size,overrides,lookup:key=>entries.get(key)});
+ return Object.freeze({size:entries.size,overrides,keys:Object.freeze([...entries.keys()]),lookup:key=>entries.get(key)});
 }
 export function previewPhrase(value,custom=null){
  if(typeof value!=='string'||value.length>MAX_PHRASE_UNITS||/[\uD800-\uDFFF\0]/u.test(value))throw new RangeError('Phrase outside supported text limits');
@@ -41,4 +41,40 @@ export function previewPhrase(value,custom=null){
  }
  append(value.slice(end));
  return {text:parts.join(''),converted,unknown,skipped};
+}
+
+export const MAX_RANKED_SUGGESTIONS=5;
+// Ordinary Levenshtein (not Damerau): two rolling rows, admitted ASCII keys only.
+export function romanDistance(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||!/^[a-z]{1,32}$/.test(a)||!/^[a-z]{1,32}$/.test(b))throw new RangeError('Invalid distance key');
+ if(a.length<b.length)[a,b]=[b,a];
+ let prev=new Uint8Array(b.length+1),next=new Uint8Array(b.length+1);
+ for(let j=0;j<=b.length;j++)prev[j]=j;
+ for(let i=1;i<=a.length;i++){
+  next[0]=i;
+  for(let j=1;j<=b.length;j++)next[j]=Math.min(prev[j]+1,next[j-1]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));
+  [prev,next]=[next,prev];
+ }
+ return prev[b.length];
+}
+function order(a,b){return a.tier-b.tier||a.cost-b.cost||(a.key<b.key?-1:a.key>b.key?1:0);}
+// Rank by prefix completion, then edit distance, then ASCII key. Exact match
+// remains in the existing exact lookup UI. Never auto-correct or mutate text.
+export function rankedSuggestions(value,custom=null){
+ const query=romanKey(value);if(query===null||query.length<2)return [];
+ const keys=new Set([...words.keys(),...(custom?.keys||[])]);
+ const best=[];
+ for(const key of keys){
+  if(key===query)continue;
+  let tier,cost;
+  if(key.startsWith(query)){tier=0;cost=key.length-query.length;}
+  else{
+   if(query.length<3||Math.abs(key.length-query.length)>2)continue;
+   cost=romanDistance(query,key);if(cost>2)continue;tier=1;
+  }
+  const entry={key,text:suggestion(key,custom),kind:tier===0?'prefix':'edit',tier,cost};
+  let i=0;while(i<best.length&&order(best[i],entry)<=0)i++;
+  if(i<MAX_RANKED_SUGGESTIONS){best.splice(i,0,entry);if(best.length>MAX_RANKED_SUGGESTIONS)best.pop();}
+ }
+ return best.map(({key,text,kind,cost})=>Object.freeze({key,text,kind,cost}));
 }

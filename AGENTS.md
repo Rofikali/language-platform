@@ -61,3 +61,6 @@ Share one original experimental dictionary across one-word and phrase tools. Who
 
 ## Session custom dictionary (ADR-0026)
 Parse bounded user-supplied literal roman=word snapshots before activation; ASCII raw key before casefold, Bengali-Assamese block letters/marks with internal joiners only, reject duplicates and invalid lines, no silent partial apply. Explicit custom precedence with override count. Snapshot closure is read-only; refresh word and invalidate phrase after apply/clear; guard IME and stale input identity. No autosave, upload, corpus adoption or linguistic correctness claim. Reset draft and active mapping on clear/pagehide; inserted document text remains user-controlled.
+
+## Ranked Roman keys (ADR-0027)
+Bound candidate scan to original 16 plus up to 128 custom keys; deduplicate by Roman key, exact lookup separate, prefix first then <=2 ordinary Levenshtein edits, deterministic ASCII tie order, top five only. No fuzzy for query shorter than three units, no automatic replacement, no linguistic or neural confidence claim. Current input, active immutable lexicon and live candidate ownership guards required at insertion; IME protected. Independent full-matrix and full-sort oracles plus offline DOM regression. No new corpus or dependency.

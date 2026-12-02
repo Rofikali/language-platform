@@ -44,3 +44,5 @@
 - Phrase preview: shared dictionary Map, bounded Unicode word-run scan, exact ASCII-key lookup, preserve separators/unknown/mixed-script tokens, explicit counts and current preview insertion, IME and stale preview refusal. Test literal string fixtures including dollar-ampersand without replacement-string interpolation when generating tests. ADR-0025.
 
 - Custom dictionary: parse bounded line mappings to a private Map; immutable lookup facade, atomic validation, case-insensitive duplicate refusal, custom precedence, output expansion cap, stale word/phrase guard, clear/pagehide reset. Unit and offline DOM tests, no new dependency or language corpus. ADR-0026.
+
+- Ranked Roman dictionary: bounded union of keys, two-row Levenshtein (ASCII <=32), prefix distance/tier and deterministic ASCII tie-break, bounded sorted top-five buffer, explicit current-snapshot insertion. Verify independent DP/full-sort oracle, maximum 128 custom entries, stale and composition guards. ADR-0027.

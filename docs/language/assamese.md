@@ -6,3 +6,5 @@ ADR-0021: editing keeps UTF-16 selection indices valid and prevents splitting va
 ADR-0025 reuses only the original 16 experimental Roman entries; no new linguistic data. Whole ASCII-letter keys match case-insensitively, preserve unknown, mixed-script/marked/identifier runs and punctuation. Counts reflect token substitution, not linguistic correctness. Context, proper nouns, URLs and compound tokens may require manual review; this is not a full transliterator or translator. Native speaker validation remains outstanding.
 
 ADR-0026 enables user-provided session mappings, no bundled new entries. Character checks accept letters/marks in shared Bengali-Assamese block with internal joiners, not proof of Assamese spelling or valid orthographic sequence. Custom precedence is explicit and no linguistic correction is performed. Users review all inserted output.
+
+ADR-0027 ranked alternatives are Roman-key prefix and ordinary edit-distance matches, not Assamese spelling or meaning judgments. No new bundled vocabulary; no confidence score, autocorrection or neural inference. Users choose explicitly. Native review remains pending.
