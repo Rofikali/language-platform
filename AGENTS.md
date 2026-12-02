@@ -52,3 +52,6 @@ Only explicit user gesture requests getUserMedia. One per-page lease shared with
 
 ## CI baseline verification (ADR-0023)
 The existing static-checks job verifies the event revision (PR merge ref or push SHA); verify-merged-source verifies the exact immutable PR base SHA using the same full static suite. On push, only static-checks executes; the PR-base job is skipped. Require both completed successful jobs for PR integration, confirm base still matches main and head is unchanged. Never merge temporary diagnostic branches or hardcode historical verification targets into main. Subsequent substantive PR base evidence verifies the preceding main revision without a separate diagnostic PR. If direct push-run evidence is unavailable, label the current post-merge run unobserved until exact-base execution; do not invent success. No ruleset change or release implied.
+
+## Literal document tools (ADR-0024)
+KMP search and replace are exact case-sensitive UTF-16 literal operations, not regex, spelling or normalization. Validate well-formed input and term length, bound input/output and count before allocating replacement pieces. Explicit confirmation, revision/IME guard and stop local speech before mutation. Test independent native reference and offline browser cancellation/acceptance; no document storage, network or third-party linguistic claims.
