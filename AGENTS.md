@@ -64,3 +64,6 @@ Parse bounded user-supplied literal roman=word snapshots before activation; ASCI
 
 ## Ranked Roman keys (ADR-0027)
 Bound candidate scan to original 16 plus up to 128 custom keys; deduplicate by Roman key, exact lookup separate, prefix first then <=2 ordinary Levenshtein edits, deterministic ASCII tie order, top five only. No fuzzy for query shorter than three units, no automatic replacement, no linguistic or neural confidence claim. Current input, active immutable lexicon and live candidate ownership guards required at insertion; IME protected. Independent full-matrix and full-sort oracles plus offline DOM regression. No new corpus or dependency.
+
+## Unicode inspection and metrics (ADR-0028)
+Preserve existing count semantics with single-pass O(1) scalar counters, no whole document arrays. Pause automatic metrics above 1048576 UTF-16 units; no new editor admission cap. Read-only explicit selection inspector <=128 units, validate range and full selected pairs, show numeric code points/byte widths/categories only using textContent. Snapshot clears on edit/composition/clear/pagehide; selection changes alone do not refresh it. No normalization, spelling or language correctness judgment. Independent prior-counter and TextEncoder oracles, offline DOM. No storage/network.

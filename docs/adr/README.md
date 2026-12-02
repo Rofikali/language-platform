@@ -48,3 +48,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0026 Session custom Roman dictionary](0026-custom-roman-dictionary.md)
 
 - [0027 Ranked Roman dictionary key candidates](0027-ranked-roman-keys.md)
+
+- [0028 Unicode selection inspection and live metrics](0028-unicode-inspection.md)

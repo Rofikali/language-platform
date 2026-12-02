@@ -86,6 +86,17 @@ try{
  await evaluate("(()=>{document.querySelector('#clear-dictionary').click();document.querySelector('#roman').dispatchEvent(new Event('compositionstart'))})()");
  assert.equal(await evaluate("document.querySelectorAll('#ranked-suggestions button').length"),0);
  await evaluate("document.querySelector('#roman').dispatchEvent(new Event('compositionend'))");
+ // Offline Unicode inspector reads selection, never mutates it, and clears stale snapshots.
+ assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='aৰৱর😀b';e.dispatchEvent(new Event('input'));e.setSelectionRange(1,6);document.querySelector('#inspect-selection').click();return {text:e.value,codes:[...document.querySelectorAll('#inspection-rows tr')].map(r=>r.children[1].textContent)}})()"),{text:'aৰৱর😀b',codes:['U+09F0','U+09F1','U+09B0','U+1F600']});
+ assert.equal(await evaluate("document.querySelector('#inspection-status').textContent.includes('13 UTF-8 bytes')"),true);
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.setSelectionRange(4,5);document.querySelector('#inspect-selection').click()})()");
+ assert.equal(await evaluate("document.querySelector('#inspection-status').textContent"),'Select complete Unicode code points.');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.setSelectionRange(0,1);document.querySelector('#inspect-selection').click();e.dispatchEvent(new Event('input'))})()");
+ assert.equal(await evaluate("document.querySelectorAll('#inspection-rows tr').length"),0);
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='a'.repeat(1048577);e.dispatchEvent(new Event('input'))})()");
+ assert.equal(await evaluate("document.querySelector('#count').textContent"),'Live counts paused above 1,048,576 UTF-16 units.');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='ৰৱ';e.dispatchEvent(new Event('input'))})()");
+ assert.equal(await evaluate("document.querySelector('#count').textContent"),'2 code points · 1 whitespace words · 1 lines');
  // Exercise actual WAV UI and WASM worker while offline using synthetic PCM samples.
  await evaluate("(()=>{const b=new ArrayBuffer(48),v=new DataView(b);for(const [p,t] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<4;i++)v.setUint8(p+i,t.charCodeAt(i));v.setUint32(4,40,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,4,true);v.setInt16(44,-16384,true);v.setInt16(46,16384,true);const d=new DataTransfer();d.items.add(new File([b],'fixture.wav',{type:'audio/wav'}));const el=document.querySelector('#audio-file');el.files=d.files;el.dispatchEvent(new Event('change'));document.querySelector('#audio-run').click()})()");
  await until(()=>evaluate("document.querySelector('#audio-status').textContent.includes('WebAssembly · 16000 Hz')"),'offline WASM audio UI');
@@ -119,7 +130,7 @@ try{
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
  assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, synthetic microphone AudioWorklet/track cleanup, offline literal search/replacement, phrase preview/insertion and stale preview refusal, custom dictionary atomic apply/clear, ranked candidate selection and stale refusal, removal, no external page HTTP requests. Fake microphone only; no physical microphone, real mobile or linguistic evidence.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, synthetic microphone AudioWorklet/track cleanup, offline literal search/replacement, phrase preview/insertion and stale preview refusal, custom dictionary atomic apply/clear, ranked candidate selection and stale refusal, Unicode inspection and live metric cap, removal, no external page HTTP requests. Fake microphone only; no physical microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}

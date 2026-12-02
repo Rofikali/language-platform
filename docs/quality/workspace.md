@@ -10,3 +10,5 @@ ADR-0025: Roman phrase preview preserves unknown/mixed-script tokens and separat
 ADR-0026: custom Roman mapping editor session-only, explicit whole-snapshot apply, visible override count, duplicate/invalid draft rejection, clear restores built-ins and invalidates previews. Test actual offline word and phrase use, atomic invalid apply and stale word refusal. Native linguistic and physical-device evidence separate.
 
 ADR-0027 related Roman keys: exact lookup separate, prefix first then bounded Levenshtein, stable tie order and maximum five. Explicit insertion guarded by current input, lexicon and attached button. Offline browser tests cover typo match, stale click and override refresh; no physical IME or linguistic evidence.
+
+ADR-0028 read-only Unicode selection snapshot: 128 UTF-16 units maximum, absolute UTF-16 offsets, numeric code point, widths and categories, no raw glyph field. Explicit inspection, clear on edits/composition/pagehide, labeled snapshot persists across selection-only changes. Streaming live counts maintain old semantics and pause above cap, no editing restriction. Independent oracle and offline actual DOM tests required.
