@@ -35,7 +35,7 @@
           "bytes": 8299518
         }
       ],
-      "notes": "2026-12-02 owner-provided Codespaces acquisition and subsequent read-only inspection output at source 4ad7096a7e73ece346ca1976fba9c72425ebd30a reports all five files VERIFIED, codec VERIFIED, complete true. All sizes and SHA256 pinned, three metadata Git blob IDs checked by existing inspector. Total 14408372 bytes. Previous agent environment DNS failure remains historical. Owner report, not agent-direct access or independent rerun. No model bytes in repository, no approved manifest, no runtime/inference or distribution approval.",
+      "notes": "2026-12-02 owner-provided Codespaces acquisition and subsequent read-only inspection output at source 4ad7096a7e73ece346ca1976fba9c72425ebd30a reports all five files VERIFIED, codec VERIFIED, complete true. All sizes and SHA256 pinned, three metadata Git blob IDs checked by existing inspector. Total 14408372 bytes. Previous agent environment DNS failure remains historical. Owner report, not agent-direct access or independent rerun. No model bytes in repository, no approved manifest, no runtime/inference or distribution approval. Superseding ADR-0043: owner explicitly approved private research and reported actual offline WASM smoke and repeat runs; no redistribution approval or browser inference. ADR-0052 uses the same five pinned sizes/digests for browser research.",
       "metadata": [
         {
           "path": "model_config.json",
