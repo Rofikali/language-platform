@@ -100,3 +100,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0052 Browser model-file integrity research](0052-xlit-browser-integrity.md)
 
 - [0053 Browser-compatible ranked session adapter](0053-xlit-browser-session.md)
+
+- [0054 Exact runtime archive audit](0054-xlit-runtime-archive.md)
