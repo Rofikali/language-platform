@@ -79,3 +79,6 @@ Optional local `pnpm test:docx:office` requires operator-provided LibreOffice/un
 
 ## Browser PDF evidence (ADR-0032)
 Keep browser Print / Save PDF distinct from custom PDF generation. Verify actual offline Chromium Page.printToPDF on synthetic content, native before/afterprint events, PDF signature/end marker, snapshot cleanup, unchanged editor and cache exclusion. If preinstalled pdftotext exists, independently check literal text and named UI exclusion; report absence as NOT RUN, never install automatically or claim visual/physical/font validation. No PDF fixture in public assets, no user data.
+
+## Offline cache transition (ADR-0033)
+Every PR changing committed public/ assets (including headers/worker/registry) must increase the canonical numeric shell cache version, preserve ownership prefix, and use a fresh version even for content rollback. Check immutable base vs event Git snapshots, never dirty worktree or user-controlled shell interpolation. No automatic version rewrite or bypass. Docs-only changes need no bump. PR transition check does not prove service-worker activation, multi-tab migration or direct push enforcement.

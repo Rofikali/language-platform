@@ -8,3 +8,5 @@ Maximum useful progress per manual go ahead (ADR-0020): complete as many seriall
 ADR-0031: optional office compatibility smoke is separately invoked with installed tools, does not add package/runtime/CI dependencies. Synthetic input, isolated profile and cleanup. Record exact exporter blob, tool version, archive/text/PDF result and separate manual visual review; do not claim unseen tools/platforms.
 
 ADR-0032: distinguish synthetic print event/CSS checks from actual browser PDF bytes and independent optional text extraction. Record exact result and extractor availability; do not infer visual/font or physical printing success. No user data or new runner install.
+
+ADR-0033: mandatory PR static-checks transition compares exact base/event public trees with canonical version check; shallow depth 2 to access merge parents. Failure blocks merge; no auto rewrite. Direct push still runs full static suite but does not run PR transition comparison. No runtime cache migration proof implied.

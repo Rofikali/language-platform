@@ -81,3 +81,6 @@ Plain-text A4 WordprocessingML export with three fixed ZIP parts, store-only det
 
 ## Browser PDF verification (ADR-0032)
 The existing Print / Save PDF feature uses browser print rendering, not a custom PDF engine. CI now requests a real synthetic PDF through Chromium DevTools while offline, verifies PDF signature/end marker, actual print events, document preservation and cleanup, and checks shell cache exclusion. If already available, pdftotext independently verifies literal text and absence of selected UI labels. Extractor absence is explicitly NOT RUN. Physical printing, visual/font review and mobile export remain separate.
+
+## Offline cache transition guard (ADR-0033)
+PR CI compares exact immutable base and event source public trees. Any committed public/ change requires a strictly increasing canonical shell cache version; rollback also uses a new version. Docs/test-only changes need no bump. No cache version or public asset change in this guard itself. Runtime update/multiple-tab and physical device behavior still require separate testing.

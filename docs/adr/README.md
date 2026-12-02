@@ -58,3 +58,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0031 Optional office compatibility evidence](0031-office-compatibility.md)
 
 - [0032 Actual browser PDF verification](0032-browser-pdf-evidence.md)
+
+- [0033 Offline shell cache transition guard](0033-cache-transition.md)
