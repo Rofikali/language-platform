@@ -78,3 +78,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 - Pinned Xlit acquisition: explicit non-CI local command, immutable URL, bounded response streaming, approved HTTPS redirects, exact graph sizes/SHA256 and metadata Git blob checks, validate codec before graphs, observed manifest only after complete success. Partial files stay outside repo; no inference or approval. ADR-0040.
 
 - Manual acquisition fallback: pinned browser download, external directory, read-only bounded descriptor inspection, exact identity and UTF-8/codec verification, per-file partial evidence and nonzero incomplete exit. Observe manifest only after complete success; no automatic rights approval or inference. ADR-0041.
+
+- Codespaces Job 1: owner checks quota, creates smallest personal Linux Codespace on main, checks clean checkout/Node >=22, runs existing acquisition or read-only inspection script against an external private directory, returns only non-sensitive JSON/error and stops compute. No dependency install needed for direct Node entrypoints. No runtime or production claim. See docs/language/xlit-codespaces.md.

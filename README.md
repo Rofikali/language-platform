@@ -111,3 +111,6 @@ The immutable upstream commit and both exact graph sizes/digests are confirmed. 
 
 ## Offline inspection of manually downloaded models (ADR-0041)
 If the explicit pinned downloader cannot reach Hugging Face, obtain the same five files through the immutable upstream file tree into a private external directory and run `pnpm model:inspect:xlit <external-directory>`. Read-only verification reports each metadata result, validates the codec before graph reads, and outputs an observed manifest only for a complete verified bundle. No files written, no network/runtime/import, no automatic approval. A partial result exits nonzero. Job 1 remains active; local DNS failure and target reconstruction mismatch remain documented.
+
+## Codespaces acquisition option
+For Job 1, use the smallest personal Codespace within remaining free quota and the existing explicit external-directory downloader/inspector. See [Codespaces research runbook](docs/language/xlit-codespaces.md). Node >=22 can execute the existing script targets directly with no dependency install. No Codespace execution or complete bundle is yet evidenced; no production hosting or paid usage authorized.
