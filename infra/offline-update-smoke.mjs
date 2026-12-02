@@ -1,5 +1,7 @@
 // Real Chromium update lifecycle with synthetic in-memory HTTP generations.
 import http from 'node:http';
+import {createHash} from 'node:crypto';
+import {renderIntegrity} from './shell-integrity.mjs';
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
@@ -9,7 +11,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {HTTP_TYPES,SHELL_PATHS} from '../public/static-assets.js';
 import {CACHE_NAME,CACHE_PREFIX} from '../public/offline-policy.js';
 const original=Number(CACHE_NAME.slice((CACHE_PREFIX+'v').length));
-assert.ok(Number.isSafeInteger(original)&&original>0&&original<Number.MAX_SAFE_INTEGER-3);
+assert.ok(Number.isSafeInteger(original)&&original>0&&original<Number.MAX_SAFE_INTEGER-4);
 const cacheName=n=>CACHE_PREFIX+'v'+n;
 const marker=n=>'LP_SYNTHETIC_GENERATION_'+n;
 const chrome=process.env.CHROME_BIN||'google-chrome';
@@ -19,17 +21,28 @@ const assets=new Map(await Promise.all(Object.keys(HTTP_TYPES).map(async path=>[
 const policy=assets.get('/offline-policy.js').toString('utf8');
 assert.ok(policy.includes("CACHE_PREFIX+'v"+original+"'"));
 const headers={};for(const line of (await readFile(new URL('../public/_headers',import.meta.url),'utf8')).split('\n')){const i=line.indexOf(':');if(line.startsWith('  ')&&i>0)headers[line.slice(0,i).trim()]=line.slice(i+1).trim();}
-let generation=original,failInstall=false,failedRequests=0;const served=new Map();
-const server=http.createServer((req,res)=>{
- const path=new URL(req.url,'http://localhost').pathname;
- served.set(path,(served.get(path)||0)+1);
- if(!assets.has(path)){res.writeHead(404,headers);res.end('Not found');return;}
- if(failInstall&&path==='/style.css'){failedRequests++;res.writeHead(503,headers);res.end('Synthetic installation failure');return;}
+let generation=original,failInstall=false,corruptInstall=false,failedRequests=0,corruptRequests=0;const served=new Map();
+function generationBytes(path){
  let data=assets.get(path);
  if(path==='/offline-policy.js')data=policy.replace("CACHE_PREFIX+'v"+original+"'","CACHE_PREFIX+'v"+generation+"'");
  if(path==='/sw.js')data=data.toString('utf8')+'\n// '+marker(generation)+'\n';
  if(path==='/style.css')data=data.toString('utf8')+'\n/* '+marker(generation)+' */\n';
  if(path==='/'||path==='/index.html')data=data.toString('utf8')+'\n<!-- '+marker(generation)+' -->\n';
+ return data;
+}
+const server=http.createServer((req,res)=>{
+ const path=new URL(req.url,'http://localhost').pathname;
+ served.set(path,(served.get(path)||0)+1);
+ if(!assets.has(path)){res.writeHead(404,headers);res.end('Not found');return;}
+ if(failInstall&&path==='/style.css'){failedRequests++;res.writeHead(503,headers);res.end('Synthetic installation failure');return;}
+ let data;
+ if(path==='/shell-integrity.js'){
+  const hashes=Object.fromEntries(SHELL_PATHS.map(p=>[p,createHash('sha256').update(generationBytes(p)).digest('hex')]));
+  data=renderIntegrity(cacheName(generation),hashes);
+ }else{
+  data=generationBytes(path);
+  if(corruptInstall&&path==='/style.css'){corruptRequests++;data=data.toString('utf8')+'\n/* mismatched bytes */\n';}
+ }
  res.writeHead(200,{...headers,'Content-Type':HTTP_TYPES[path],'Cache-Control':'no-store'});res.end(data);
 });
 const profile=await mkdtemp(join(tmpdir(),'lp-update-chrome-'));
@@ -79,8 +92,16 @@ try{
  assert.equal(await pageGeneration(a,original),true);assert.equal(await pageGeneration(b,original),true);
  assert.deepEqual(await cacheInventory(a,original),[...SHELL_PATHS].sort());
  console.log('Failed precache PASS: old clients/cache remain active; failed namespace removed.');
+ // An HTTP 200 with the wrong bytes must also fail integrity, not populate the new cache.
+ generation=original+2;failInstall=false;corruptInstall=true;await requestUpdate(a);
+ await until(()=>evaluate(a,"window.lpUpdateState==='redundant'"),'digest mismatch becomes redundant');
+ assert.ok(corruptRequests>0);
+ await until(async()=>!(await keys(a)).includes(cacheName(original+2)),'corrupt candidate cache cleanup');
+ assert.equal(await active(a),true);assert.equal(await active(b),true);
+ assert.equal(await pageGeneration(a,original),true);assert.equal(await pageGeneration(b,original),true);
+ console.log('Integrity mismatch PASS: HTTP 200 wrong bytes rejected; active shell preserved.');
  // A valid later candidate waits until both old clients have gone.
- generation=original+2;failInstall=false;await requestUpdate(a);
+ generation=original+3;corruptInstall=false;await requestUpdate(a);
  await until(()=>evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),'new worker waiting');
  assert.deepEqual(await keys(a),[cacheName(original),cacheName(generation),unrelated].sort());
  assert.equal(await pageGeneration(a,original),true);assert.equal(await pageGeneration(b,original),true);
@@ -117,7 +138,7 @@ try{
  assert.equal(await evaluate(c,"(async()=>{const cache=await caches.open("+JSON.stringify(cacheName(generation))+");for(const r of await cache.keys())if((await (await cache.match(r)).text()).includes("+JSON.stringify(privateMarker)+"))return false;return true})()"),true);
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1},c.session);
  // Simulate eviction while a different deployment is available on the network.
- const installed=generation;generation=original+3;
+ const installed=generation;generation=original+4;
  const beforeStyle=served.get('/style.css')||0,beforeRoot=served.get('/')||0;
  assert.equal(await evaluate(c,"(async()=>{const cache=await caches.open("+JSON.stringify(cacheName(installed))+");return cache.delete('/style.css')})()"),true);
  assert.deepEqual(await evaluate(c,"(async()=>{const r=await fetch('/style.css');return {status:r.status,body:(await r.text()).includes('Offline application cache incomplete'),type:r.headers.get('content-type')}})()"),{status:503,body:true,type:'text/plain;charset=utf-8'});

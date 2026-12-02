@@ -90,3 +90,9 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 
 ## Cache miss fail-closed (ADR-0035)
 For admitted shell paths, read only active cache namespace via CacheStorage.match; no cache creation or network fallback on missing entry/namespace or read failure. Return inert no-store text 503 and explicit recovery instructions; do not erase open documents or auto-unregister. User saves/exports text before removal/closing; browser site settings recovery if UI cannot load. Test exact namespace and real Chromium deliberate eviction while newer fixture exists, no network request, no namespace recreation, explicit removal/reopen. No broader atomic-hosting guarantee.
+
+## Go ahead keyword — maximum verified work
+Reaffirmed owner instruction: `go ahead`, regardless of capitalization or surrounding request wording, is the manual continuation keyword for any authorized engineer/agent. Do as much useful serial work as possible in that invocation; do not stop solely after one PR, a fixed count or a completed subtask. Reconcile prior evidence, fix failures within the same PR, merge only with all required checks, update root/scoped docs, then proceed to the next eligible milestone. Stop only for an actual safety, evidence, permission, resource or session limit and report it. No background schedule or release/spend authorization.
+
+## Shell integrity (ADR-0036)
+Every cached shell path must match the committed SHA-256 manifest for its cache version. Increase version and regenerate via pnpm shell:integrity on public changes; CI checks exact bytes with Node crypto. Native Request integrity plus redirect refusal protects precache from mismatched bytes; manifest itself is a worker module, not cached and not independently signed. Do not claim trusted origin compromise protection or atomic hosted release.
