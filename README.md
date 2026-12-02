@@ -23,7 +23,7 @@ Explicit opt-in service worker caches allowlisted application assets only; remov
 `pnpm test:browser` requires installed Chromium-compatible Google Chrome (override CHROME_BIN); uses isolated temporary profile and synthetic text, verifies online typing and offline cache behavior. Not a physical device/microphone test. `pnpm model:verify <candidate-id> <local-model-path>` checks a manually supplied model against advertised upstream hash, without downloading. Research only; no inference or distribution.
 
 ## Language inference research
-Original IndicXlit greedy decoder adapter for documented encoder/decoder contracts, bounded CTC collapse and 16 kHz PCM16 WAV parsing are in research/ with synthetic contract tests. The adapter accepts injected local runtime sessions; no real ONNX weights or runtime dependency, and no model inference/accuracy claim. See [ADR-0014](docs/adr/0014-inference-contracts.md) and [integration protocol](docs/language/inference-integration.md).
+Original IndicXlit greedy decoder adapter for documented encoder/decoder contracts, bounded CTC collapse and 16 kHz PCM16 WAV parsing are in research/ with synthetic contract tests. The adapter accepts injected local runtime sessions; no real ONNX weights or runtime dependency, and no production inference/accuracy claim. See [ADR-0014](docs/adr/0014-inference-contracts.md) and [integration protocol](docs/language/inference-integration.md).
 
 ## Local WAV audio check
 Choose a supported-rate PCM16 WAV (mono/stereo, maximum 30 s/2 MiB) and explicitly analyze in a disposable module worker. Actual scalar WASM RMS with equivalent JS fallback; peak and duration, not transcription or audio-quality certification. No upload or autosave. Offline shell includes code only. ADR-0015 documents scoped wasm-unsafe-eval permission; browser test exercises real WASM offline.
@@ -38,7 +38,7 @@ The audio controller admits one local read or worker at a time; a cancelled noni
 `pnpm test` includes deterministic independent PCM RMS and edit-distance oracles, boundary and malformed-container checks, and exhaustive small CTC fixtures. Chromium smoke includes a deliberately deferred synthetic file read, UI cancellation, real offline WASM retry and invalid WAV recovery. No physical memory, model accuracy or native-language validation implied.
 
 ## Verified local IndicXlit intake (research)
-The local-only harness checks the five-file bundle, hashes exact model buffers, validates codec and session names, then uses an operator-reviewed external pinned ONNX Runtime Web to run fixed words. See [research handoff](docs/language/xlit-local-research.md). Actual upstream weights/runtime have not been retrieved or executed; CI uses synthetic injected sessions only. No public asset or dependency change.
+The local-only harness checks the five-file bundle, hashes exact model buffers, validates codec and session names, then uses an operator-reviewed external pinned ONNX Runtime Web to run fixed words. See [research handoff](docs/language/xlit-local-research.md). Actual upstream weights/runtime executed in owner-controlled private research (ADR-0043); CI still uses synthetic injected sessions only. No public asset or dependency change.
 
 ## Maximum-progress manual workflow
 One `go ahead` means complete as much useful, serially verified engineering work as possible during that session, including synchronized docs. Continue to independent unblocked tasks after verified milestones; stop at real evidence, permission, resource or session limits. No automatic recurring schedule or release authorization.
@@ -115,7 +115,7 @@ If the explicit pinned downloader cannot reach Hugging Face, obtain the same fiv
 ## Codespaces acquisition option
 For Job 1, use the smallest personal Codespace within remaining free quota and the existing explicit external-directory downloader/inspector. See [Codespaces research runbook](docs/language/xlit-codespaces.md). Node >=22 can execute the existing script targets directly with no dependency install. No Codespace execution or complete bundle is yet evidenced; no production hosting or paid usage authorized.
 
-## Verified Xlit acquisition checkpoint (ADR-0042)
+## Historical verified Xlit acquisition checkpoint (ADR-0042; superseded by ADR-0043)
 Owner-provided Codespaces acquisition and subsequent independent read-only inspection output, source 4ad7096a7e73ece346ca1976fba9c72425ebd30a, Node v24.22.2, reports all five VERIFIED, codecStatus VERIFIED, complete true; total 14,408,372 bytes. Target vocabulary 5,680 bytes, SHA256 8e966333b4891626f8f0d896fb4a2eca54a26d2c8db761add038c64b20efeae8, existing Git blob pin retained. Other four sizes/hashes match register. No agent-direct access to external directory, no approved manifest, no inference. Untracked package-lock.json reported; preserve, do not commit or delete automatically.
 The byte acquisition gate is satisfied on owner evidence; independent rights review and actual runtime acceptance are separate. See [Codespaces runtime review](docs/language/xlit-runtime-review.md). No application dependency or model distribution authorized.
 

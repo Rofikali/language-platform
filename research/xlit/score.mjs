@@ -6,7 +6,7 @@ function scriptWord(s){
 }
 function words(a,min){
  if(!Array.isArray(a)||a.length<min||a.length>MAX_ALTERNATIVES)throw new Error('Invalid alternatives');
- const out=a.map(scriptWord);
+ const out=Array.from(a,scriptWord);
  if(new Set(out).size!==out.length)throw new Error('Duplicate alternative');
  return out;
 }

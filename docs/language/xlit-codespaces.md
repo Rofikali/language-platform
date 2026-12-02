@@ -1,6 +1,6 @@
 # Codespaces — Job 1 model acquisition runbook
 
-Status: operator procedure only; no Codespace has been created or executed by the agent. Job 1 remains incomplete. This is temporary cloud Linux research, not production hosting, deployment or actual inference.
+Status: historical operator procedure; acquisition and private inference completed on owner evidence (ADR-0043). No agent-direct Codespace execution. This is temporary cloud Linux research, not production hosting, deployment or actual inference.
 
 ## Cost boundary
 Use a personal-account Codespace only within the owner's remaining included usage, preferably the smallest available 2-core machine. GitHub Free personal allowance documented on 2026-12-02: 120 core-hours and 15 GB-month; a 2-core machine consumes 2 core-hours per active hour (up to 60 active hours if allowance unused). Actual account allowance, storage and budgets must be checked by the owner before creation. No paid usage authorized; stop if quota/budget is insufficient. Stopping saves compute, not storage; delete the temporary Codespace only after preserving reviewed evidence and any user-owned files needed, and with owner confirmation. No secret upload, port forwarding, prebuild or new service required.
@@ -38,6 +38,9 @@ If files already exist from manual downloads, use an external directory holding 
 ## Return evidence and stop
 Paste only the JSON inspection output (checks, sizes, digests, codecStatus, complete) or the exact non-sensitive error, and git status. Complete=true means the five bytes passed the registered checks, not licensing, runtime acceptance or production approval. No automatic copy/rename of observed manifest to manifest.json; independent provenance/rights review remains required. Job 2 is separate. Stop Codespace using command palette Codespaces: Stop Codespace or https://github.com/codespaces; storage can continue consuming allowance. Retain needed external files and evidence before deleting. No spend, unattended automation or deployment authorized.
 
-## Current owner evidence
+## Historical owner evidence (ADR-0042)
 Owner-provided Codespaces acquisition and subsequent independent read-only inspection output, source 4ad7096a7e73ece346ca1976fba9c72425ebd30a, Node v24.22.2, reports all five VERIFIED, codecStatus VERIFIED, complete true; total 14,408,372 bytes. Target vocabulary 5,680 bytes, SHA256 8e966333b4891626f8f0d896fb4a2eca54a26d2c8db761add038c64b20efeae8, existing Git blob pin retained. Other four sizes/hashes match register. No agent-direct access to external directory, no approved manifest, no inference. Untracked package-lock.json reported; preserve, do not commit or delete automatically.
 Do not repeat successful acquisition. Keep the bundle outside repository; do not commit the untracked npm lock. Continue with [external runtime review](xlit-runtime-review.md) and preserve the separate approval gates.
+
+## Superseding checkpoint
+See [actual evidence](xlit-actual-evidence.md). No additional owner terminal test required for accepted runs; preserve external directories and stop idle Codespace. New actual experiments remain separately gated.

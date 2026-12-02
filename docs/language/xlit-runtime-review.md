@@ -1,4 +1,5 @@
-# Codespaces — Job 2 runtime review preparation
+# Codespaces — historical Job 2 runtime review preparation
+Completed on owner evidence; see [actual evidence](xlit-actual-evidence.md). The steps below are retained for future approved environments, not a request to rerun.
 Prerequisite: owner supplied successful five-file inspection (ADR-0042); no need to download again. Technical acquisition complete. Independent rights and approval still required before inference. Original code/model MIT and converter same terms; preserve notices and assess provenance and dependency rights. No production distribution. 
 Use separate private external directory, no install into application repository. Check remaining free quota. Keep untracked application package-lock.json untouched and never commit it.
 ```bash

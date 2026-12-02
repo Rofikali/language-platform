@@ -18,3 +18,5 @@ test('Xlit scoring: code points, distinct Assamese characters and insertion erro
 test('Xlit scoring: bounds, duplicates and invalid input fail closed',()=>{
  for(const rows of [[],Array(257).fill(row('a',['ক'],[])),[row('a',[],[])],[row('a',['ক'],['ক','ক'])],[row('a',['ক'],['x'])],[row('a',['ক'.repeat(129)],[])],[row('a',['ক'],[]),row('A',['খ'],[])],[row('a!',['ক'],[])],[row('a',['ক'],['ক','খ','গ','ঘ','চ','ছ'])]])assert.throws(()=>scoreRows(rows));
 });
+
+test('Xlit scoring rejects sparse reference or candidate arrays',()=>{assert.throws(()=>scoreRows([row('a',Array(1),[])]));assert.throws(()=>scoreRows([row('a',['ক'],Array(1))]));});
