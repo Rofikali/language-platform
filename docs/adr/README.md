@@ -102,3 +102,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0053 Browser-compatible ranked session adapter](0053-xlit-browser-session.md)
 
 - [0054 Exact runtime archive audit](0054-xlit-runtime-archive.md)
+
+- [0055 Private verified model storage research](0055-xlit-model-store.md)
