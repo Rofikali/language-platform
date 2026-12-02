@@ -37,7 +37,13 @@ try{
  }
  await send('Emulation.clearDeviceMetricsOverride');
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0);document.querySelector('#keyboard button').focus()})()");
- const press=async(key,code,windowsVirtualKeyCode)=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode});};
+ const press=async(key,code,windowsVirtualKeyCode)=>{
+  const base={key,code,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode};
+  const text=key==='Enter'?'\r':key===' '?' ':null;
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',...base});
+  if(text!==null)await send('Input.dispatchKeyEvent',{type:'char',...base,text,unmodifiedText:text});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',...base});
+ };
  await press('Enter','Enter',13);await press('Enter','Enter',13);
  assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor');return {value:e.value,caret:e.selectionStart,focused:document.activeElement===document.querySelector('#keyboard button')}})()"),{value:'অঅ',caret:2,focused:true});
  await press('Tab','Tab',9);
