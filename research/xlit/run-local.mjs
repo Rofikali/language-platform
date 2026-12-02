@@ -7,10 +7,12 @@ import {createRequire} from 'node:module';
 import {performance} from 'node:perf_hooks';
 import {loadBundle,outsideRepo,parseJson,readBounded,MODEL_REVISION} from './local-bundle.mjs';
 import {decodeWord} from './decoder.mjs';
+import {compareDraft} from './compare-draft.mjs';
+import {measureLifecycle} from './lifecycle.mjs';
 export const RUNTIME_VERSION='1.23.2'; // evaluation pin, not a production dependency or latest-version assertion
 const WORDS=Object.freeze(['moi','axomiya','namaskar']);
 function sameNames(actual,expected){return Array.isArray(actual)&&actual.length===expected.length&&[...actual].sort().join('|')===[...expected].sort().join('|');}
-export async function runResearch(ort,bundle){
+export async function withResearchSessions(ort,bundle,task){
  if(!ort?.env?.wasm||!ort?.InferenceSession||typeof ort.Tensor!=='function')throw new Error('Invalid ONNX Runtime Web API');
  ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
  const opts={executionProviders:['wasm'],graphOptimizationLevel:'all'};
@@ -19,10 +21,24 @@ export async function runResearch(ort,bundle){
   encoder=await ort.InferenceSession.create(bundle.encoder,opts);
   decoder=await ort.InferenceSession.create(bundle.decoder,opts);
   if(!sameNames(encoder.inputNames,['src_tokens'])||!sameNames(encoder.outputNames,['encoder_out','encoder_padding_mask'])||!sameNames(decoder.inputNames,['prev_output_tokens','encoder_out','encoder_padding_mask'])||!sameNames(decoder.outputNames,['logits']))throw new Error('Unexpected ONNX session signature');
-  const loadMs=performance.now()-begin,results=[];
-  for(const word of WORDS){const t=performance.now();const text=await decodeWord({encoder,decoder,Tensor:ort.Tensor,codec:bundle.codec,word});results.push({word,text,elapsedMs:performance.now()-t});}
-  return {revision:MODEL_REVISION,runtime:RUNTIME_VERSION,provider:'wasm',threads:1,sessionLoadMs:loadMs,results,note:'Fixed synthetic words, not language accuracy or browser/mobile validation'};
+  return await task({encoder,decoder,Tensor:ort.Tensor,codec:bundle.codec,sessionLoadMs:performance.now()-begin});
  }finally{try{await decoder?.release();}finally{await encoder?.release();}}
+}
+const identity=()=>({revision:MODEL_REVISION,runtime:RUNTIME_VERSION,provider:'wasm',threads:1});
+export async function runResearch(ort,bundle){
+ return withResearchSessions(ort,bundle,async({sessionLoadMs,...args})=>{
+  const results=[];for(const word of WORDS){const t=performance.now();const text=await decodeWord({...args,word});results.push({word,text,elapsedMs:performance.now()-t});}
+  return {...identity(),sessionLoadMs,results,note:'Fixed synthetic words, not language accuracy or browser/mobile validation'};
+ });
+}
+export async function runComparison(ort,bundle,options={}){
+ return withResearchSessions(ort,bundle,async({sessionLoadMs,...args})=>({...identity(),sessionLoadMs,comparison:await compareDraft({...options,...args}),note:'Unreviewed draft reference comparison, not production accuracy'}));
+}
+export async function runLifecycle(ort,bundle,options={}){
+ const sampleMemory=options.sampleMemory??(()=>process.memoryUsage());
+ const beforeLoad=sampleMemory();
+ const result=await withResearchSessions(ort,bundle,async({sessionLoadMs,...args})=>({...identity(),sessionLoadMs,lifecycle:await measureLifecycle({...options,...args,sampleMemory})}));
+ return {...result,beforeLoad,afterRelease:sampleMemory(),note:'Memory snapshots in bytes; no GC, leak, device or whole-process bound claim'};
 }
 function within(root,path){
  const rel=relative(root,path);
@@ -43,8 +59,9 @@ export async function inspectRuntime(directory){
  return Object.freeze({entry,lockSha256:createHash('sha256').update(lock).digest('hex')});
 }
 async function main(){
- const [bundleArg,runtimeArg,...extra]=process.argv.slice(2);
- if(!bundleArg||!runtimeArg||extra.length)throw new Error('Usage: pnpm model:xlit <external-bundle-dir> <external-reviewed-runtime-dir>');
+ const [bundleArg,runtimeArg,mode,...extra]=process.argv.slice(2);
+ if(process.env.CI)throw new Error('Actual local model execution is prohibited in CI');
+ if(!bundleArg||!runtimeArg||extra.length||(mode!==undefined&&!['--compare','--lifecycle'].includes(mode)))throw new Error('Usage: pnpm model:xlit <external-bundle-dir> <external-reviewed-runtime-dir> [--compare|--lifecycle]');
  const root=fileURLToPath(new URL('../../',import.meta.url));
  const bundleDir=await outsideRepo(bundleArg,root),runtimeDir=await outsideRepo(runtimeArg,root);
  const manifest=parseJson(await readBounded(join(bundleDir,'manifest.json'),65536));
@@ -54,6 +71,7 @@ async function main(){
  const bundle=await loadBundle(bundleDir,manifest);
  const mod=await import(pathToFileURL(runtime.entry).href);
  const ort=mod.InferenceSession?mod:mod.default;
- console.log(JSON.stringify({...await runResearch(ort,bundle),runtimeLockSha256:runtime.lockSha256},null,2));
+ const run=mode==='--compare'?runComparison:mode==='--lifecycle'?runLifecycle:runResearch;
+ console.log(JSON.stringify({...await run(ort,bundle),runtimeLockSha256:runtime.lockSha256},null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();
