@@ -18,7 +18,8 @@
     "shell:integrity": "node infra/shell-integrity.mjs --write",
     "model:acquire:xlit": "node research/xlit/acquire-local.mjs",
     "model:inspect:xlit": "node research/xlit/inspect-local.mjs",
-    "test:browser:xlit": "node infra/xlit-worker-browser-smoke.mjs"
+    "test:browser:xlit": "node infra/xlit-worker-browser-smoke.mjs",
+    "model:inspect:xlit-runtime": "node research/xlit/audit-runtime-archive.mjs"
   },
   "engines": {
     "node": ">=22",
