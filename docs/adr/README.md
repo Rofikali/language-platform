@@ -72,3 +72,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0038 Representative contrast and language annotations](0038-contrast.md)
 
 - [0039 Bounded external research intake](0039-external-research-intake.md)
+
+- [0040 Pinned Xlit artifact acquisition](0040-pinned-xlit-acquisition.md)

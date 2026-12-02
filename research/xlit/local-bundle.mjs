@@ -14,10 +14,12 @@ export function planBundle(manifest){
  if(!manifest||manifest.schema!==1||manifest.repo!==candidate.repo||manifest.revision!==candidate.revision||!manifest.files||typeof manifest.files!=='object'||Array.isArray(manifest.files))throw new Error('Unexpected bundle identity');
  if(Object.keys(manifest.files).sort().join('|')!==[...MODEL_FILES].sort().join('|'))throw new Error('Exactly five bundle files required');
  return MODEL_FILES.map(name=>{
-  const record=manifest.files[name];const pinned=candidate.artifacts.find(a=>a.path===name);
+  const record=manifest.files[name];const pinned=candidate.artifacts.find(a=>a.path===name),meta=candidate.metadata.find(a=>a.path===name);
   const limit=pinned?25*1024*1024:1024*1024;
   if(!record||typeof record.sha256!=='string'||!SHA.test(record.sha256)||!Number.isSafeInteger(record.bytes)||record.bytes<1||record.bytes>limit)throw new Error('Invalid bounded artifact metadata: '+name);
-  if(pinned&&record.sha256!==pinned.sha256)throw new Error('Model digest differs from registered upstream digest: '+name);
+  const known=pinned||meta;
+  if(known?.sha256&&record.sha256!==known.sha256)throw new Error('Artifact digest differs from registered digest: '+name);
+  if(known?.bytes!==undefined&&record.bytes!==known.bytes)throw new Error('Artifact size differs from registered size: '+name);
   return Object.freeze({name,sha256:record.sha256,bytes:record.bytes,limit});
  });
 }
@@ -43,16 +45,33 @@ export async function readVerified(path,{sha256,bytes,limit}){
  if(createHash('sha256').update(data).digest('hex')!==sha256)throw new Error('Artifact SHA-256 mismatch');
  return data;
 }
+// Upstream Git blob ID is provenance evidence, not a substitute for SHA-256 or rights review.
+export function verifyArtifactIdentity(data,record){
+ if(!(data instanceof Uint8Array)||!record||typeof record.path!=='string')throw new Error('Invalid artifact identity input');
+ const sha256=createHash('sha256').update(data).digest('hex');
+ if(record.bytes!==undefined&&record.bytes!==data.length)throw new Error('Registered artifact size mismatch: '+record.path);
+ if(record.sha256&&record.sha256!==sha256)throw new Error('Registered artifact SHA-256 mismatch: '+record.path);
+ if(record.gitBlob){
+  const blob=createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
+  if(blob!==record.gitBlob)throw new Error('Registered Git blob mismatch: '+record.path);
+ }
+ return {bytes:data.length,sha256};
+}
+export function verifyModelMetadata(name,bytes){
+ const record=candidate.metadata.find(x=>x.path===name);
+ if(!record)throw new Error('Unknown model metadata');
+ return verifyArtifactIdentity(bytes,record);
+}
 export function parseJson(bytes){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
 export async function outsideRepo(directory,repository){
  const dir=await realpath(directory),root=await realpath(repository),rel=relative(root,dir);
  if(rel===''||(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+sep)))throw new Error('Research inputs must be outside repository');
  return dir;
 }
-export async function loadBundle(directory,manifest,{read=readVerified}={}){
+export async function loadBundle(directory,manifest,{read=readVerified,verifyMetadata=verifyModelMetadata}={}){
  const plans=planBundle(manifest),data=new Map();
  // Metadata first, fail closed before graph reads on invalid codec.
- for(const item of plans.filter(p=>metadata.includes(p.name)))data.set(item.name,parseJson(await read(join(directory,item.name),item)));
+ for(const item of plans.filter(p=>metadata.includes(p.name))){const bytes=await read(join(directory,item.name),item);verifyMetadata(item.name,bytes);data.set(item.name,parseJson(bytes));}
  const codec=createCodec(data.get('model_config.json'),data.get('src_vocab.json'),data.get('tgt_vocab.json'));
  const graphs=[];
  for(const item of plans.filter(p=>!metadata.includes(p.name)))graphs.push(await read(join(directory,item.name),item));
