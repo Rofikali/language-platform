@@ -1,19 +1,35 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
 import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions} from './transliteration.js';
-import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
+import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection} from './documents.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
 import {microphoneLock} from './microphone-lock.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
 let recognition=null,epoch=0,composition=false,documentRevision=0,importPending=false;
-function count(){const m=textMetrics(editor.value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
-function apply(result){documentRevision++;editor.value=result.text;editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
+function count(){const value=editor.value;if(value.length>MAX_LIVE_METRIC_UNITS){$('count').textContent='Live counts paused above 1,048,576 UTF-16 units.';return;}const m=textMetrics(value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
+function clearInspection(){ $('inspection-rows').replaceChildren();$('inspection-status').textContent='Select text, then inspect.'; }
+$('clear-inspection').onclick=clearInspection;
+$('inspect-selection').onclick=()=>{
+ clearInspection();
+ if(composition){$('inspection-status').textContent='Finish composing first.';return;}
+ try{
+  const result=inspectSelection(editor.value,editor.selectionStart,editor.selectionEnd);
+  $('inspection-status').textContent='Inspected snapshot: offsets '+result.start+'–'+result.end+' · '+result.points+' code points · '+result.units+' UTF-16 units · '+result.bytes+' UTF-8 bytes.';
+  for(const row of result.rows){
+   const tr=document.createElement('tr');
+   for(const value of [row.offset,row.code,row.units,row.bytes,row.category]){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}
+   $('inspection-rows').append(tr);
+  }
+ }catch(e){$('inspection-status').textContent=e.message;}
+};
+
+function apply(result){clearInspection();documentRevision++;editor.value=result.text;editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
 function insert(text){if(composition){status.textContent='Finish composing first.';return;}apply(insertText(editor.value,editor.selectionStart,editor.selectionEnd,text));}
 function render(){keyboard.replaceChildren();editor.lang=language.value.split('-')[0];for(const group of keyGroups(language.value)){const field=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=group.label;legend.lang=editor.lang;field.append(legend);const row=document.createElement('div');row.className='keyboard';for(const key of group.keys){const btn=document.createElement('button');btn.type='button';btn.textContent=key;btn.lang=editor.lang;btn.addEventListener('pointerdown',e=>e.preventDefault());btn.addEventListener('click',()=>insert(key));row.append(btn);}field.append(row);keyboard.append(field);}}
 function cancel(){epoch++;const previous=recognition;recognition=null;if(previous){try{previous.abort();}catch{}}start.disabled=false;stop.disabled=true;}
-language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('input',()=>{documentRevision++;count();});editor.addEventListener('compositionstart',()=>{composition=true;});editor.addEventListener('compositionend',()=>{composition=false;count();});
+language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('input',()=>{clearInspection();documentRevision++;count();});editor.addEventListener('compositionstart',()=>{composition=true;clearInspection();});editor.addEventListener('compositionend',()=>{composition=false;count();});
 $('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('backspace').onclick=()=>{if(!composition)apply(deletePrevious(editor.value,editor.selectionStart,editor.selectionEnd));};
 $('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
@@ -132,4 +148,4 @@ start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composi
  }catch(e){release();if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();});render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();});render();count();

@@ -46,3 +46,5 @@
 - Custom dictionary: parse bounded line mappings to a private Map; immutable lookup facade, atomic validation, case-insensitive duplicate refusal, custom precedence, output expansion cap, stale word/phrase guard, clear/pagehide reset. Unit and offline DOM tests, no new dependency or language corpus. ADR-0026.
 
 - Ranked Roman dictionary: bounded union of keys, two-row Levenshtein (ASCII <=32), prefix distance/tier and deterministic ASCII tie-break, bounded sorted top-five buffer, explicit current-snapshot insertion. Verify independent DP/full-sort oracle, maximum 128 custom entries, stale and composition guards. ADR-0027.
+
+- Unicode inspection: stream code-point/whitespace/CRLF metrics (constant counters), pause live count over 1 Mi UTF-16 units, validate bounded selection, calculate UTF-8 widths per code point, show numeric rows and simple categories with absolute UTF-16 offsets. Clear on mutation/composition/pagehide; test prior count oracle, TextEncoder, split pair and offline DOM. ADR-0028.

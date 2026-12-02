@@ -8,3 +8,5 @@ ADR-0025 reuses only the original 16 experimental Roman entries; no new linguist
 ADR-0026 enables user-provided session mappings, no bundled new entries. Character checks accept letters/marks in shared Bengali-Assamese block with internal joiners, not proof of Assamese spelling or valid orthographic sequence. Custom precedence is explicit and no linguistic correction is performed. Users review all inserted output.
 
 ADR-0027 ranked alternatives are Roman-key prefix and ordinary edit-distance matches, not Assamese spelling or meaning judgments. No new bundled vocabulary; no confidence score, autocorrection or neural inference. Users choose explicitly. Native review remains pending.
+
+ADR-0028 numeric selection inspector distinguishes U+09F0 Assamese ra, U+09F1 Assamese wa and U+09B0 Bengali ra; simple labels and mark categories are not proof of language or orthographic validity. No normalization or character replacement. Offsets are UTF-16 units, not grapheme positions.
