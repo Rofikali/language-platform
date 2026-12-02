@@ -106,3 +106,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0055 Private verified model storage research](0055-xlit-model-store.md)
 
 - [0056 Explicit private model session lifecycle](0056-xlit-model-lifecycle.md)
+
+- [0057 Origin-wide private model session lease](0057-xlit-origin-lease.md)

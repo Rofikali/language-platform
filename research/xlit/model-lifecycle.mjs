@@ -3,6 +3,7 @@
 import {wordKey,validatedPrediction} from './worker-protocol.mjs';
 import {createPinnedModelStore} from './model-store.mjs';
 import {openRankedSession} from './session-pair.mjs';
+import {createLeaseFactory,createLeasedModelLifecycle} from './model-lease.mjs';
 export function createModelLifecycle({store,openSession}){
  if(!store||!['install','restore','remove'].every(k=>typeof store[k]==='function')||typeof openSession!=='function')throw new Error('Verified store and reviewed session factory required');
  let phase='cold',session=null;
@@ -65,11 +66,12 @@ export function createModelLifecycle({store,openSession}){
 }
 // Private storage opt-in and externally reviewed runtime loader remain separate prerequisites.
 // This factory is not a security boundary or distribution approval, and is not used by public UI.
-export function createPinnedBrowserLifecycle({approved=false,loadReviewedRuntime,width=3,maxSteps=40,idb,locks}={}){
+export function createPinnedBrowserLifecycle({approved=false,loadReviewedRuntime,width=3,maxSteps=40,idb,locks=globalThis.navigator?.locks}={}){
  if(typeof loadReviewedRuntime!=='function'||!Number.isInteger(width)||width<1||width>5||!Number.isInteger(maxSteps)||maxSteps<1||maxSteps>40)throw new Error('Reviewed runtime loader and valid decoder budget required');
  const store=createPinnedModelStore({approved,idb,locks});
- return createModelLifecycle({store,async openSession(bundle,{signal}){
+ const lifecycle=createModelLifecycle({store,async openSession(bundle,{signal}){
   signal?.throwIfAborted();const ort=await loadReviewedRuntime({signal});signal?.throwIfAborted();
   return openRankedSession(ort,bundle,{signal,width,maxSteps});
  }});
+ return createLeasedModelLifecycle({lifecycle,acquire:createLeaseFactory({locks})});
 }

@@ -3,9 +3,10 @@ import {fixtureBundle,fixtureRuntime} from './browser-session-fixture.mjs';
 import {createSyntheticModelStore,MODEL_STORE_NAME} from './model-store.mjs';
 import {openRankedSession} from './session-pair.mjs';
 import {createModelLifecycle} from './model-lifecycle.mjs';
+import {createLeaseFactory,createLeasedModelLifecycle,SYNTHETIC_SESSION_LOCK} from './model-lease.mjs';
 export async function runModelLifecycleFixture(){
  const {files,plan}=await fixtureBundle(),store=createSyntheticModelStore({plan}),f=fixtureRuntime();
- const lifecycle=createModelLifecycle({store,openSession:(bundle,{signal})=>openRankedSession(f.ort,bundle,{signal,width:1,maxSteps:3})});
+ const lifecycle=createLeasedModelLifecycle({lifecycle:createModelLifecycle({store,openSession:(bundle,{signal})=>openRankedSession(f.ort,bundle,{signal,width:1,maxSteps:3})}),acquire:createLeaseFactory({name:SYNTHETIC_SESSION_LOCK})});
  await lifecycle.install(files);await lifecycle.open();
  for(let i=0;i<2;i++)if((await lifecycle.predict('moi')).candidates[0].text!=='মই')throw new Error('Synthetic lifecycle prediction failed');
  await lifecycle.remove();
