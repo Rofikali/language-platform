@@ -24,6 +24,8 @@ export function createWorkerPredictor({makeWorker,timeoutMs=DEFAULT_TIMEOUT,sche
      for(const k of ['onmessage','onerror','onmessageerror'])try{worker[k]=null;}catch(e){errors.push(e);}
      try{await worker.terminate();}catch(e){errors.push(e);poisoned=true;}
     }
+    // A response is not publishable until cleanup settles; cancellation can occur during termination.
+    if(ok&&signal?.aborted){ok=false;value=signal.reason;}
     active=false;
     if(errors.length){reject(new AggregateError(ok?errors:[value,...errors],'Worker cleanup failed',{cause:ok?errors[0]:value}));return;}
     if(ok)resolve(value);else reject(value);

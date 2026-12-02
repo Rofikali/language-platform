@@ -47,3 +47,12 @@ test('real Node worker thread structured clone and asynchronous termination with
  }});
  assert.deepEqual(await predict('moi'),prediction);
 });
+
+test('abort during successful asynchronous termination suppresses publication',async()=>{
+ let done;const f=fixture({terminate:()=>new Promise(r=>{done=r;})});const c=new AbortController();
+ const p=f.predict('moi',{signal:c.signal});const w=f.workers[0];w.onmessage({data:successFor(w.sent[0].id,prediction)});c.abort();await assert.rejects(f.predict('ami'),/already active/);done();await assert.rejects(p,e=>e.name==='AbortError');assert.equal(w.terminated,1);
+});
+test('synchronous postMessage failure terminates worker and releases admission',async()=>{
+ let created=0,terminated=0;const p=createWorkerPredictor({makeWorker(){created++;return {postMessage(){throw new Error('send failure');},terminate(){terminated++;}};}});
+ await assert.rejects(p('moi'),/send failure/);await assert.rejects(p('ami'),/send failure/);assert.equal(created,2);assert.equal(terminated,2);
+});
