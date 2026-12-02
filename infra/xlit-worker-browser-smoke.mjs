@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 const assets=new Map([['/',['text/html;charset=utf-8','<!doctype html><meta charset="utf-8"><title>Research worker fixture</title><script type="module" src="/fixture-page.mjs"></script>']],['/favicon.ico',['image/x-icon',Buffer.alloc(0)]]]);
-for(const [path,file] of [['/fixture-page.mjs','../research/xlit/browser-fixture-page.mjs'],['/fixture-worker.mjs','../research/xlit/browser-fixture-worker.mjs'],['/worker-client.mjs','../research/xlit/worker-client.mjs'],['/worker-protocol.mjs','../research/xlit/worker-protocol.mjs'],['/persistent-worker.mjs','../research/xlit/persistent-worker.mjs'],['/fixture-session-worker.mjs','../research/xlit/browser-fixture-session-worker.mjs']])assets.set(path,['text/javascript;charset=utf-8',await readFile(new URL(file,import.meta.url))]);
+for(const [path,file] of [['/fixture-page.mjs','../research/xlit/browser-fixture-page.mjs'],['/fixture-worker.mjs','../research/xlit/browser-fixture-worker.mjs'],['/worker-client.mjs','../research/xlit/worker-client.mjs'],['/worker-protocol.mjs','../research/xlit/worker-protocol.mjs'],['/persistent-worker.mjs','../research/xlit/persistent-worker.mjs'],['/fixture-session-worker.mjs','../research/xlit/browser-fixture-session-worker.mjs'],["/fixture-verified-worker.mjs","../research/xlit/browser-fixture-verified-worker.mjs"],["/browser-session-fixture.mjs","../research/xlit/browser-session-fixture.mjs"],["/browser-bundle.mjs","../research/xlit/browser-bundle.mjs"],["/decoder.mjs","../research/xlit/decoder.mjs"],["/ownership.mjs","../research/xlit/ownership.mjs"],["/session-pair.mjs","../research/xlit/session-pair.mjs"],["/beam.mjs","../research/xlit/beam.mjs"]])assets.set(path,['text/javascript;charset=utf-8',await readFile(new URL(file,import.meta.url))]);
 const served=[];const headers={'Content-Security-Policy':"default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'",'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'};
 const server=http.createServer((req,res)=>{
  served.push(req.url);const asset=req.method==='GET'&&assets.get(req.url);
@@ -32,11 +32,12 @@ try{
  ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);});
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
  const result=await until(()=>evaluate('globalThis.lpWorkerResult'),'synthetic module worker exercise');
- assert.deepEqual(result,{ok:true,created:6,terminated:6,persistent:{created:4,terminated:4}});assert.deepEqual(exceptions,[]);
+ assert.deepEqual(result,{ok:true,created:6,terminated:6,persistent:{created:4,terminated:4},verified:{creates:2,words:2,releases:2,live:0,corruptRefused:true}});assert.deepEqual(exceptions,[]);
  assert.ok(served.includes('/fixture-worker.mjs'));assert.ok(served.includes('/fixture-session-worker.mjs'));assert.ok(served.includes('/persistent-worker.mjs'));assert.ok(served.includes('/worker-protocol.mjs'));assert.ok(served.every(x=>assets.has(x)));
  assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[]);
  console.log('Xlit synthetic Chromium module worker PASS: structured clone, failure and invalid identity refusal, active request refusal, abort, timeout, recovery and six termination requests. No ONNX, real model, mobile or physical memory claim.');
  console.log('Xlit persistent Chromium worker PASS: session state reuse, graceful close, cancellation, failure retirement, fresh state after reopen and four termination requests. Synthetic only.');
+ console.log('Xlit browser verified-session PASS: actual Web Crypto File digest, corruption refusal, synthetic ranked session pair, two predictions and release. No actual ONNX.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('CDP closed'));}ws.close();}
  if(browser&&browser.exitCode===null&&browser.signalCode===null){browser.kill();await until(()=>browser.exitCode!==null||browser.signalCode!==null,'browser cleanup',5000).catch(()=>browser.kill('SIGKILL'));}

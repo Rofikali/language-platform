@@ -98,3 +98,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0051 Persistent Chromium Xlit session verification](0051-xlit-persistent-chromium.md)
 
 - [0052 Browser model-file integrity research](0052-xlit-browser-integrity.md)
+
+- [0053 Browser-compatible ranked session adapter](0053-xlit-browser-session.md)

@@ -42,6 +42,7 @@ export async function verifyBlob(file,pin,{signal}={}){
 // Only the fixed-pin entrypoint below is eligible for actual browser model intake.
 export async function verifyFileSet(files,plan,{signal}={}){
  signal?.throwIfAborted();checkPlan(plan);
+ plan=Object.freeze(Array.from(plan,p=>Object.freeze({name:p.name,bytes:p.bytes,sha256:p.sha256})));
  const indexed=indexFiles(files,plan);
  const read=p=>verifyBlob(indexed.get(p.name),p,{signal});
  const meta=[];

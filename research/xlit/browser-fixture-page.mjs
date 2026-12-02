@@ -42,4 +42,8 @@ async function runPersistent(){
  await host.close();expect(created===4&&terminated===4&&host.state()==='cold','all persistent workers retired');
  return {created,terminated};
 }
-(async()=>({...await run(),persistent:await runPersistent()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
+async function runVerifiedSession(){
+ const w=new Worker('/fixture-verified-worker.mjs',{type:'module'});
+ try{return await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Verified fixture timeout')),5000);w.onmessage=e=>{clearTimeout(timer);e.data?.ok?resolve(e.data.stats):reject(new Error('Verified session fixture failed'));};w.onerror=()=>{clearTimeout(timer);reject(new Error('Verified worker failed'));};w.postMessage('start');});}finally{w.terminate();}
+}
+(async()=>({...await run(),persistent:await runPersistent(),verified:await runVerifiedSession()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
