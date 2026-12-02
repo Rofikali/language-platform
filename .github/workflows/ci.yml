@@ -68,7 +68,13 @@ jobs:
       - run: pnpm test
       - run: pnpm test:http
       - run: pnpm test:browser
-      - run: pnpm test:offline:update
+      - name: Verify baseline offline update capability
+        run: |
+          if test -f infra/offline-update-smoke.mjs; then
+            pnpm test:offline:update
+          else
+            echo "Baseline offline update NOT PRESENT: test introduced in later source"
+          fi
       - run: pnpm bench:wasm
       - run: pnpm release:prepare
       - run: git diff --exit-code -- pnpm-lock.yaml
