@@ -110,3 +110,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0057 Origin-wide private model session lease](0057-xlit-origin-lease.md)
 
 - [0058 Explicit editor suggestion research boundary](0058-xlit-editor-suggestions.md)
+
+- [0059 Draft quality and abstention baseline](0059-xlit-draft-baseline.md)

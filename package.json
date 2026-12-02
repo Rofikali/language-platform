@@ -19,7 +19,8 @@
     "model:acquire:xlit": "node research/xlit/acquire-local.mjs",
     "model:inspect:xlit": "node research/xlit/inspect-local.mjs",
     "test:browser:xlit": "node infra/xlit-worker-browser-smoke.mjs",
-    "model:inspect:xlit-runtime": "node research/xlit/audit-runtime-archive.mjs"
+    "model:inspect:xlit-runtime": "node research/xlit/audit-runtime-archive.mjs",
+    "model:score:xlit-draft": "node research/xlit/report-draft-baseline.mjs"
   },
   "engines": {
     "node": ">=22",
