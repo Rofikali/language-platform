@@ -56,3 +56,5 @@
 - Optional DOCX office smoke: operator-provided LibreOffice/unzip, isolated temp profile and synthetic fixture, unzip integrity, Writer text recovery, PDF conversion, finally cleanup; record exact source and actual tool version. Manual visual inspection and Word/mobile validation separate. ADR-0031.
 
 - PDF browser smoke: CDP Page.printToPDF with CSS page size and no browser headers, synthetic content, verify signature/EOF and actual print events, cleanup/cache exclusion; optional preinstalled pdftotext literal text/selected UI exclusion check with explicit NOT RUN if missing. No physical print/visual claim. ADR-0032.
+
+- Cache transition: exact Git base/event SHA, shallow two-parent checkout, committed public tree diff, stable ownership prefix, strictly increasing canonical version on changes, reject stale rollback; fixture tests in disposable Git directory. No auto rewrite; separate browser update/migration evidence. ADR-0033.

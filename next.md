@@ -27,3 +27,5 @@ Manual go ahead continues as many serially verified, useful unblocked tasks as p
 Authoritative adoption: docs/engineering/principles.md; HLD/LLD, algorithms and verification linked there and in README. Free release evidence: docs/releases/free/evidence-matrix.md. Continue actual ONNX intake when verified artifacts/runtime available; no speculative dependency or paid service.
 
 PR #31 merged f294e8bb05e86d1595f5ad680b60ce30748753ff, CI 46797238458 both jobs passed; optional Writer smoke and recorded actual local compatibility. ADR-0032 candidate extends real offline Chromium PDF verification. Actual model intake and native/physical evidence still gated.
+
+PR #32 merged 2a088c312adf0729c627625999668f1a35f53af9; CI 46799411254 both jobs passed 111/111, actual offline browser PDF bytes/event cleanup passed, pdftotext unavailable (extraction NOT RUN). ADR-0033 adds committed public-cache transition guard; both jobs required. Actual browser migration/multiple tabs, real model and physical evidence pending.
