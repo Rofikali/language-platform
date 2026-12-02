@@ -35,6 +35,8 @@ jobs:
         run: pnpm test:http
       - name: Chromium browser smoke (synthetic data only)
         run: pnpm test:browser
+      - name: Chromium offline shell update and multi-tab migration
+        run: pnpm test:offline:update
       - name: WASM research measurements (no performance gate)
         run: pnpm bench:wasm
       - name: Build review-only static candidate
@@ -66,6 +68,13 @@ jobs:
       - run: pnpm test
       - run: pnpm test:http
       - run: pnpm test:browser
+      - name: Verify baseline offline update capability
+        run: |
+          if test -f infra/offline-update-smoke.mjs; then
+            pnpm test:offline:update
+          else
+            echo "Baseline offline update NOT PRESENT: test introduced in later source"
+          fi
       - run: pnpm bench:wasm
       - run: pnpm release:prepare
       - run: git diff --exit-code -- pnpm-lock.yaml

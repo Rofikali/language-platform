@@ -20,3 +20,5 @@ ADR-0031: optional office smoke needs operator-installed LibreOffice/unzip only;
 ADR-0032 adds real Chromium PDF generation regression with optional preinstalled extractor; no public asset changes or cache bump. Record actual CI and separate physical/visual print and office compatibility gates.
 
 ADR-0033: every public asset change requires increasing shell version including rollback to older content. Verify PR cache transition, then separately test actual update/activation/removal and mixed-version risks before release. No public asset change in guard itself.
+
+ADR-0034 requires synthetic Chromium update lifecycle in existing CI; actual deployed asset consistency, versioned rollback, cache eviction and physical-device migration still require independent release evidence. No public asset or cache version change.

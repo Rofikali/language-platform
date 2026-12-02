@@ -1,0 +1,129 @@
+// Real Chromium update lifecycle with synthetic in-memory HTTP generations.
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {HTTP_TYPES,SHELL_PATHS} from '../public/static-assets.js';
+import {CACHE_NAME,CACHE_PREFIX} from '../public/offline-policy.js';
+const original=Number(CACHE_NAME.slice((CACHE_PREFIX+'v').length));
+assert.ok(Number.isSafeInteger(original)&&original>0&&original<Number.MAX_SAFE_INTEGER-2);
+const cacheName=n=>CACHE_PREFIX+'v'+n;
+const marker=n=>'LP_SYNTHETIC_GENERATION_'+n;
+const chrome=process.env.CHROME_BIN||'google-chrome';
+const unrelated='lp-synthetic-unrelated-cache';
+const privateMarker='LP_SYNTHETIC_UNSAVED_34';
+const assets=new Map(await Promise.all(Object.keys(HTTP_TYPES).map(async path=>[path,await readFile(new URL('../public'+(path==='/'?'/index.html':path),import.meta.url))])));
+const policy=assets.get('/offline-policy.js').toString('utf8');
+assert.ok(policy.includes("CACHE_PREFIX+'v"+original+"'"));
+const headers={};for(const line of (await readFile(new URL('../public/_headers',import.meta.url),'utf8')).split('\n')){const i=line.indexOf(':');if(line.startsWith('  ')&&i>0)headers[line.slice(0,i).trim()]=line.slice(i+1).trim();}
+let generation=original,failInstall=false,failedRequests=0;
+const server=http.createServer((req,res)=>{
+ const path=new URL(req.url,'http://localhost').pathname;
+ if(!assets.has(path)){res.writeHead(404,headers);res.end('Not found');return;}
+ if(failInstall&&path==='/style.css'){failedRequests++;res.writeHead(503,headers);res.end('Synthetic installation failure');return;}
+ let data=assets.get(path);
+ if(path==='/offline-policy.js')data=policy.replace("CACHE_PREFIX+'v"+original+"'","CACHE_PREFIX+'v"+generation+"'");
+ if(path==='/sw.js')data=data.toString('utf8')+'\n// '+marker(generation)+'\n';
+ if(path==='/'||path==='/index.html')data=data.toString('utf8')+'\n<!-- '+marker(generation)+' -->\n';
+ res.writeHead(200,{...headers,'Content-Type':HTTP_TYPES[path],'Cache-Control':'no-store'});res.end(data);
+});
+const profile=await mkdtemp(join(tmpdir(),'lp-update-chrome-'));
+let browser,ws,seq=0,origin;const pending=new Map(),requests=[],exceptions=[];
+async function until(fn,label,timeout=20000){const end=Date.now()+timeout;let last;while(Date.now()<end){try{const value=await fn();if(value)return value;}catch(e){last=e;}await delay(100);}throw Error(label+' timed out'+(last?': '+last.message:''));}
+function send(method,params={},sessionId){return new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));});}
+async function evaluate(tab,expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},tab.session);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+async function openTab(){
+ const {targetId}=await send('Target.createTarget',{url:'about:blank'});
+ const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
+ const tab={id:targetId,session:sessionId};
+ await send('Page.enable',{},sessionId);await send('Runtime.enable',{},sessionId);await send('Network.enable',{},sessionId);
+ await send('Page.navigate',{url:origin+'/'},sessionId);
+ await until(()=>evaluate(tab,"!!document.querySelector('#keyboard button')"),'application startup');
+ return tab;
+}
+async function closeTab(tab){const r=await send('Target.closeTarget',{targetId:tab.id});assert.equal(r.success,true);}
+const active=tab=>evaluate(tab,"(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return !!r?.active&&!!navigator.serviceWorker.controller&&!r.waiting&&!r.installing})()");
+const keys=tab=>evaluate(tab,"(async()=> (await caches.keys()).sort())()");
+const pageGeneration=(tab,n)=>evaluate(tab,"(async()=> (await (await fetch('/')).text()).includes("+JSON.stringify(marker(n))+"))()");
+const cacheInventory=(tab,n)=>evaluate(tab,"(async()=>{const c=await caches.open("+JSON.stringify(cacheName(n))+");return (await c.keys()).map(r=>new URL(r.url).pathname).sort()})()");
+async function requestUpdate(tab){
+ await evaluate(tab,"(async()=>{const r=await navigator.serviceWorker.getRegistration('/');window.lpUpdateState='requested';r.addEventListener('updatefound',()=>{const w=r.installing;if(!w)return;window.lpUpdateState=w.state;w.addEventListener('statechange',()=>window.lpUpdateState=w.state);},{once:true});void r.update().catch(()=>{});})()");
+}
+try{
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+ origin='http://127.0.0.1:'+server.address().port;
+ console.log(execFileSync(chrome,['--version'],{encoding:'utf8'}).trim());
+ browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+ const port=await until(async()=>{const p=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];return /^\d+$/.test(p)?p:null;},'Chrome startup');
+ const debuggerUrl=await until(async()=> (await (await fetch('http://127.0.0.1:'+port+'/json/version')).json()).webSocketDebuggerUrl,'browser debugger');
+ ws=new WebSocket(debuggerUrl);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP connection failed')),{once:true});});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);});
+ const a=await openTab();
+ await evaluate(a,"document.querySelector('#enable-offline').click()");
+ await until(()=>active(a),'initial worker activation');
+ await evaluate(a,"caches.open("+JSON.stringify(unrelated)+").then(()=>true)");
+ assert.deepEqual(await cacheInventory(a,original),[...SHELL_PATHS].sort());
+ const b=await openTab();await until(()=>active(b),'second controlled tab');
+ await evaluate(a,"(()=>{const e=document.querySelector('#editor');e.value="+JSON.stringify(privateMarker)+";e.dispatchEvent(new Event('input'));})()");
+ // A failed precache must not replace the active worker or damage the old shell.
+ generation=original+1;failInstall=true;await requestUpdate(a);
+ await until(()=>evaluate(a,"window.lpUpdateState==='redundant'"),'failed candidate becomes redundant');
+ assert.ok(failedRequests>0);
+ await until(async()=>!(await keys(a)).includes(cacheName(original+1)),'failed candidate cache cleanup');
+ assert.equal(await active(a),true);assert.equal(await active(b),true);
+ assert.equal(await pageGeneration(a,original),true);assert.equal(await pageGeneration(b,original),true);
+ assert.deepEqual(await cacheInventory(a,original),[...SHELL_PATHS].sort());
+ console.log('Failed precache PASS: old clients/cache remain active; failed namespace removed.');
+ // A valid later candidate waits until both old clients have gone.
+ generation=original+2;failInstall=false;await requestUpdate(a);
+ await until(()=>evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),'new worker waiting');
+ assert.deepEqual(await keys(a),[cacheName(original),cacheName(generation),unrelated].sort());
+ assert.equal(await pageGeneration(a,original),true);assert.equal(await pageGeneration(b,original),true);
+ assert.deepEqual(await cacheInventory(a,generation),[...SHELL_PATHS].sort());
+ assert.equal(await evaluate(a,"(async()=>{const c=await caches.open("+JSON.stringify(cacheName(generation))+");return (await (await c.match('/')).text()).includes("+JSON.stringify(marker(generation))+")})()"),true);
+ await evaluate(a,"window.confirm=()=>true;document.querySelector('#disable-offline').click()");
+ await until(()=>evaluate(a,"document.querySelector('#offline-status').textContent.includes('Wait until installation finishes')"),'removal refused during waiting update');
+ assert.equal(await evaluate(a,"document.querySelector('#editor').value"),privateMarker);
+ assert.deepEqual(await keys(a),[cacheName(original),cacheName(generation),unrelated].sort());
+ await closeTab(b);
+ assert.equal(await evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),true);
+ assert.equal(await pageGeneration(a,original),true);
+ await closeTab(a);
+ // A newly opened client may race activation. Close any old-generation client
+ // before retrying; do not force skipWaiting or claim an active old client.
+ let c;
+ const end=Date.now()+20000;
+ while(Date.now()<end){
+  const tab=await openTab();
+  try{
+   if(await active(tab)&&await pageGeneration(tab,generation)&&!(await keys(tab)).includes(cacheName(original))){c=tab;break;}
+  }catch{}
+  await closeTab(tab);await delay(250);
+ }
+ assert.ok(c,'new generation activates after old clients close');
+ assert.deepEqual(await keys(c),[cacheName(generation),unrelated].sort());
+ assert.deepEqual(await cacheInventory(c,generation),[...SHELL_PATHS].sort());
+ await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0},c.session);
+ await send('Page.reload',{ignoreCache:false},c.session);
+ await until(()=>evaluate(c,"!navigator.onLine&&!!document.querySelector('#keyboard button')"),'updated offline reload');
+ assert.equal(await pageGeneration(c,generation),true);
+ assert.equal(await evaluate(c,"document.querySelector('#editor').value"),'');
+ assert.equal(await evaluate(c,"(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
+ assert.equal(await evaluate(c,"(async()=>{const cache=await caches.open("+JSON.stringify(cacheName(generation))+");for(const r of await cache.keys())if((await (await cache.match(r)).text()).includes("+JSON.stringify(privateMarker)+"))return false;return true})()"),true);
+ await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1},c.session);
+ await evaluate(c,"window.confirm=()=>true;document.querySelector('#disable-offline').click()");
+ await until(()=>evaluate(c,"(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),'updated registration removed');
+ await until(async()=>JSON.stringify(await keys(c))===JSON.stringify([unrelated]),'owned cache removal preserves unrelated cache');
+ assert.deepEqual(exceptions,[],'page JavaScript errors');
+ assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
+ console.log('Offline update PASS: two old clients, waiting generation, removal refusal, activation after close, old cache cleanup, unrelated cache preserved, offline reload and no synthetic document cached.');
+ console.log('Scope: synthetic same-origin generations in Chromium, not deployed update, rollback or physical device evidence.');
+}finally{
+ if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
+ if(browser&&browser.exitCode===null&&browser.signalCode===null){browser.kill();await until(()=>browser.exitCode!==null||browser.signalCode!==null,'browser cleanup',5000).catch(()=>browser.kill('SIGKILL'));}
+ server.closeAllConnections();await new Promise(resolve=>server.close(()=>resolve()));
+ await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100});
+}
