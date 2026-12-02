@@ -1,3 +1,4 @@
+import {withOwnedResources,disposeOwned} from './ownership.mjs';
 // Original research-only bounded beam search. Injected reviewed sessions; no runtime import.
 // Full-vocabulary log-softmax, raw cumulative log probability, deterministic token-ID ties.
 const MAX_WIDTH=5,MAX_STEPS=40,MAX_UNITS=128;
@@ -25,13 +26,12 @@ function choices(logits,codec,prefix,width){
  }
  return {next,end};
 }
-function release(tensors){for(const t of new Set(tensors))t?.dispose?.();}
 export async function decodeRanked({encoder,decoder,Tensor,codec,word,signal,width=3,maxSteps=MAX_STEPS}){
  if(!Number.isInteger(width)||width<1||width>MAX_WIDTH||!Number.isInteger(maxSteps)||maxSteps<1||maxSteps>MAX_STEPS)throw new RangeError('Beam budget');
  const check=()=>signal?.throwIfAborted();check();
  const tensor=ids=>new Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]);
  const input=tensor(codec.encode(word));let encoded,calls=0;
- try{
+ return withOwnedResources(async()=>{
   encoded=await encoder.run({src_tokens:input});check();
   if(!encoded?.encoder_out||!encoded?.encoder_padding_mask)throw new Error('Unexpected encoder outputs');
   let active=[{ids:[codec.config.decoder_start_token_idx],text:'',logProbability:0}],completed=[];
@@ -39,8 +39,7 @@ export async function decodeRanked({encoder,decoder,Tensor,codec,word,signal,wid
    const next=[];
    for(const prefix of active){
     check();const tokens=tensor(prefix.ids);let result,expansion;
-    try{calls++;result=await decoder.run({prev_output_tokens:tokens,encoder_out:encoded.encoder_out,encoder_padding_mask:encoded.encoder_padding_mask});check();expansion=choices(result?.logits,codec,prefix,width);}
-    finally{release([tokens,...Object.values(result||{})]);}
+    await withOwnedResources(async()=>{calls++;result=await decoder.run({prev_output_tokens:tokens,encoder_out:encoded.encoder_out,encoder_padding_mask:encoded.encoder_padding_mask});check();expansion=choices(result?.logits,codec,prefix,width);},errors=>disposeOwned([tokens,...Object.values(result||{})].filter(t=>t!==input&&!Object.values(encoded).includes(t)),errors));
     for(const item of expansion.next)keep(next,item,width);
     const item=expansion.end;if(item){const duplicate=completed.findIndex(x=>x.text===item.text);if(duplicate<0)keep(completed,item,width);else if(order(item,completed[duplicate])<0){completed.splice(duplicate,1);keep(completed,item,width);}}
    }
@@ -50,5 +49,5 @@ export async function decodeRanked({encoder,decoder,Tensor,codec,word,signal,wid
   }
   if(!completed.length)throw new Error('No terminated nonempty beam candidate');
   return Object.freeze({candidates:Object.freeze(completed.map(({text,logProbability})=>Object.freeze({text,logProbability}))),decoderCalls:calls,budgetLimited:active.length>0&&!(completed.length===width&&active.every(p=>p.logProbability<completed.at(-1).logProbability))});
- }finally{release([input,...Object.values(encoded||{})]);}
+ },errors=>disposeOwned([input,...Object.values(encoded||{})],errors));
 }

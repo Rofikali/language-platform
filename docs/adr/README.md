@@ -86,3 +86,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0045 Sustained Xlit lifecycle and comparison modes](0045-xlit-lifecycle.md)
 
 - [0046 Hybrid Xlit research routing](0046-xlit-hybrid.md)
+
+- [0047 Xlit resource ownership](0047-xlit-ownership.md)
