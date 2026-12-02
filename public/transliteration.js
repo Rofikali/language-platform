@@ -78,3 +78,19 @@ export function rankedSuggestions(value,custom=null){
  }
  return best.map(({key,text,kind,cost})=>Object.freeze({key,text,kind,cost}));
 }
+
+// Explicit portable dictionary snapshot; no automatic persistence.
+export const MAX_DICTIONARY_BYTES=MAX_CUSTOM_SOURCE*3+3;
+export function serializeCustomLexicon(custom){
+ if(custom===null)return '';
+ if(!custom||!Array.isArray(custom.keys)||custom.keys.length>MAX_CUSTOM_ENTRIES||typeof custom.lookup!=='function')throw new Error('Invalid custom dictionary snapshot');
+ const source=custom.keys.map(key=>key+'='+custom.lookup(key)).join('\n');
+ const checked=parseCustomLexicon(source);
+ if(checked.size!==custom.keys.length)throw new Error('Invalid custom dictionary snapshot');
+ return source;
+}
+export function decodeCustomDictionary(bytes){
+ if(!(bytes instanceof Uint8Array)||bytes.length>MAX_DICTIONARY_BYTES)throw new RangeError('Dictionary file exceeds byte limit');
+ const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ return serializeCustomLexicon(parseCustomLexicon(source));
+}
