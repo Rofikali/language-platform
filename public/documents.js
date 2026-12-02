@@ -41,3 +41,35 @@ export function inspectSelection(text,start,end){
  }
  return {start,end,units:end-start,points:rows.length,bytes,rows};
 }
+
+// Tab-memory undo/redo. Bound logical UTF-16 units, not physical JS heap usage.
+export const MAX_HISTORY_STATES=40,MAX_HISTORY_UNITS=2*1024*1024;
+function historySnapshot(value){
+ if(!value||typeof value.text!=='string'||!Number.isSafeInteger(value.start)||!Number.isSafeInteger(value.end)||value.start<0||value.end<value.start||value.end>value.text.length||!['forward','backward','none'].includes(value.direction))throw new Error('Invalid history snapshot');
+ if(value.text.length>MAX_LIVE_METRIC_UNITS)return null;
+ return Object.freeze({text:value.text,start:value.start,end:value.end,direction:value.direction});
+}
+export function createDocumentHistory(initial){
+ let current=historySnapshot(initial),past=[],future=[];
+ const units=()=>[...past,...future,...(current?[current]:[])].reduce((sum,s)=>sum+s.text.length,0);
+ function trim(){while(past.length+future.length>MAX_HISTORY_STATES||units()>MAX_HISTORY_UNITS){if(past.length)past.shift();else if(future.length)future.shift();else break;}}
+ function reset(value){current=historySnapshot(value);past=[];future=[];}
+ function sync(value){
+  const next=historySnapshot(value);
+  if(!next||!current||next.text!==current.text){reset(value);return false;}
+  current=next;return true;
+ }
+ function record(value,before){
+  if(before)sync(before);
+  const next=historySnapshot(value);
+  if(!next||!current){reset(value);return;}
+  if(next.text===current.text){current=next;return;}
+  past.push(current);future=[];current=next;trim();
+ }
+ function move(value,from,to){
+  if(!sync(value)||!from.length)return null;
+  to.push(current);current=from.pop();return current;
+ }
+ return Object.freeze({record,reset,undo:value=>move(value,past,future),redo:value=>move(value,future,past),
+  state:()=>Object.freeze({canUndo:past.length>0,canRedo:future.length>0,tracked:current!==null,states:past.length+future.length,units:units()})});
+}

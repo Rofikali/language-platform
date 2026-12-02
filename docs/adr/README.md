@@ -120,3 +120,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0062 Static scope and public-trust readiness](0062-static-public-trust.md)
 
 - [0063 Local speech privacy admission](0063-local-speech-admission.md)
+
+- [0064 Bounded tab-memory editor history](0064-editor-history.md)
