@@ -50,3 +50,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0027 Ranked Roman dictionary key candidates](0027-ranked-roman-keys.md)
 
 - [0028 Unicode selection inspection and live metrics](0028-unicode-inspection.md)
+
+- [0029 Original local writing templates](0029-writing-templates.md)

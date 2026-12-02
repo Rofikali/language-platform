@@ -48,3 +48,5 @@
 - Ranked Roman dictionary: bounded union of keys, two-row Levenshtein (ASCII <=32), prefix distance/tier and deterministic ASCII tie-break, bounded sorted top-five buffer, explicit current-snapshot insertion. Verify independent DP/full-sort oracle, maximum 128 custom entries, stale and composition guards. ADR-0027.
 
 - Unicode inspection: stream code-point/whitespace/CRLF metrics (constant counters), pause live count over 1 Mi UTF-16 units, validate bounded selection, calculate UTF-8 widths per code point, show numeric rows and simple categories with absolute UTF-16 offsets. Clear on mutation/composition/pagehide; test prior count oracle, TextEncoder, split pair and offline DOM. ADR-0028.
+
+- Original writing templates: frozen catalog, strict ID lookup, readonly preview, explicit selection replacement consent with revision/range/source guard, IME protection and existing editor insertion contract. Test Unicode adjacency, unknown keys, catalog bounds and offline DOM. ADR-0029.

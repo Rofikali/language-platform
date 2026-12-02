@@ -16,3 +16,5 @@ ADR-0026 acceptance: max 128 custom entries, bounded source/keys/values, invalid
 ADR-0027: ranked Roman keys, at most five, deterministic prefix/edit/tie ordering, independent DP and full-sort oracle, custom precedence, no automatic correction, explicit live current-snapshot click and composition guards. Offline actual DOM selection/stale refusal; physical native review still separate.
 
 ADR-0028 acceptance: streaming metrics agree with prior counter; live metrics pause beyond 1048576 UTF-16 units without rejecting editing. Inspect bounded selected text only, refuse split pairs, code-point/UTF-16/UTF-8 widths independently tested, read-only DOM snapshot and clear on edits. Native language validation and physical latency separate.
+
+ADR-0029: six bounded immutable original generic templates, explicit preview and insertion, nonempty selection consent, exact snapshot/document/range revalidation and IME guard. Verify offline actual DOM and Unicode adjacency; native review and official use not approved.

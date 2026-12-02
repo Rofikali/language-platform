@@ -22,3 +22,5 @@ ADR-0026: transliteration module parses explicit bounded user mappings into priv
 ADR-0027: transliteration module owns immutable custom key list, bounded distance and top-five ranking. UI owns current input/snapshot/attached candidate buttons, explicit insertion and composition guards; refresh on dictionary apply/clear. No automatic correction, worker or external model. Cache v12.
 
 ADR-0028 documents module owns pure streaming metrics and bounded read-only selection inspector; editor owns text, live-count admission and snapshot lifecycle. UI renders numeric rows only via textContent, clears stale results on mutation/composition/pagehide; selection changes alone retain labeled snapshot. No external Unicode database, no storage/worker/network. Cache v13.
+
+ADR-0029: document-templates module owns frozen original catalog and strict ID lookup; UI owns selected ID and read-only preview; editor owns insertion, selection consent, revision and composition. No external corpus or stored data. Cache v14.

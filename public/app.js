@@ -2,6 +2,7 @@ import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
 import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection} from './documents.js';
+import {TEMPLATES,getTemplate} from './document-templates.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
 import {microphoneLock} from './microphone-lock.js';
@@ -34,6 +35,29 @@ $('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('back
 $('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='document.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+const templateSelect=$('template-select'),templatePreview=$('template-preview'),templateInsert=$('template-insert'),templateStatus=$('template-status');
+let templateSnapshot=null;
+for(const t of TEMPLATES){
+ const option=document.createElement('option');option.value=t.id;option.textContent=t.label;option.lang=t.lang;templateSelect.append(option);
+}
+function clearTemplatePreview(){templateSnapshot=null;templatePreview.value='';templatePreview.lang='en';templateInsert.disabled=true;templateStatus.textContent='Choose a template and preview it.';}
+templateSelect.addEventListener('change',clearTemplatePreview);
+$('template-show').onclick=()=>{
+ clearTemplatePreview();
+ const t=getTemplate(templateSelect.value);
+ if(!t){templateStatus.textContent='Choose a template first.';return;}
+ templateSnapshot=t;templatePreview.lang=t.lang;templatePreview.value=t.text;
+ templateInsert.disabled=false;templateStatus.textContent='Preview only. Replace bracketed placeholders after insertion.';
+};
+templateInsert.onclick=()=>{
+ if(composition){templateStatus.textContent='Finish composing first.';return;}
+ const t=templateSnapshot;
+ if(!t||templateSelect.value!==t.id){clearTemplatePreview();return;}
+ const revision=documentRevision,text=editor.value,a=editor.selectionStart,b=editor.selectionEnd;
+ if(a!==b&&!confirm('Replace the selected text with this template?')){templateStatus.textContent='Insertion cancelled.';return;}
+ if(composition||revision!==documentRevision||editor.value!==text||editor.selectionStart!==a||editor.selectionEnd!==b||templateSnapshot!==t||templateSelect.value!==t.id){clearTemplatePreview();templateStatus.textContent='Document or template changed; preview again.';return;}
+ cancel();speechStatus.textContent='Not recording.';apply(insertText(text,a,b,t.text));templateStatus.textContent='Template inserted. Edit the placeholders and review.';
+};
 const search=$('search-term'),replacement=$('replace-term'),searchStatus=$('search-status');
 $('find-next').onclick=()=>{
  if(composition){searchStatus.textContent='Finish composing first.';return;}
@@ -148,4 +172,4 @@ start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composi
  }catch(e){release();if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();});render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();});render();count();

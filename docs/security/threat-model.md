@@ -20,3 +20,5 @@ ADR-0026 user dictionary is untrusted text, not executable corpus. Bounded sourc
 ADR-0027 ranking admits only bounded ASCII queries and validated dictionary keys, scans <=144 unique keys, <=32 units per key, retains five results, no user regex or new external source. Render via textContent; stale input/lexicon/detached button refused. No automatic insertion, network or storage; physical performance remains unmeasured.
 
 ADR-0028 limits automatic count scan to 1048576 UTF-16 units and inspector to 128 selected units. No document truncation, no input-driven regex, no raw control glyph rendering or HTML. Numeric rows clear on edits/composition/pagehide or explicit clear. No network or persistence added; browser/OS/GC handling not guaranteed. Inspector describes selected code points, not a complete security or confusable-character audit.
+
+ADR-0029 templates are original fixed plain text, strict Map ID lookup, no HTML, interpolation or external content. Explicit insertion with selected-text replacement consent, exact revision/text/range/template snapshot guard and composition protection. No personal defaults, upload or persistence.

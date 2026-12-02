@@ -12,3 +12,5 @@ ADR-0026: custom Roman mapping editor session-only, explicit whole-snapshot appl
 ADR-0027 related Roman keys: exact lookup separate, prefix first then bounded Levenshtein, stable tie order and maximum five. Explicit insertion guarded by current input, lexicon and attached button. Offline browser tests cover typo match, stale click and override refresh; no physical IME or linguistic evidence.
 
 ADR-0028 read-only Unicode selection snapshot: 128 UTF-16 units maximum, absolute UTF-16 offsets, numeric code point, widths and categories, no raw glyph field. Explicit inspection, clear on edits/composition/pagehide, labeled snapshot persists across selection-only changes. Streaming live counts maintain old semantics and pause above cap, no editing restriction. Independent oracle and offline actual DOM tests required.
+
+ADR-0029: generic letter, notice and meeting notes in Assamese and English, read-only preview, explicit insertion, replacement consent, stale snapshot guard. User edits placeholders; no personal-data autofill, storage or official form claim.
