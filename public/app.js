@@ -1,7 +1,7 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
 import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions,serializeCustomLexicon,decodeCustomDictionary,MAX_DICTIONARY_BYTES} from './transliteration.js';
-import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection} from './documents.js';
+import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection,createDocumentHistory} from './documents.js';
 import {exportDocx,DOCX_MIME} from './docx-export.js';
 import {TEMPLATES,getTemplate} from './document-templates.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
@@ -10,6 +10,10 @@ import {microphoneLock} from './microphone-lock.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
 let recognition=null,epoch=0,composition=false,documentRevision=0,importPending=false;
+const editorSnapshot=()=>({text:editor.value,start:editor.selectionStart,end:editor.selectionEnd,direction:editor.selectionDirection});
+const history=createDocumentHistory(editorSnapshot());let beforeEdit=null,compositionBefore=null;
+function historyControls(){const s=history.state();$('undo').disabled=composition||!s.canUndo;$('redo').disabled=composition||!s.canRedo;$('history-status').textContent=!s.tracked?'History paused for large document.':s.states+' recent edit(s) retained in this tab.';}
+function changed(){clearInspection();documentRevision++;count();historyControls();}
 function count(){const value=editor.value;if(value.length>MAX_LIVE_METRIC_UNITS){$('count').textContent='Live counts paused above 1,048,576 UTF-16 units.';return;}const m=textMetrics(value);$('count').textContent=m.points+' code points · '+m.words+' whitespace words · '+m.lines+' lines';}
 function clearInspection(){ $('inspection-rows').replaceChildren();$('inspection-status').textContent='Select text, then inspect.'; }
 $('clear-inspection').onclick=clearInspection;
@@ -27,12 +31,42 @@ $('inspect-selection').onclick=()=>{
  }catch(e){$('inspection-status').textContent=e.message;}
 };
 
-function apply(result,focusEditor=true){clearInspection();documentRevision++;editor.value=result.text;if(focusEditor)editor.focus();editor.setSelectionRange(result.cursor,result.cursor);count();}
+function apply(result,focusEditor=true){const before=editorSnapshot();beforeEdit=null;editor.value=result.text;if(focusEditor)editor.focus();editor.setSelectionRange(result.cursor,result.cursor);history.record(editorSnapshot(),before);changed();}
 function insert(text,focusEditor=true){if(composition){status.textContent='Finish composing first.';return;}apply(insertText(editor.value,editor.selectionStart,editor.selectionEnd,text),focusEditor);}
 function render(){keyboard.replaceChildren();editor.lang=language.value.split('-')[0];for(const group of keyGroups(language.value)){const field=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=group.label;legend.lang=editor.lang;field.append(legend);const row=document.createElement('div');row.className='keyboard';for(const key of group.keys){const btn=document.createElement('button');btn.type='button';btn.textContent=key;btn.lang=editor.lang;btn.addEventListener('pointerdown',e=>e.preventDefault());btn.addEventListener('click',event=>insert(key,!(event.detail===0&&document.activeElement===btn)));row.append(btn);}field.append(row);keyboard.append(field);}}
 function cancel(){epoch++;const previous=recognition;recognition=null;if(previous){try{previous.abort();}catch{}}start.disabled=false;stop.disabled=true;}
-language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('input',()=>{clearInspection();documentRevision++;count();});editor.addEventListener('compositionstart',()=>{composition=true;clearInspection();});editor.addEventListener('compositionend',()=>{composition=false;count();});
+language.addEventListener('change',()=>{cancel();speechStatus.textContent='Not recording.';render();});editor.addEventListener('beforeinput',event=>{
+ if(composition||event.isComposing)return;
+ if(event.inputType==='historyUndo'||event.inputType==='historyRedo'){
+  if(event.cancelable){event.preventDefault();restoreHistory(event.inputType==='historyUndo'?'undo':'redo');}
+  beforeEdit=null;return;
+ }
+ beforeEdit=editorSnapshot();
+});
+editor.addEventListener('input',event=>{
+ if(!composition&&!event.isComposing){
+  if(event.inputType==='historyUndo'||event.inputType==='historyRedo')history.reset(editorSnapshot());
+  else history.record(editorSnapshot(),beforeEdit);
+ }
+ beforeEdit=null;changed();
+});
+editor.addEventListener('compositionstart',()=>{composition=true;compositionBefore=editorSnapshot();beforeEdit=null;clearInspection();historyControls();});
+editor.addEventListener('compositionend',()=>{composition=false;history.record(editorSnapshot(),compositionBefore);compositionBefore=null;beforeEdit=null;changed();});
+function restoreHistory(kind,focusEditor=true){
+ if(composition)return;
+ const target=history[kind](editorSnapshot());beforeEdit=null;
+ if(!target){historyControls();return;}
+ cancel();speechStatus.textContent='Not recording.';
+ editor.value=target.text;if(focusEditor)editor.focus();editor.setSelectionRange(target.start,target.end,target.direction);changed();
+ status.textContent=kind==='undo'?'Undid edit.':'Redid edit.';
+}
+editor.addEventListener('keydown',event=>{
+ if(composition||event.isComposing||event.altKey||!(event.ctrlKey||event.metaKey))return;
+ const key=event.key.toLowerCase();
+ if(key==='z'||(key==='y'&&!event.shiftKey)){event.preventDefault();restoreHistory(key==='y'||event.shiftKey?'redo':'undo');}
+});
 const preserveButtonFocus=event=>!(event.detail===0&&document.activeElement===event.currentTarget);
+$('undo').onclick=event=>restoreHistory('undo',preserveButtonFocus(event));$('redo').onclick=event=>restoreHistory('redo',preserveButtonFocus(event));
 $('space').onclick=event=>insert(' ',preserveButtonFocus(event));$('newline').onclick=event=>insert('\n',preserveButtonFocus(event));$('backspace').onclick=event=>{if(!composition)apply(deletePrevious(editor.value,editor.selectionStart,editor.selectionEnd),preserveButtonFocus(event));};
 $('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
@@ -209,4 +243,4 @@ start.onclick=async()=>{if(document.hidden){speechStatus.textContent='Open this 
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!stop.disabled){cancel();speechStatus.textContent='Speech stopped when page became hidden.';}});
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();});render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();beforeEdit=null;compositionBefore=null;history.reset(editorSnapshot());historyControls();});render();count();historyControls();
