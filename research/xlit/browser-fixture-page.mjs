@@ -1,5 +1,6 @@
 // Browser-only synthetic exercise of the same research client and protocol.
 import {createWorkerPredictor} from './worker-client.mjs';
+import {createPersistentWorkerSession} from './persistent-worker.mjs';
 const expect=(ok,label)=>{if(!ok)throw new Error(label);};
 async function rejects(p,match){try{await p;}catch(e){expect(match.test(String(e)),String(e));return;}throw new Error('Expected rejection');}
 async function run(){
@@ -19,4 +20,26 @@ async function run(){
  expect(created===6&&terminated===6,'all workers terminated once');
  return {ok:true,created,terminated};
 }
-run().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
+async function runPersistent(){
+ let created=0,terminated=0;
+ const host=createPersistentWorkerSession({timeoutMs:5000,makeWorker(){
+  const w=new Worker('/fixture-session-worker.mjs',{type:'module'});created++;
+  const terminate=w.terminate.bind(w);w.terminate=()=>{terminated++;terminate();};return w;
+ }});
+ await rejects(host.predict('moi'),/cold/);
+ await host.open();expect(host.state()==='ready','ready after open');
+ expect((await host.predict('moi')).candidates[0].text==='মই','first prediction');
+ expect((await host.predict('moi')).candidates[0].text==='আমি','persistent state reuse');
+ expect(created===1&&terminated===0,'single worker reused');
+ await host.close();expect(host.state()==='cold'&&terminated===1,'graceful close');
+ await host.open();const c=new AbortController(),pending=host.predict('hold',{signal:c.signal});
+ await rejects(host.close(),/predicting/);c.abort();await rejects(pending,/AbortError/);
+ expect(host.state()==='cold'&&terminated===2,'cancel retires session');
+ await host.open();expect((await host.predict('moi')).candidates[0].text==='মই','fresh state after abort');
+ await rejects(host.predict('fail'),/Worker session failed/);
+ expect(host.state()==='cold'&&terminated===3,'failure retires session');
+ await host.open();expect((await host.predict('moi')).candidates[0].text==='মই','reopen after failure');
+ await host.close();expect(created===4&&terminated===4&&host.state()==='cold','all persistent workers retired');
+ return {created,terminated};
+}
+(async()=>({...await run(),persistent:await runPersistent()}))().then(result=>{globalThis.lpWorkerResult=result;},error=>{globalThis.lpWorkerResult={ok:false,error:String(error)};});
