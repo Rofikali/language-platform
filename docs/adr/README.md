@@ -80,3 +80,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0042 Owner-verified Xlit bundle and runtime review handoff](0042-verified-xlit-bundle.md)
 
 - [0043 Actual Xlit evidence and bounded scoring](0043-xlit-scoring.md)
+
+- [0044 Bounded ranked Xlit research](0044-xlit-ranked.md)
