@@ -15,7 +15,8 @@
     "model:xlit": "node research/xlit/run-local.mjs",
     "test:docx:office": "node infra/docx-office-smoke.mjs",
     "test:offline:update": "node infra/offline-update-smoke.mjs",
-    "shell:integrity": "node infra/shell-integrity.mjs --write"
+    "shell:integrity": "node infra/shell-integrity.mjs --write",
+    "model:acquire:xlit": "node research/xlit/acquire-local.mjs"
   },
   "engines": {
     "node": ">=22",

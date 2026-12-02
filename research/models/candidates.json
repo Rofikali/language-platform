@@ -25,15 +25,35 @@
         {
           "path": "encoder.int8.onnx",
           "sha256": "d2e15471c23648413facbdb9540144e9e5a6483c60052e8c8890198e665312d6",
-          "approximateMB": 6.1
+          "approximateMB": 6.1,
+          "bytes": 6102527
         },
         {
           "path": "decoder.int8.onnx",
           "sha256": "8dfcc9db399df96ebeb44dff4f676485102c18297c960805127f65945a6e5932",
-          "approximateMB": 8.3
+          "approximateMB": 8.3,
+          "bytes": 8299518
         }
       ],
-      "notes": "Weights not fetched or verified; config/vocab provenance still required."
+      "notes": "Pinned commit diff/tree and raw metadata responses reviewed 2026-12-02. Config/source exact reconstructed bytes matched upstream Git blob IDs; local SHA-256 independently calculated. Target raw response viewed but exact reconstruction did not match blob, no target SHA-256 pinned. Both ONNX pointer sizes/digests confirmed; actual binary CDN downloads failed. Metadata/weights remain outside repository; no complete bundle, rights approval or inference.",
+      "metadata": [
+        {
+          "path": "model_config.json",
+          "bytes": 224,
+          "gitBlob": "e50d19bcaef5977cd804b62747dbc4f8cd3d7837",
+          "sha256": "b61f579c7c6d15a7d965c6d8a47fdfce837e04c742c29930a5744bd57566950c"
+        },
+        {
+          "path": "src_vocab.json",
+          "bytes": 423,
+          "gitBlob": "e2789976f054ab8cde9f4fd73b66b3c7b9fad823",
+          "sha256": "77a8b1679f5b997c9e4582281918f1ab8b86607e5627951f7d7c9de037565660"
+        },
+        {
+          "path": "tgt_vocab.json",
+          "gitBlob": "02b0cd30cd95624504c98940fe71b86ac3223f42"
+        }
+      ]
     }
   ]
 }

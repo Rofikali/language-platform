@@ -73,3 +73,6 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 - Contrast checks: WCAG relative luminance and ratio using actual Chromium computed opaque RGB, representative text/placeholder/border and native keyboard focus, light/dark themes. Preserve OS forced colors and native semantics; no full accessibility claim. ADR-0038.
 
 - Xlit intake: regular descriptor snapshot for metadata/graphs, byte caps and graph hashes, realpath containment of external pnpm package and actual resolved entry, lock digest reporting. Refuse symlink escapes, FIFO, parent fallback and wrong runtime version. Mock fixtures never import external code. ADR-0039.
+
+- Job-directed Go ahead: resume explicit selected job until acceptance or real blocker; advance next eligible ordered job only after acceptance, or independent substeps compatible with selected job. Reconcile and document exact progress and resumable next action. Maximum useful serial work per invocation, no automatic schedule.
+- Pinned Xlit acquisition: explicit non-CI local command, immutable URL, bounded response streaming, approved HTTPS redirects, exact graph sizes/SHA256 and metadata Git blob checks, validate codec before graphs, observed manifest only after complete success. Partial files stay outside repo; no inference or approval. ADR-0040.
