@@ -26,6 +26,35 @@ try{
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
  await until(()=>evaluate("!!document.querySelector('#keyboard button')"),'keyboard startup');
  assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
+ // Narrow-screen layout and native keyboard activation, not physical mobile/AT evidence.
+ for(const width of [320,390]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height:740,deviceScaleFactor:1,mobile:true});
+  await until(()=>evaluate("innerWidth==="+width),'mobile viewport width');
+  const layout=await evaluate("(()=>{const root=document.documentElement,keys=[...document.querySelectorAll('#keyboard button')],rects=keys.map(k=>k.getBoundingClientRect());return {width:root.clientWidth,scroll:root.scrollWidth,minW:Math.min(...rects.map(r=>r.width)),minH:Math.min(...rects.map(r=>r.height)),links:document.querySelectorAll('.workspace-links a').length}})()");
+  assert.ok(layout.scroll<=layout.width,'horizontal page overflow at '+width+': '+JSON.stringify(layout));
+  assert.ok(layout.minW>=43.9&&layout.minH>=43.9,'palette target dimensions at '+width);
+  assert.equal(layout.links,4);
+ }
+ await send('Emulation.clearDeviceMetricsOverride');
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0);document.querySelector('#keyboard button').focus()})()");
+ const press=async(key,code,windowsVirtualKeyCode)=>{
+  const base={key,code,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode};
+  const text=key==='Enter'?'\r':key===' '?' ':null;
+  await send('Input.dispatchKeyEvent',{type:'rawKeyDown',...base});
+  if(text!==null)await send('Input.dispatchKeyEvent',{type:'char',...base,text,unmodifiedText:text});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',...base});
+ };
+ await press('Enter','Enter',13);await press('Enter','Enter',13);
+ assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor');return {value:e.value,caret:e.selectionStart,focused:document.activeElement===document.querySelector('#keyboard button')}})()"),{value:'অঅ',caret:2,focused:true});
+ await press('Tab','Tab',9);
+ assert.equal(await evaluate("document.activeElement===document.querySelectorAll('#keyboard button')[1]"),true);
+ await press(' ','Space',32);
+ assert.equal(await evaluate("document.querySelector('#editor').value"),'অঅআ');
+ await evaluate("document.querySelector('#backspace').focus()");await press('Enter','Enter',13);
+ assert.deepEqual(await evaluate("({text:document.querySelector('#editor').value,focused:document.activeElement.id})"),{text:'অঅ',focused:'backspace'});
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0);e.focus()})()");
+ console.log('Mobile layout and keyboard focus PASS: 320/390 CSS px, palette targets, native Enter/Space/Tab and backspace focus.');
+
  assert.equal(await evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/')))()"),true,'no implicit worker');
  assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
  assert.equal(await evaluate("(()=>{const r=document.querySelector('#roman');r.value='moi';r.dispatchEvent(new Event('input'));document.querySelector('#use-candidate').click();return document.querySelector('#editor').value})()"),'অমই');

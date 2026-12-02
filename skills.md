@@ -67,3 +67,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 
 - `go ahead` is the maximum-progress manual keyword: reconcile, repair, implement, test, review, merge, document, repeat on next unblocked task without arbitrary PR count. Stop at real evidence/authorization/resource/session limits. No autopilot implied.
 - Shell integrity: regenerate canonical SHA-256 map via pnpm shell:integrity after cache bump; CI exact digest check, native SRI Request on install, no redirects, failure cleanup. Synthetic server recomputes expected fixture hashes separately and deliberately corrupts one response. ADR-0036.
+
+- Keyboard/mobile usability: native buttons with activation-origin focus behavior, workspace anchor links, visible focus and bounded flex/grid widths. CDP 320/390 viewport, page overflow and palette dimensions, real Enter/Space/Tab activation and focus assertions. No physical device/AT claim. ADR-0037.
