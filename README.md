@@ -69,3 +69,6 @@ Exact lookup remains unchanged. For two or more ASCII letters show up to five al
 
 ## Unicode text inspection
 Select up to 128 UTF-16 units for a read-only snapshot of absolute UTF-16 offsets, code-point numbers, UTF-16 widths, UTF-8 byte counts and simple categories (including distinct ৰ/ৱ/র). No raw control glyphs or normalization. Split pairs/malformed selected text refused; snapshots clear on document edits, composition, clear and pagehide. Live metrics preserve code-point/whitespace-word/CR-LF line semantics using a single scan, and pause above 1,048,576 UTF-16 units (editing is not blocked). ADR-0028.
+
+## Writing templates
+Six original generic Assamese/English letter, notice and meeting-note scaffolds. Select and preview, then explicitly insert at the current caret or confirm replacing selected text. Edit bracketed placeholders. No official form, legal or linguistic approval; no automatic storage or external corpus. Stale template/revision and IME guards; offline shell v14. ADR-0029.

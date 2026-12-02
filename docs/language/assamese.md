@@ -10,3 +10,5 @@ ADR-0026 enables user-provided session mappings, no bundled new entries. Charact
 ADR-0027 ranked alternatives are Roman-key prefix and ordinary edit-distance matches, not Assamese spelling or meaning judgments. No new bundled vocabulary; no confidence score, autocorrection or neural inference. Users choose explicitly. Native review remains pending.
 
 ADR-0028 numeric selection inspector distinguishes U+09F0 Assamese ra, U+09F1 Assamese wa and U+09B0 Bengali ra; simple labels and mark categories are not proof of language or orthographic validity. No normalization or character replacement. Offsets are UTF-16 units, not grapheme positions.
+
+ADR-0029 introduces three original generic Assamese writing scaffolds (letter, notice, meeting notes), with editable bracketed placeholders. These are unreviewed examples, not official/legal forms, standardized grammar or native validation. English equivalents included separately.

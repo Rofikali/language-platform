@@ -67,3 +67,6 @@ Bound candidate scan to original 16 plus up to 128 custom keys; deduplicate by R
 
 ## Unicode inspection and metrics (ADR-0028)
 Preserve existing count semantics with single-pass O(1) scalar counters, no whole document arrays. Pause automatic metrics above 1048576 UTF-16 units; no new editor admission cap. Read-only explicit selection inspector <=128 units, validate range and full selected pairs, show numeric code points/byte widths/categories only using textContent. Snapshot clears on edit/composition/clear/pagehide; selection changes alone do not refresh it. No normalization, spelling or language correctness judgment. Independent prior-counter and TextEncoder oracles, offline DOM. No storage/network.
+
+## Writing templates (ADR-0029)
+Keep original, immutable generic text scaffolds; no official forms, legal guarantees, imported corpus or sensitive defaults. Preview before explicit insertion; confirm nonempty selection replacement and revalidate revision, text, range and current template identity before mutation. Guard IME and cancel speech on accepted mutation. Never store drafts or automatically fill personal data. Offline DOM evidence, native linguistic review separate.
