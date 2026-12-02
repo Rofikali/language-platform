@@ -40,3 +40,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0022 Bounded local microphone signal capture](0022-microphone-capture.md)
 
 - [0023 CI event and current-base revision integrity](0023-ci-revision-integrity.md)
+
+- [0024 Bounded literal document search](0024-document-search.md)

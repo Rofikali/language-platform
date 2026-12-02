@@ -54,3 +54,6 @@ Explicit opt-in microphone capture uses AudioWorklet with a five-second bounded 
 
 ## CI revision integrity
 `static-checks` tests and asserts the event checkout; `verify-merged-source` tests the immutable base revision of each substantive PR, and is skipped on push. Both PR jobs run the full static suite. This supersedes temporary verification PRs (ADR-0023). Original main push-run visibility may be limited; exact-source execution and observed push status are distinct.
+
+## Local find and replace
+Offline exact case-sensitive literal search, wrap-around selection and confirmed nonoverlapping replacement. KMP prefix table, no regex or replacement interpolation; preserves distinct Assamese characters. Bounds: 1,048,576 UTF-16 units input/output, 256 units per term, 10,000 replacements. Refuse ill-formed UTF-16 and IME composition; no automatic normalization, spelling judgment, network or persistence. ADR-0024.

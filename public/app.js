@@ -1,6 +1,7 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups,suggestion} from './keyboard.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
+import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
 import {microphoneLock} from './microphone-lock.js';
 const $=id=>document.getElementById(id);
@@ -16,6 +17,23 @@ $('space').onclick=()=>insert(' ');$('newline').onclick=()=>insert('\n');$('back
 $('clear').onclick=()=>{if(composition)return;if(editor.value&&!confirm('Clear this document?'))return;cancel();speechStatus.textContent='Not recording.';apply({text:'',cursor:0});};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.';}};
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='document.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+const search=$('search-term'),replacement=$('replace-term'),searchStatus=$('search-status');
+$('find-next').onclick=()=>{
+ if(composition){searchStatus.textContent='Finish composing first.';return;}
+ try{const result=findNext(editor.value,search.value,editor.selectionEnd);
+ if(!result){searchStatus.textContent='No matching text.';return;}
+ editor.focus();editor.setSelectionRange(result.start,result.end);searchStatus.textContent=result.wrapped?'Match found from beginning.':'Match found.';}
+ catch(e){searchStatus.textContent=e.message;}
+};
+$('replace-all').onclick=()=>{
+ if(composition){searchStatus.textContent='Finish composing first.';return;}
+ try{const rev=documentRevision,result=replaceAllLiteral(editor.value,search.value,replacement.value);
+ if(!result.count){searchStatus.textContent='No matching text.';return;}
+ if(!confirm('Replace '+result.count+' literal match(es) in this document?')){searchStatus.textContent='Replacement cancelled.';return;}
+ if(composition||rev!==documentRevision){searchStatus.textContent='Document changed; try again.';return;}
+ cancel();speechStatus.textContent='Not recording.';apply({text:result.text,cursor:0});searchStatus.textContent='Replaced '+result.count+' match(es).';}
+ catch(e){searchStatus.textContent=e.message;}
+};
 let proposed=null;
 $('roman').addEventListener('input',()=>{proposed=suggestion($('roman').value);$('candidate').textContent=proposed||'No candidate in the small experimental list.';$('use-candidate').disabled=!proposed;});
 $('use-candidate').onclick=()=>{if(proposed)insert(proposed);};
