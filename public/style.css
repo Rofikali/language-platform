@@ -7,3 +7,6 @@
 .phrase-tools{margin-top:16px}.phrase-tools textarea{min-height:80px;margin-bottom:8px}.phrase-tools textarea[readonly]{border-style:dashed}#phrase-status{min-height:1.5em}
 
 .inspection-scroll{max-width:100%;overflow:auto}.inspection-table{width:100%;border-collapse:collapse;font-size:.9rem}.inspection-table th,.inspection-table td{padding:6px 8px;border-bottom:1px solid #819d90;text-align:left;white-space:nowrap}.inspection-scroll:focus-visible{outline:3px solid #278a66;outline-offset:2px}
+
+/* Narrow viewports and keyboard-only navigation. Native controls remain native. */
+section,.keyboard-groups,.keyboard,.toolbar>*{min-width:0}.toolbar>*{max-width:100%}button,select{max-width:100%;overflow-wrap:anywhere}label{overflow-wrap:anywhere}input[type=file]{width:100%}#roman{width:min(100%,24rem)}.workspace-links{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 16px}.workspace-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #819d90;border-radius:7px;color:inherit}.workspace-links a:focus-visible,a:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #278a66;outline-offset:2px}.inspection-scroll{min-width:0}p[role=status]{overflow-wrap:anywhere}

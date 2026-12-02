@@ -96,3 +96,6 @@ Reaffirmed owner instruction: `go ahead`, regardless of capitalization or surrou
 
 ## Shell integrity (ADR-0036)
 Every cached shell path must match the committed SHA-256 manifest for its cache version. Increase version and regenerate via pnpm shell:integrity on public changes; CI checks exact bytes with Node crypto. Native Request integrity plus redirect refusal protects precache from mismatched bytes; manifest itself is a worker module, not cached and not independently signed. Do not claim trusted origin compromise protection or atomic hosted release.
+
+## Keyboard and narrow-screen usability (ADR-0037)
+Preserve native control semantics and existing selection/IME guards; keyboard-activated palette and editing buttons retain their own focus, pointer insertion returns to editor as before. Provide workspace anchors and visible focus. Test actual Chromium keyboard events, 320/390 CSS-pixel page overflow and palette target dimensions; do not infer physical Android/screen-reader/full accessibility conformance. Regenerate shell integrity and bump cache version for public changes.

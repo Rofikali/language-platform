@@ -66,3 +66,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0035 Fail-closed offline cache miss](0035-cache-miss.md)
 
 - [0036 Integrity-checked offline shell installation](0036-shell-integrity.md)
+
+- [0037 Narrow-screen and keyboard navigation](0037-keyboard-mobile.md)

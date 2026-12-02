@@ -97,3 +97,6 @@ An active service worker serves only its own cached shell bytes for admitted she
 Cache v17 uses a version-bound SHA-256 manifest for every shell path, native browser Request integrity and no redirects. Run `pnpm shell:integrity` after changing public assets and increasing cache version; CI checks committed hashes. Wrong bytes must fail installation and preserve the old shell. This is consistency evidence, not a signed release or defense against a compromised origin. ADR-0036.
 
 Manual `go ahead` remains maximum useful verified progress per invocation, not a one-PR limit; document each milestone and continue until a genuine blocker or session boundary.
+
+## Narrow-screen and keyboard navigation
+Workspace shortcuts jump to editor, palette, Roman tools and offline settings. Native palette and editing buttons preserve focus after keyboard Enter/Space activation, allowing repeated insertion and Tab traversal without returning to the editor each time. Pointer behavior and IME guards retained. Chromium tests check 320/390 CSS-pixel layouts and palette target sizes plus actual key events. Not a physical Android, screen-reader or WCAG conformance claim. Cache v18, ADR-0037.
