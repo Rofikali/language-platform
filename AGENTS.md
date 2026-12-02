@@ -55,3 +55,6 @@ The existing static-checks job verifies the event revision (PR merge ref or push
 
 ## Literal document tools (ADR-0024)
 KMP search and replace are exact case-sensitive UTF-16 literal operations, not regex, spelling or normalization. Validate well-formed input and term length, bound input/output and count before allocating replacement pieces. Explicit confirmation, revision/IME guard and stop local speech before mutation. Test independent native reference and offline browser cancellation/acceptance; no document storage, network or third-party linguistic claims.
+
+## Roman phrase preview (ADR-0025)
+Share one original experimental dictionary across one-word and phrase tools. Whole letter/mark/number/underscore runs: convert only exact ASCII-letter keys, preserve unmatched and mixed tokens and all separators. No silent normalization or inferred linguistic approval. Bound input/output; reject malformed UTF-16/NUL; require explicit preview and current source identity before insertion, respect both composition states. No new external dictionary/model rights or storage. Verify actual browser literal replacement fixture uses literal dollar-ampersand, not generated substitution syntax.

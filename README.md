@@ -57,3 +57,6 @@ Explicit opt-in microphone capture uses AudioWorklet with a five-second bounded 
 
 ## Local find and replace
 Offline exact case-sensitive literal search, wrap-around selection and confirmed nonoverlapping replacement. KMP prefix table, no regex or replacement interpolation; preserves distinct Assamese characters. Bounds: 1,048,576 UTF-16 units input/output, 256 units per term, 10,000 replacements. Refuse ill-formed UTF-16 and IME composition; no automatic normalization, spelling judgment, network or persistence. ADR-0024.
+
+## Roman phrase preview
+The existing 16-entry experimental word list now supports explicitly previewing a bounded phrase before insertion. Whole ASCII-letter tokens match case-insensitively; unknown, mixed-script, marked or identifier tokens are preserved, as are punctuation and whitespace. This is literal dictionary substitution, not AI, translation, spelling correction or full phonetic transliteration. Input <=4096 UTF-16 units, output <=8192. Preview invalidation and IME guards; offline, no new dependency. ADR-0025.

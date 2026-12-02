@@ -26,7 +26,8 @@ export const ASSETS=Object.freeze([
  ['static-assets.js',JS,true],
  ['style.css','text/css;charset=utf-8',true],
  ['sw.js',JS,false],
- ['text.js',JS,true]
+ ['text.js',JS,true],
+ ['transliteration.js',JS,true]
 ].map(([name,mime,cache])=>Object.freeze({name,mime,cache})));
 export const PUBLIC_FILES=Object.freeze(ASSETS.map(a=>a.name));
 export const HTTP_TYPES=Object.freeze(Object.fromEntries([['/','text/html;charset=utf-8'],...ASSETS.filter(a=>a.mime!==null).map(a=>['/'+a.name,a.mime])]));

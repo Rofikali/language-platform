@@ -3,3 +3,5 @@
 .keyboard-groups{display:grid;gap:10px}fieldset{min-width:0;border:1px solid #819d90;border-radius:7px;padding:8px}legend{padding:0 5px;font-weight:600}input[type=file]{display:block;max-width:100%;font:inherit}#roman{font:inherit;padding:10px;max-width:100%}#candidate{min-height:1.5em}@media print{body{color:#000;background:#fff}main{max-width:none;padding:0}main>*:not(#print-document){display:none!important}#print-document{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.6 system-ui,"Noto Sans Bengali",sans-serif}@page{size:A4;margin:20mm}}
 
 .document-search{margin-top:16px}.search-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.search-fields input{display:block;width:100%;font:inherit;min-height:44px;padding:8px;border:1px solid #819d90;border-radius:7px;background:inherit;color:inherit}.search-fields input:focus-visible{outline:3px solid #278a66;outline-offset:2px}#search-status{min-height:1.5em}
+
+.phrase-tools{margin-top:16px}.phrase-tools textarea{min-height:80px;margin-bottom:8px}.phrase-tools textarea[readonly]{border-style:dashed}#phrase-status{min-height:1.5em}

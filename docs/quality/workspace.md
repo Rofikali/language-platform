@@ -4,3 +4,5 @@ Check grouped repertoire and native-speaker labels/orthography; unreviewed sugge
 ADR-0021 supersedes any byte-identical import implication: initial UTF-8 BOM removed and CRLF/CR converted to LF. Custom UTF-16 pair boundaries validated; intentional combining edits permitted, Segmenter grapheme backspace with code-point fallback. Native print snapshot textContent, before/after events and pagehide cleanup; browser synthetic event/CSS test not physical print.
 
 ADR-0024: literal find-next wrap and explicit replace-all, bounded UTF-16 documents and terms, exact case-sensitive script preservation; malformed input refused. Test independent native oracle, offline DOM and synthetic confirm/IME guard. No dictionary or linguistic approval implied.
+
+ADR-0025: Roman phrase preview preserves unknown/mixed-script tokens and separators, reports token counts, rejects out-of-budget or malformed text, invalidates stale preview, refuses composition and no-match insertion. Offline actual DOM tests with synthetic fixtures, separate native IME/linguistic evidence. Prior browser literal $& fixture corrected to actual literal replacement; unit coverage was already correct.

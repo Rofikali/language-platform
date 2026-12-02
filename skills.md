@@ -40,3 +40,5 @@
 - CI baseline integrity: verify event SHA and immutable PR base SHA in separate existing named jobs; no fixed historical commit, no temporary diagnostic merge, no duplicate push job. Compare PR base with current main immediately before expected-head merge. Reconcile independent base results on next substantive PR; do not claim unseen push results. ADR-0023.
 
 - Literal document search: build bounded KMP prefix table, find next with wrap, two-pass nonoverlapping replacement (count/output cap before allocation), literal replacement strings, UTF-16 validity, explicit confirmation and revision/IME guard. Exhaustive small native-oracle tests plus offline browser. ADR-0024.
+
+- Phrase preview: shared dictionary Map, bounded Unicode word-run scan, exact ASCII-key lookup, preserve separators/unknown/mixed-script tokens, explicit counts and current preview insertion, IME and stale preview refusal. Test literal string fixtures including dollar-ampersand without replacement-string interpolation when generating tests. ADR-0025.

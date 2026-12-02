@@ -1,5 +1,6 @@
 import {insertText,deletePrevious} from './text.js';
-import {keyGroups,suggestion} from './keyboard.js';
+import {keyGroups} from './keyboard.js';
+import {suggestion,previewPhrase} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
@@ -37,6 +38,28 @@ $('replace-all').onclick=()=>{
 let proposed=null;
 $('roman').addEventListener('input',()=>{proposed=suggestion($('roman').value);$('candidate').textContent=proposed||'No candidate in the small experimental list.';$('use-candidate').disabled=!proposed;});
 $('use-candidate').onclick=()=>{if(proposed)insert(proposed);};
+const phrase=$('roman-phrase'),phraseOutput=$('phrase-output'),phraseStatus=$('phrase-status'),phraseInsert=$('insert-phrase');
+let phraseSnapshot=null,phraseComposing=false;
+function invalidatePhrase(){phraseSnapshot=null;phraseOutput.value='';phraseInsert.disabled=true;phraseStatus.textContent='Preview your phrase before inserting.';}
+phrase.addEventListener('input',invalidatePhrase);
+phrase.addEventListener('compositionstart',()=>{phraseComposing=true;invalidatePhrase();});
+phrase.addEventListener('compositionend',()=>{phraseComposing=false;invalidatePhrase();});
+$('preview-phrase').onclick=()=>{
+ invalidatePhrase();
+ if(phraseComposing||composition){phraseStatus.textContent='Finish composing first.';return;}
+ try{
+  const source=phrase.value,result=previewPhrase(source);
+  phraseOutput.value=result.text;
+  phraseStatus.textContent=result.converted+' converted · '+result.unknown+' unknown Roman tokens preserved · '+result.skipped+' other tokens preserved.';
+  if(result.converted){phraseSnapshot={source,text:result.text};phraseInsert.disabled=false;}
+ }catch(e){phraseStatus.textContent=e.message;}
+};
+phraseInsert.onclick=()=>{
+ if(phraseComposing||composition){phraseStatus.textContent='Finish composing first.';return;}
+ if(!phraseSnapshot||phrase.value!==phraseSnapshot.source){invalidatePhrase();return;}
+ insert(phraseSnapshot.text);phraseStatus.textContent='Inserted preview. Review the text.';
+};
+
 $('import').addEventListener('change',async()=>{
  const input=$('import'),file=input.files?.[0];input.value='';if(!file)return;
  if(importPending){status.textContent='Wait for the current text file read to finish.';return;}
