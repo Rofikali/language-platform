@@ -12,7 +12,8 @@
     "release:prepare": "node infra/release-candidate.mjs",
     "test:browser": "node infra/browser-smoke.mjs",
     "model:verify": "node research/models/verify-artifact.mjs",
-    "model:xlit": "node research/xlit/run-local.mjs"
+    "model:xlit": "node research/xlit/run-local.mjs",
+    "test:docx:office": "node infra/docx-office-smoke.mjs"
   },
   "engines": {
     "node": ">=22",

@@ -73,3 +73,6 @@ Keep original, immutable generic text scaffolds; no official forms, legal guaran
 
 ## Local DOCX export (ADR-0030)
 Export only, fixed three-part WordprocessingML ZIP with no compression, arbitrary paths, macros, external links, embedded fonts or network. Bound source, paragraphs and archive; reject invalid XML 1.0 text; escape all user markup; preserve tabs, spaces and paragraph breaks. Independent central-directory/Node CRC and Chromium XML/Blob roundtrip tests; do not claim Word/LibreOffice rendering before actual open tests. No new dependency or general ZIP parser; explicit download and object URL cleanup.
+
+## Office compatibility evidence (ADR-0031)
+Optional local `pnpm test:docx:office` requires operator-provided LibreOffice/unzip; no auto-install or CI/production dependency. Synthetic fixed fixture only, fresh private temp profile, no user paths, bounded subprocess time/output and cleanup in finally. Verify exact exporter source, archive CRC, text roundtrip (only LF normalization and one documented extra terminal LF permitted), PDF conversion. Visual review separate; never extrapolate one LibreOffice fixture to Word/all fonts/devices. Record actual tool/version/source and limits.

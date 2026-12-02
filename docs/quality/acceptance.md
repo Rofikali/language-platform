@@ -20,3 +20,5 @@ ADR-0028 acceptance: streaming metrics agree with prior counter; live metrics pa
 ADR-0029: six bounded immutable original generic templates, explicit preview and insertion, nonempty selection consent, exact snapshot/document/range revalidation and IME guard. Verify offline actual DOM and Unicode adjacency; native review and official use not approved.
 
 ADR-0030 acceptance: fixed three XML parts, correct internal root relationship, independent ZIP header/offset/CRC validation, XML well-formedness and synthetic Unicode/text roundtrip in Chromium, explicit download and bounded invalid input refusal. Actual office application open/render, font shaping and mobile downloads remain separate.
+
+ADR-0031: one synthetic LibreOffice 25.2.3.2 exact-exporter fixture actually opened, recovered and visually reviewed. Optional local smoke checks archive, text and PDF conversion; visual review remains separate. Word, broader font coverage, physical-device download and all release gates still pending.
