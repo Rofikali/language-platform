@@ -80,3 +80,5 @@ Bootstrap evidence rule: the candidate static-checks always executes the new off
 - Manual acquisition fallback: pinned browser download, external directory, read-only bounded descriptor inspection, exact identity and UTF-8/codec verification, per-file partial evidence and nonzero incomplete exit. Observe manifest only after complete success; no automatic rights approval or inference. ADR-0041.
 
 - Codespaces Job 1: owner checks quota, creates smallest personal Linux Codespace on main, checks clean checkout/Node >=22, runs existing acquisition or read-only inspection script against an external private directory, returns only non-sensitive JSON/error and stops compute. No dependency install needed for direct Node entrypoints. No runtime or production claim. See docs/language/xlit-codespaces.md.
+
+- Verified acquisition handoff: reconcile owner report against pinned exact sizes/SHA256 and codec; record evidence source, distinguish owner execution from agent reproduction. Pin verified target identity. Prepare external lock-only runtime review, audit and provenance; frozen scripts-disabled installation and bounded inference only after acceptance. ADR-0042.

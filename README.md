@@ -114,3 +114,7 @@ If the explicit pinned downloader cannot reach Hugging Face, obtain the same fiv
 
 ## Codespaces acquisition option
 For Job 1, use the smallest personal Codespace within remaining free quota and the existing explicit external-directory downloader/inspector. See [Codespaces research runbook](docs/language/xlit-codespaces.md). Node >=22 can execute the existing script targets directly with no dependency install. No Codespace execution or complete bundle is yet evidenced; no production hosting or paid usage authorized.
+
+## Verified Xlit acquisition checkpoint (ADR-0042)
+Owner-provided Codespaces acquisition and subsequent independent read-only inspection output, source 4ad7096a7e73ece346ca1976fba9c72425ebd30a, Node v24.22.2, reports all five VERIFIED, codecStatus VERIFIED, complete true; total 14,408,372 bytes. Target vocabulary 5,680 bytes, SHA256 8e966333b4891626f8f0d896fb4a2eca54a26d2c8db761add038c64b20efeae8, existing Git blob pin retained. Other four sizes/hashes match register. No agent-direct access to external directory, no approved manifest, no inference. Untracked package-lock.json reported; preserve, do not commit or delete automatically.
+The byte acquisition gate is satisfied on owner evidence; independent rights review and actual runtime acceptance are separate. See [Codespaces runtime review](docs/language/xlit-runtime-review.md). No application dependency or model distribution authorized.
