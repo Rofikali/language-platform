@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {verifyReleaseCandidate} from './verify-release-candidate.mjs';
 import {PUBLIC_FILES as allowed} from '../public/static-assets.js';
 const git=(args,options={})=>execFileSync('git',args,{maxBuffer:26*1024*1024,...options});
 const sha=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -31,4 +32,5 @@ const manifest={schema:1,sourceCommit:sha,authorization:'REVIEW_ONLY_NOT_DEPLOYA
 const destination=await mkdtemp(join(tmpdir(),'language-platform-review-'));const dir=join(destination,'assets');await mkdir(dir);
 for(const a of assets)await writeFile(join(dir,a.path),blobs.get(a.path),{flag:'wx',mode:0o644});
 await writeFile(join(destination,'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+await verifyReleaseCandidate(destination,sha);
 console.log(JSON.stringify({destination,...manifest},null,2));
