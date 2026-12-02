@@ -114,3 +114,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0059 Draft quality and abstention baseline](0059-xlit-draft-baseline.md)
 
 - [0060 Portable custom dictionary](0060-custom-dictionary-file.md)
+
+- [0061 Static release candidate verification and hosting decision](0061-static-release-verification.md)

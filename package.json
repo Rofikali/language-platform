@@ -20,7 +20,8 @@
     "model:inspect:xlit": "node research/xlit/inspect-local.mjs",
     "test:browser:xlit": "node infra/xlit-worker-browser-smoke.mjs",
     "model:inspect:xlit-runtime": "node research/xlit/audit-runtime-archive.mjs",
-    "model:score:xlit-draft": "node research/xlit/report-draft-baseline.mjs"
+    "model:score:xlit-draft": "node research/xlit/report-draft-baseline.mjs",
+    "release:verify": "node infra/verify-release-candidate.mjs"
   },
   "engines": {
     "node": ">=22",
