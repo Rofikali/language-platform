@@ -78,3 +78,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0041 Read-only manual model acquisition inspection](0041-manual-model-inspection.md)
 
 - [0042 Owner-verified Xlit bundle and runtime review handoff](0042-verified-xlit-bundle.md)
+
+- [0043 Actual Xlit evidence and bounded scoring](0043-xlit-scoring.md)
