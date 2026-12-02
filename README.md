@@ -60,3 +60,6 @@ Offline exact case-sensitive literal search, wrap-around selection and confirmed
 
 ## Roman phrase preview
 The existing 16-entry experimental word list now supports explicitly previewing a bounded phrase before insertion. Whole ASCII-letter tokens match case-insensitively; unknown, mixed-script, marked or identifier tokens are preserved, as are punctuation and whitespace. This is literal dictionary substitution, not AI, translation, spelling correction or full phonetic transliteration. Input <=4096 UTF-16 units, output <=8192. Preview invalidation and IME guards; offline, no new dependency. ADR-0025.
+
+## Session custom Roman dictionary
+Users may enter up to 128 `roman=word` mappings (16,384 source units, 1–32 ASCII-letter key, 1–64 Bengali-Assamese-block letter/mark units with internal joiners). Explicit apply atomically replaces the custom list; duplicates and invalid entries are rejected without modifying the active snapshot. Custom keys override built-ins and the count is shown. Both word and phrase tools share the active snapshot, with stale previews invalidated; clear and pagehide reset the custom draft/list. No storage, download, network, linguistic validation or new corpus. ADR-0026.

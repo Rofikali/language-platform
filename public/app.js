@@ -1,6 +1,6 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
-import {suggestion,previewPhrase} from './transliteration.js';
+import {suggestion,previewPhrase,parseCustomLexicon} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES} from './documents.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
 import {localRecognition} from './speech.js';
@@ -35,9 +35,22 @@ $('replace-all').onclick=()=>{
  cancel();speechStatus.textContent='Not recording.';apply({text:result.text,cursor:0});searchStatus.textContent='Replaced '+result.count+' match(es).';}
  catch(e){searchStatus.textContent=e.message;}
 };
-let proposed=null;
-$('roman').addEventListener('input',()=>{proposed=suggestion($('roman').value);$('candidate').textContent=proposed||'No candidate in the small experimental list.';$('use-candidate').disabled=!proposed;});
-$('use-candidate').onclick=()=>{if(proposed)insert(proposed);};
+const roman=$('roman'),candidate=$('candidate'),useCandidate=$('use-candidate');
+let customLexicon=null,proposed=null,romanComposing=false;
+function refreshWord(){
+ const source=roman.value,text=romanComposing?null:suggestion(source,customLexicon);
+ proposed=text?{source,text}:null;
+ candidate.textContent=text||(romanComposing?'Finish composing first.':'No candidate in the active experimental dictionary.');
+ useCandidate.disabled=!proposed;
+}
+roman.addEventListener('input',refreshWord);
+roman.addEventListener('compositionstart',()=>{romanComposing=true;refreshWord();});
+roman.addEventListener('compositionend',()=>{romanComposing=false;refreshWord();});
+useCandidate.onclick=()=>{
+ if(romanComposing||composition)return;
+ if(!proposed||roman.value!==proposed.source){refreshWord();return;}
+ insert(proposed.text);
+};
 const phrase=$('roman-phrase'),phraseOutput=$('phrase-output'),phraseStatus=$('phrase-status'),phraseInsert=$('insert-phrase');
 let phraseSnapshot=null,phraseComposing=false;
 function invalidatePhrase(){phraseSnapshot=null;phraseOutput.value='';phraseInsert.disabled=true;phraseStatus.textContent='Preview your phrase before inserting.';}
@@ -48,7 +61,7 @@ $('preview-phrase').onclick=()=>{
  invalidatePhrase();
  if(phraseComposing||composition){phraseStatus.textContent='Finish composing first.';return;}
  try{
-  const source=phrase.value,result=previewPhrase(source);
+  const source=phrase.value,result=previewPhrase(source,customLexicon);
   phraseOutput.value=result.text;
   phraseStatus.textContent=result.converted+' converted · '+result.unknown+' unknown Roman tokens preserved · '+result.skipped+' other tokens preserved.';
   if(result.converted){phraseSnapshot={source,text:result.text};phraseInsert.disabled=false;}
@@ -60,6 +73,22 @@ phraseInsert.onclick=()=>{
  insert(phraseSnapshot.text);phraseStatus.textContent='Inserted preview. Review the text.';
 };
 
+const dictionaryDraft=$('custom-lexicon'),dictionaryStatus=$('dictionary-status'),applyDictionary=$('apply-dictionary');
+let dictionaryComposing=false;
+function activeDictionaryStatus(){return (customLexicon?.size||0)+' custom entries active · '+(customLexicon?.overrides||0)+' built-in keys overridden.';}
+function resetDictionary(){customLexicon=null;dictionaryDraft.value='';refreshWord();invalidatePhrase();dictionaryStatus.textContent=activeDictionaryStatus();}
+dictionaryDraft.addEventListener('input',()=>{dictionaryStatus.textContent='Draft not applied. '+activeDictionaryStatus();});
+dictionaryDraft.addEventListener('compositionstart',()=>{dictionaryComposing=true;applyDictionary.disabled=true;});
+dictionaryDraft.addEventListener('compositionend',()=>{dictionaryComposing=false;applyDictionary.disabled=false;});
+applyDictionary.onclick=()=>{
+ if(dictionaryComposing||composition||phraseComposing||romanComposing){dictionaryStatus.textContent='Finish composing first.';return;}
+ try{
+  const next=parseCustomLexicon(dictionaryDraft.value);
+  customLexicon=next;refreshWord();invalidatePhrase();
+  dictionaryStatus.textContent=activeDictionaryStatus();
+ }catch(e){dictionaryStatus.textContent=e.message+'. Previous active dictionary unchanged.';}
+};
+$('clear-dictionary').onclick=()=>{if(!dictionaryComposing&&!composition&&!phraseComposing&&!romanComposing)resetDictionary();};
 $('import').addEventListener('change',async()=>{
  const input=$('import'),file=input.files?.[0];input.value='';if(!file)return;
  if(importPending){status.textContent='Wait for the current text file read to finish.';return;}
@@ -88,4 +117,4 @@ start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composi
  }catch(e){release();if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
-window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();});render();count();
+window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();});render();count();

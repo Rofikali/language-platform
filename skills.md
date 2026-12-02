@@ -42,3 +42,5 @@
 - Literal document search: build bounded KMP prefix table, find next with wrap, two-pass nonoverlapping replacement (count/output cap before allocation), literal replacement strings, UTF-16 validity, explicit confirmation and revision/IME guard. Exhaustive small native-oracle tests plus offline browser. ADR-0024.
 
 - Phrase preview: shared dictionary Map, bounded Unicode word-run scan, exact ASCII-key lookup, preserve separators/unknown/mixed-script tokens, explicit counts and current preview insertion, IME and stale preview refusal. Test literal string fixtures including dollar-ampersand without replacement-string interpolation when generating tests. ADR-0025.
+
+- Custom dictionary: parse bounded line mappings to a private Map; immutable lookup facade, atomic validation, case-insensitive duplicate refusal, custom precedence, output expansion cap, stale word/phrase guard, clear/pagehide reset. Unit and offline DOM tests, no new dependency or language corpus. ADR-0026.

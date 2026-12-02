@@ -6,3 +6,5 @@ ADR-0021 supersedes any byte-identical import implication: initial UTF-8 BOM rem
 ADR-0024: literal find-next wrap and explicit replace-all, bounded UTF-16 documents and terms, exact case-sensitive script preservation; malformed input refused. Test independent native oracle, offline DOM and synthetic confirm/IME guard. No dictionary or linguistic approval implied.
 
 ADR-0025: Roman phrase preview preserves unknown/mixed-script tokens and separators, reports token counts, rejects out-of-budget or malformed text, invalidates stale preview, refuses composition and no-match insertion. Offline actual DOM tests with synthetic fixtures, separate native IME/linguistic evidence. Prior browser literal $& fixture corrected to actual literal replacement; unit coverage was already correct.
+
+ADR-0026: custom Roman mapping editor session-only, explicit whole-snapshot apply, visible override count, duplicate/invalid draft rejection, clear restores built-ins and invalidates previews. Test actual offline word and phrase use, atomic invalid apply and stale word refusal. Native linguistic and physical-device evidence separate.
