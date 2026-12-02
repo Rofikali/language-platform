@@ -112,3 +112,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0058 Explicit editor suggestion research boundary](0058-xlit-editor-suggestions.md)
 
 - [0059 Draft quality and abstention baseline](0059-xlit-draft-baseline.md)
+
+- [0060 Portable custom dictionary](0060-custom-dictionary-file.md)

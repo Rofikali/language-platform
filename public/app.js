@@ -1,6 +1,6 @@
 import {insertText,deletePrevious} from './text.js';
 import {keyGroups} from './keyboard.js';
-import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions} from './transliteration.js';
+import {suggestion,previewPhrase,parseCustomLexicon,rankedSuggestions,serializeCustomLexicon,decodeCustomDictionary,MAX_DICTIONARY_BYTES} from './transliteration.js';
 import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelection} from './documents.js';
 import {exportDocx,DOCX_MIME} from './docx-export.js';
 import {TEMPLATES,getTemplate} from './document-templates.js';
@@ -137,21 +137,47 @@ phraseInsert.onclick=()=>{
 };
 
 const dictionaryDraft=$('custom-lexicon'),dictionaryStatus=$('dictionary-status'),applyDictionary=$('apply-dictionary');
-let dictionaryComposing=false;
+let dictionaryComposing=false,dictionaryRevision=0,dictionaryReadPending=false;
+const dictionaryFile=$('dictionary-file');
 function activeDictionaryStatus(){return (customLexicon?.size||0)+' custom entries active · '+(customLexicon?.overrides||0)+' built-in keys overridden.';}
-function resetDictionary(){customLexicon=null;dictionaryDraft.value='';refreshWord();invalidatePhrase();dictionaryStatus.textContent=activeDictionaryStatus();}
-dictionaryDraft.addEventListener('input',()=>{dictionaryStatus.textContent='Draft not applied. '+activeDictionaryStatus();});
-dictionaryDraft.addEventListener('compositionstart',()=>{dictionaryComposing=true;applyDictionary.disabled=true;});
-dictionaryDraft.addEventListener('compositionend',()=>{dictionaryComposing=false;applyDictionary.disabled=false;});
+function resetDictionary(){dictionaryRevision++;customLexicon=null;dictionaryDraft.value='';refreshWord();invalidatePhrase();dictionaryStatus.textContent=activeDictionaryStatus();}
+dictionaryDraft.addEventListener('input',()=>{dictionaryRevision++;dictionaryStatus.textContent='Draft not applied. '+activeDictionaryStatus();});
+dictionaryDraft.addEventListener('compositionstart',()=>{dictionaryRevision++;dictionaryComposing=true;applyDictionary.disabled=true;});
+dictionaryDraft.addEventListener('compositionend',()=>{dictionaryRevision++;dictionaryComposing=false;applyDictionary.disabled=false;});
 applyDictionary.onclick=()=>{
  if(dictionaryComposing||composition||phraseComposing||romanComposing){dictionaryStatus.textContent='Finish composing first.';return;}
  try{
   const next=parseCustomLexicon(dictionaryDraft.value);
-  customLexicon=next;refreshWord();invalidatePhrase();
+  dictionaryRevision++;customLexicon=next;refreshWord();invalidatePhrase();
   dictionaryStatus.textContent=activeDictionaryStatus();
  }catch(e){dictionaryStatus.textContent=e.message+'. Previous active dictionary unchanged.';}
 };
 $('clear-dictionary').onclick=()=>{if(!dictionaryComposing&&!composition&&!phraseComposing&&!romanComposing)resetDictionary();};
+// Import only a validated draft. Applying it remains a separate explicit action.
+dictionaryFile.addEventListener('change',async()=>{
+ const file=dictionaryFile.files?.[0];dictionaryFile.value='';if(!file)return;
+ if(dictionaryReadPending)return;
+ if(dictionaryComposing||composition||phraseComposing||romanComposing){dictionaryStatus.textContent='Finish composing first.';return;}
+ if(file.size>MAX_DICTIONARY_BYTES){dictionaryStatus.textContent='Dictionary file exceeds byte limit. Previous active dictionary unchanged.';return;}
+ const rev=dictionaryRevision,previous=dictionaryDraft.value;
+ dictionaryReadPending=true;dictionaryFile.disabled=true;
+ const current=()=>rev===dictionaryRevision&&dictionaryDraft.value===previous&&!dictionaryComposing&&!composition&&!phraseComposing&&!romanComposing;
+ try{
+  const bytes=await file.arrayBuffer();
+  if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==file.size)throw new Error('Invalid file size');
+  const draft=decodeCustomDictionary(new Uint8Array(bytes));
+  if(!current())return;
+  dictionaryRevision++;dictionaryDraft.value=draft;
+  dictionaryStatus.textContent='Imported validated draft. Apply dictionary to activate. '+activeDictionaryStatus();
+ }catch{if(current())dictionaryStatus.textContent='Invalid UTF-8 dictionary file. Previous draft and active dictionary unchanged.';}
+ finally{dictionaryReadPending=false;dictionaryFile.disabled=false;}
+});
+$('export-dictionary').onclick=()=>{
+ if(dictionaryComposing||composition||phraseComposing||romanComposing){dictionaryStatus.textContent='Finish composing first.';return;}
+ if(!customLexicon?.size){dictionaryStatus.textContent='No active custom entries to export.';return;}
+ try{downloadBlob(new Blob([serializeCustomLexicon(customLexicon)],{type:'text/plain;charset=utf-8'}),'assamese-dictionary.txt');dictionaryStatus.textContent='Active dictionary export requested. '+activeDictionaryStatus();}
+ catch{dictionaryStatus.textContent='Dictionary export unavailable.';}
+};
 $('import').addEventListener('change',async()=>{
  const input=$('import'),file=input.files?.[0];input.value='';if(!file)return;
  if(importPending){status.textContent='Wait for the current text file read to finish.';return;}
