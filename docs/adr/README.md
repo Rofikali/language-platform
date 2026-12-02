@@ -118,3 +118,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0061 Static release candidate verification and hosting decision](0061-static-release-verification.md)
 
 - [0062 Static scope and public-trust readiness](0062-static-public-trust.md)
+
+- [0063 Local speech privacy admission](0063-local-speech-admission.md)

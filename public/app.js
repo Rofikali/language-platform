@@ -5,7 +5,7 @@ import {decodeText,textMetrics,MAX_TEXT_BYTES,MAX_LIVE_METRIC_UNITS,inspectSelec
 import {exportDocx,DOCX_MIME} from './docx-export.js';
 import {TEMPLATES,getTemplate} from './document-templates.js';
 import {findNext,replaceAllLiteral} from './document-search.js';
-import {localRecognition} from './speech.js';
+import {localRecognition,startLocalRecognition} from './speech.js';
 import {microphoneLock} from './microphone-lock.js';
 const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),keyboard=$('keyboard'),status=$('status'),speechStatus=$('speech-status'),start=$('start'),stop=$('stop');
@@ -191,19 +191,22 @@ function clearPrint(){$('print-document').textContent='';}
 $('print').onclick=()=>{if(composition)return;preparePrint();try{window.print();}catch{clearPrint();status.textContent='Printing unavailable.';}};
 window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',clearPrint);
-start.onclick=async()=>{if(composition){speechStatus.textContent='Finish composing first.';return;}
+start.onclick=async()=>{if(document.hidden){speechStatus.textContent='Open this tab before starting local speech.';return;}if(composition){speechStatus.textContent='Finish composing first.';return;}
  const release= microphoneLock.acquire();
  if(!release){speechStatus.textContent='Microphone already in use or stopping.';return;}
  const token=++epoch;start.disabled=true;stop.disabled=false;speechStatus.textContent='Checking local speech availability…';
  try{
   const r=await localRecognition(window.SpeechRecognition||window.webkitSpeechRecognition,language.value);
-  if(token!==epoch){release();return;}recognition=r;
+  if(token!==epoch){release();return;}
+  if(document.hidden){release();cancel();speechStatus.textContent='Speech stopped when page became hidden.';return;}
+  recognition=r;
   r.onstart=()=>{if(token===epoch)speechStatus.textContent='Recording locally…';};
   r.onresult=e=>{if(token!==epoch)return;for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){if(composition){cancel();speechStatus.textContent='Speech stopped during manual composition.';return;}insert(e.results[i][0].transcript);}}};
   r.onerror=e=>{if(token!==epoch)return;cancel();speechStatus.textContent='Speech stopped: '+e.error+'. Manual typing remains available.';};
   r.onend=()=>{release();if(token!==epoch)return;recognition=null;start.disabled=false;stop.disabled=true;speechStatus.textContent='Not recording. Review transcription.';};
-  r.start();
+  startLocalRecognition(r);
  }catch(e){release();if(token===epoch){cancel();speechStatus.textContent=e instanceof Error?e.message:'Speech unavailable.';}}
 };
 stop.onclick=()=>{cancel();speechStatus.textContent='Stopped.';};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!stop.disabled){cancel();speechStatus.textContent='Speech stopped when page became hidden.';}});
 window.addEventListener('pagehide',()=>{documentRevision++;cancel();clearPrint();resetDictionary();clearInspection();clearTemplatePreview();});render();count();
