@@ -15,7 +15,16 @@ async function until(fn,label,timeout=20000){const end=Date.now()+timeout;let la
 function send(method,params={}){return new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});}
 async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
 try{
- server=spawn(process.execPath,['infra/serve.mjs'],{env:{...process.env,PREVIEW_PORT:'0'},stdio:['ignore','pipe','inherit']});let output='';server.stdout.on('data',c=>{output+=c;});const origin=await until(()=>output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],'HTTP preview startup');
+ let origin;
+ const args=process.argv.slice(2);
+ if(args.length){
+  assert.equal(args.length,2);assert.equal(args[0],'--loopback-origin');
+  assert.match(args[1],/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/);
+  const u=new URL(args[1]);assert.equal(u.origin,args[1]);origin=u.origin;
+ }else{
+ server=spawn(process.execPath,['infra/serve.mjs'],{env:{...process.env,PREVIEW_PORT:'0'},stdio:['ignore','pipe','inherit']});let output='';server.stdout.on('data',c=>{output+=c;});origin=await until(()=>output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],'HTTP preview startup');
+ }
+
  // CI uses an isolated ephemeral browser profile with synthetic data and loopback only.
  // No-sandbox is permitted here for hosted runner compatibility, not in users' browsers.
  browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});browser.on('error',e=>console.error(e.message));
@@ -265,4 +274,4 @@ try{
 }
 
 // Separate research-only synthetic worker fixture; no application assets changed.
-await import('./xlit-worker-browser-smoke.mjs');
+if(process.argv.length===2)await import('./xlit-worker-browser-smoke.mjs');
