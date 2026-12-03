@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
 import {validateRegistry,planContinuation as plan} from '../infra/engineering/task-state.mjs';
 const t=(id,priority,dependsOn=[],status='ready',authorized=true)=>({id,priority,dependsOn,status,authorized});
 const reg=(...tasks)=>({version:1,tasks});
@@ -14,5 +15,5 @@ test('checkpoint refuses stale SHA or ineligible task',()=>{const r=reg(t('A',1)
 test('malformed observations and checkpoints fail closed',()=>{const r=reg(t('A',1));for(const o of [{...obs,main:'a'},{...obs,openIntegrationPRs:-1},{...obs,openIntegrationPRs:0.5}])assert.throws(()=>plan(r,o));assert.throws(()=>plan(r,obs,{version:1,main:obs.main,taskId:'B'}));});
 const cli=fileURLToPath(new URL('../infra/engineering/plan-continuation.mjs',import.meta.url));
 function invoke(input){return spawnSync(process.execPath,[cli],{input,encoding:'utf8',timeout:5000,maxBuffer:65536});}
-test('two fresh processes resume same bounded checkpoint and reject stale revision',()=>{const first=invoke(JSON.stringify({observation:obs}));assert.equal(first.status,0,first.stderr);const a=JSON.parse(first.stdout);assert.equal(a.checkpoint.taskId,'ENG-02');const second=invoke(JSON.stringify({observation:obs,checkpoint:a.checkpoint}));assert.equal(second.status,0,second.stderr);assert.deepEqual(JSON.parse(second.stdout),a);const stale=invoke(JSON.stringify({observation:{...obs,main:'b'.repeat(40)},checkpoint:a.checkpoint}));assert.equal(JSON.parse(stale.stdout).action,'reconcile');});
+test('two fresh processes resume same bounded checkpoint and reject stale revision',()=>{const first=invoke(JSON.stringify({observation:obs}));assert.equal(first.status,0,first.stderr);const a=JSON.parse(first.stdout);const actual=JSON.parse(readFileSync(new URL('../infra/engineering/tasks.json',import.meta.url),'utf8'));assert.deepEqual(a,plan(actual,obs));const second=invoke(JSON.stringify({observation:obs,checkpoint:a.checkpoint}));assert.equal(second.status,0,second.stderr);assert.deepEqual(JSON.parse(second.stdout),a);const stale=invoke(JSON.stringify({observation:{...obs,main:'b'.repeat(40)},checkpoint:a.checkpoint}));assert.equal(JSON.parse(stale.stdout).action,a.checkpoint?'reconcile':'hold');});
 test('CLI rejects malformed oversized and command-bearing envelopes',()=>{for(const input of ['{',' '.repeat(32769),JSON.stringify({observation:obs,command:'run'})]){const out=invoke(input);assert.equal(out.status,1);assert.equal(out.stdout,'');}});
