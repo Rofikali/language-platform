@@ -1,7 +1,8 @@
 // Local-only guard for future Git-connected Cloudflare build. Does not upload or deploy.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {readFile,readdir,lstat} from 'node:fs/promises';
+import {readFile,readdir,lstat,realpath} from 'node:fs/promises';
+import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {PUBLIC_FILES} from '../public/static-assets.js';
@@ -46,9 +47,28 @@ export function assertApprovedBuild({register,config,commit,tree,env}){
  assert.equal(env.LP_APPROVED_COMMIT,commit,'No matching exact-source owner approval');
  assert.equal(env.LP_APPROVED_TREE_SHA256,tree,'No matching exact-asset owner approval');
 }
+// Refuse symlinked ancestors and local configuration overrides in a trusted, quiescent checkout.
+async function assertRegularDirectory(path){
+ const s=await lstat(path);assert.ok(s.isDirectory()&&!s.isSymbolicLink(),'Expected regular directory: '+path);
+}
+async function assertNoLocalOverrides(){
+ for(const dir of ['.','infra','infra/cloudflare-toolchain']){
+  const entries=await readdir(dir,{withFileTypes:true});
+  for(const e of entries)assert.ok(!/^(?:\.env(?:$|[.-])|\.dev\.vars(?:$|[.-])|\.npmrc$|\.pnpmfile\.(?:c?js|mjs)$|pnpm-workspace\.yaml$)/i.test(e.name),'Unexpected local build override: '+dir+'/'+e.name);
+ }
+}
+export async function assertPristineToolchain(){
+ await assertRegularDirectory('infra');await assertRegularDirectory('infra/cloudflare-toolchain');
+ const entries=await readdir('infra/cloudflare-toolchain',{withFileTypes:true});
+ assert.ok(entries.every(e=>e.isFile()&&!e.isSymbolicLink()),'Pristine deployment toolchain required; do not reuse dependencies');
+ assert.deepEqual(entries.map(e=>e.name).sort(),['package.json','pnpm-lock.yaml'],'Pristine deployment toolchain required');
+}
 export async function verifyCheckout(){
  const git=(args,options={})=>execFileSync('git',args,{maxBuffer:26*1024*1024,...options});
  const commit=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ const top=git(['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
+ assert.equal(await realpath(top),await realpath(resolve('.')),'Repository root required');
+ await assertRegularDirectory('public');
  assert.equal(git(['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim(),'','Clean checkout required');
  const entries=await readdir('public',{withFileTypes:true});
  assert.ok(entries.every(e=>e.isFile()&&!e.isSymbolicLink()),'Regular flat public assets only');
@@ -68,11 +88,15 @@ export async function verifyCheckout(){
 }
 export async function approvedCheckout(env=process.env){
  const identity=await verifyCheckout();
+ for(const path of ['docs','docs/releases','docs/releases/free','infra','infra/cloudflare-toolchain'])await assertRegularDirectory(path);
+ await assertNoLocalOverrides();
  const files=['wrangler.jsonc','docs/releases/free/scope-register.json','infra/cloudflare-toolchain/package.json','infra/cloudflare-toolchain/pnpm-lock.yaml'];
  const verified=new Map();
  for(const path of files){
   const s=await lstat(path);assert.ok(s.isFile()&&!s.isSymbolicLink()&&s.size<=1024*1024,'Invalid control file: '+path);
   const bytes=await readFile(path);
+  const row=execFileSync('git',['ls-tree',identity.commit,'--',path],{encoding:'utf8'}).trim();
+  assert.ok(/^100644 blob [a-f0-9]{40}\t/.test(row)&&row.split('\t')[1]===path,'Control file is not a committed regular blob: '+path);
   const original=execFileSync('git',['show',identity.commit+':'+path],{maxBuffer:1024*1024+4096});
   assert.deepEqual(bytes,original,'Control file differs from exact Git source: '+path);
   verified.set(path,bytes);
