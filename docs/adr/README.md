@@ -164,3 +164,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0084 IMGENGINE Free operator policy adoption](0084-operator-policy-adoption.md)
 
 - [0085 Rendered public-notice review](0085-rendered-notice-review.md)
+
+- [0086 Publication candidate notice integration](0086-notice-integration.md)
