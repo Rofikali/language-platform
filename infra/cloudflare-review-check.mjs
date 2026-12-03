@@ -9,6 +9,7 @@ import {assertReleaseState,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git
 import {PUBLIC_FILES} from '../public/static-assets.js';
 import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
 import {inventoryInstalledToolchain} from './cloudflare-license-inventory.mjs';
+import {assertZeroAuditResult} from './cloudflare-build-prepare.mjs';
 const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
 const {commit,tree}=await verifyCheckout();
@@ -20,6 +21,14 @@ const blocked=spawnSync(process.execPath,['infra/cloudflare-git-preflight.mjs'],
 });
 assert.ifError(blocked.error);assert.equal(blocked.status,1);assert.match(blocked.stderr,register.authorization==='NOT_AUTHORIZED'?/Publication blocked: release register is not authorized/:/No matching exact-source owner approval/);
 console.log('Actual build preflight PASS: exact checkout without external approval refuses publication.');
+const refusedBuild=spawnSync(process.execPath,['infra/cloudflare-build-prepare.mjs'],{
+ env:{PATH:process.env.PATH,WORKERS_CI_BRANCH:RELEASE_BRANCH,WORKERS_CI_COMMIT_SHA:commit,LP_APPROVED_COMMIT:'',LP_APPROVED_TREE_SHA256:''},encoding:'utf8',timeout:30000
+});
+assert.ifError(refusedBuild.error);assert.equal(refusedBuild.status,1);
+assert.match(refusedBuild.stderr,register.authorization==='NOT_AUTHORIZED'?/Publication blocked: release register is not authorized/:/No matching exact-source owner approval/);
+assert.doesNotMatch(refusedBuild.stdout,/package manager|registry audit|frozen install/);
+console.log('Actual Cloudflare build preparation PASS: refuses without external approval before toolchain work.');
+
 const root=await mkdtemp(join(tmpdir(),'lp-wrangler-review-'));
 try{
  const tool=join(root,'infra/cloudflare-toolchain'),home=join(root,'home');
@@ -42,12 +51,8 @@ try{
  const pin=run('pnpm',['--version'],tool,30000);
  assert.equal(pin.status,0,pin.stderr);assert.equal(pin.stdout.trim(),'10.32.0');
  const report=run('pnpm',['audit','--json',registry],tool,60000);
- let audit;try{audit=JSON.parse(report.stdout);}catch{throw Error('Registry audit returned invalid JSON');}
- const v=audit.metadata?.vulnerabilities;
- assert.ok(v&&['info','low','moderate','high','critical'].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0),'Missing/invalid audit metadata');
- assert.ok(!audit.error&&Number.isSafeInteger(audit.metadata.totalDependencies)&&audit.metadata.totalDependencies>0,'Unknown audit result');
- console.log('Deployment toolchain registry audit: '+JSON.stringify({total:audit.metadata.totalDependencies,vulnerabilities:v}));
- assert.equal(report.status,0,'Registry audit found vulnerabilities or failed');assert.ok(Object.values(v).every(x=>x===0),'Known vulnerability in deployment toolchain');
+ const audit=assertZeroAuditResult(report);
+ console.log('Deployment toolchain registry audit: '+JSON.stringify(audit));
  const install=run('pnpm',['install','--frozen-lockfile','--ignore-scripts',registry],tool,120000);
  console.log(install.stdout);assert.equal(install.status,0,install.stderr);
  const installed=JSON.parse(await readFile(join(tool,'node_modules','wrangler','package.json'),'utf8'));assert.equal(installed.version,version);

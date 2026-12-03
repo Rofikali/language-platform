@@ -1,7 +1,7 @@
 // Local-only guard for future Git-connected Cloudflare build. Does not upload or deploy.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {readFile,readdir} from 'node:fs/promises';
+import {readFile,readdir,lstat} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {PUBLIC_FILES} from '../public/static-assets.js';
@@ -66,12 +66,25 @@ export async function verifyCheckout(){
  assert.deepEqual([...byPath.keys()].sort(),[...PUBLIC_FILES].sort());
  return {commit,tree:digest(JSON.stringify(PUBLIC_FILES.map(p=>byPath.get(p))))};
 }
+export async function approvedCheckout(env=process.env){
+ const identity=await verifyCheckout();
+ const files=['wrangler.jsonc','docs/releases/free/scope-register.json','infra/cloudflare-toolchain/package.json','infra/cloudflare-toolchain/pnpm-lock.yaml'];
+ const verified=new Map();
+ for(const path of files){
+  const s=await lstat(path);assert.ok(s.isFile()&&!s.isSymbolicLink()&&s.size<=1024*1024,'Invalid control file: '+path);
+  const bytes=await readFile(path);
+  const original=execFileSync('git',['show',identity.commit+':'+path],{maxBuffer:1024*1024+4096});
+  assert.deepEqual(bytes,original,'Control file differs from exact Git source: '+path);
+  verified.set(path,bytes);
+ }
+ const register=JSON.parse(verified.get(files[1]).toString('utf8'));
+ const config=JSON.parse(verified.get(files[0]).toString('utf8'));
+ assertApprovedBuild({register,config,...identity,env});
+ return identity;
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
-  const register=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
-  const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
-  const {commit,tree}=await verifyCheckout();
-  assertApprovedBuild({register,config,commit,tree,env:process.env});
+  await approvedCheckout();
   console.log('Exact-source build guard passed; no deployment performed.');
  }catch(e){console.error('Cloudflare build blocked: '+e.message);process.exitCode=1;}
 }
