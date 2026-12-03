@@ -29,6 +29,59 @@ try{
  assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
  assert.equal(await evaluate("!document.querySelector('#speech-heading,#audio-heading,#start,#stop,#mic-start,#audio-file')"),true,'excluded controls absent online');
  assert.equal(await evaluate("(()=>{const p=document.permissionsPolicy||document.featurePolicy;return p?p.allowsFeature('microphone'):false})()"),false,'microphone denied if policy API available');
+ // Verify browser accessibility semantics, without storing document content.
+ await send('Accessibility.enable');
+ async function assertAccessibleWriting(){
+  const {root}=await send('DOM.getDocument',{depth:0});
+  const controls=[
+   ['#editor','textbox','Document text'],['#language','combobox','Keyboard language'],
+   ['#undo','button','Undo'],['#redo','button','Redo'],['#copy','button','Copy'],
+   ['#download','button','Download TXT'],['#download-docx','button','Download DOCX'],
+   ['#print','button','Print / Save PDF'],['#acknowledge-saved','button','Acknowledge saved copy or discard'],
+   ['#template-select','combobox','Choose template'],['#template-show','button','Preview template'],
+   ['#search-term','textbox','Find text'],['#replace-term','textbox','Replace with'],
+   ['#find-next','button','Find next'],['#inspect-selection','button','Inspect selection'],
+   ['#roman','textbox','Roman word'],['#use-candidate','button','Insert suggestion'],
+   ['#roman-phrase','textbox','Roman phrase'],['#custom-lexicon','textbox','Custom mappings'],
+   ['#apply-dictionary','button','Apply dictionary'],['#export-dictionary','button','Export active dictionary'],
+   ['#enable-offline','button','Enable offline tools'],['#disable-offline','button','Remove offline cache']
+  ];
+  async function ax(selector){
+   const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector});
+   assert.ok(nodeId,'missing DOM control '+selector);
+   const {node}=await send('DOM.describeNode',{nodeId});
+   const {nodes}=await send('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+   const item=nodes.find(n=>n.backendDOMNodeId===node.backendNodeId);
+   assert.ok(item&&!item.ignored,'missing accessible node '+selector);
+   return item;
+  }
+  for(const [selector,role,name] of controls){
+   const item=await ax(selector);
+   assert.equal(item.role?.value,role,'accessible role '+selector);
+   assert.equal(item.name?.value,name,'accessible name '+selector);
+  }
+  for(const selector of ['#history-status','#unsaved-status','#candidate','#dictionary-status','#offline-status','#status']){
+   const item=await ax(selector);
+   assert.equal(item.role?.value,'status','accessible status role '+selector);
+   assert.equal(item.properties?.find(p=>p.name==='live')?.value?.value,'polite','live status '+selector);
+  }
+  const {nodes}=await send('Accessibility.getFullAXTree');
+  const palette=await evaluate("Array.from(document.querySelectorAll('#keyboard button'),b=>b.textContent)");
+  const names=new Set(nodes.filter(n=>!n.ignored&&n.role?.value==='button').map(n=>n.name?.value));
+  for(const key of palette)assert.ok(names.has(key),'palette button accessible name missing');
+  for(const selector of ['#import','#dictionary-file']){
+   const item=await ax(selector);
+   assert.ok(typeof item.name?.value==='string'&&item.name.value.trim().length>0,'file control accessible name '+selector);
+  }
+  return {controls:controls.length,liveStatuses:6,paletteKeys:palette.length,fileInputs:2};
+ }
+ const axOnline=await assertAccessibleWriting();
+ assert.equal(await evaluate("document.querySelector('#editor').lang"),'as');
+ await evaluate("(()=>{const l=document.querySelector('#language');l.value='en-IN';l.dispatchEvent(new Event('change'))})()");
+ assert.equal(await evaluate("document.querySelector('#editor').lang"),'en');
+ await evaluate("(()=>{const l=document.querySelector('#language');l.value='as-IN';l.dispatchEvent(new Event('change'))})()");
+ assert.equal(await evaluate("document.querySelector('#editor').lang"),'as');
+ console.log('Accessibility tree online PASS: '+JSON.stringify(axOnline)+'; editor lang switching as/en/as.');
  // Narrow-screen layout and native keyboard activation, not physical mobile/AT evidence.
  for(const width of [320,390]){
   await send('Emulation.setDeviceMetricsOverride',{width,height:740,deviceScaleFactor:1,mobile:true});
@@ -191,6 +244,8 @@ try{
  }
  assert.equal(await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");for(const r of await c.keys())if((await (await c.match(r)).text()).includes('PDF_SYNTHETIC_31A'))return false;return true})()"),true,'print fixture not in cached assets');
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='ৰৱ';e.dispatchEvent(new Event('input'));delete window.lpPdfEvents;})()");
+ const axOffline=await assertAccessibleWriting();
+ console.log('Accessibility tree offline PASS: '+JSON.stringify(axOffline)+'. Not screen-reader or physical-device certification.');
  // Writing scope remains excluded after the offline reload.
  assert.equal(await evaluate("!document.querySelector('#speech-heading,#audio-heading,#start,#stop,#mic-start,#audio-file')"),true,'excluded controls absent offline');
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});

@@ -1,5 +1,5 @@
 # ADR-0069 — Exact historical writing-scope migration
-Status: candidate; no deployment or final approval.
+Status: merged and CI verified; no deployment or final approval.
 
 
 
@@ -13,3 +13,6 @@ Existing version transition and synthetic generation checks do not alone establi
 
 ## Limits
 No production provider, physical-device or independent linguistic/privacy signoff; no deployment, tag or spending. Old installed clients can retain the old shell until they close, so communicate save/close/update and do not force activation. Rollback remains writing-only and strictly increasing cache version.
+
+## Verified result
+PR #72 merged a556874905051b1f4bf951663dc4d92ef9fe46d7; final CI 47036776702 candidate job 144014846305 passed 252/252, exact base 144014845827 passed. Main push CI 47036895486 job 144015257238 passed. Exact historical v23->v24 loopback Chromium migration passed: two old clients, waiting activation, explicit synthetic discard, old cache purged, unrelated cache preserved, 12 former audio paths 404, writing-only offline reload. Public bytes unchanged: 18 files, 64,860 bytes, tree SHA-256 4f4ef7979b68257fe6cbbd7380b1deddf0f4b07b82362dce62ca5bf11bb4a362. No production or physical-device evidence.
