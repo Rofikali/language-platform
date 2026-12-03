@@ -10,6 +10,7 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {HTTP_TYPES,SHELL_PATHS} from '../public/static-assets.js';
 import {CACHE_NAME,CACHE_PREFIX} from '../public/offline-policy.js';
+const scopeMigration=process.argv.includes('--scope-migration');
 const original=Number(CACHE_NAME.slice((CACHE_PREFIX+'v').length));
 assert.ok(Number.isSafeInteger(original)&&original>0&&original<Number.MAX_SAFE_INTEGER-4);
 const cacheName=n=>CACHE_PREFIX+'v'+n;
@@ -21,7 +22,19 @@ const assets=new Map(await Promise.all(Object.keys(HTTP_TYPES).map(async path=>[
 const policy=assets.get('/offline-policy.js').toString('utf8');
 assert.ok(policy.includes("CACHE_PREFIX+'v"+original+"'"));
 const headers={};for(const line of (await readFile(new URL('../public/_headers',import.meta.url),'utf8')).split('\n')){const i=line.indexOf(':');if(line.startsWith('  ')&&i>0)headers[line.slice(0,i).trim()]=line.slice(i+1).trim();}
-let generation=original,failInstall=false,corruptInstall=false,failedRequests=0,corruptRequests=0;const served=new Map();
+const historicalCommit='cfc1124b837c59bc380c0eefc9e4cae07fbc8629';
+const readHistorical=path=>execFileSync('git',['show',historicalCommit+':public/'+(path==='/'?'index.html':path.slice(1))],{maxBuffer:2*1024*1024});
+const historicalAssets=new Map(),historicalHeaders={};let historicalPaths=[];
+if(scopeMigration){
+ assert.ok(original>23,'writing scope must have later version');
+ const historicalIntegrity=readHistorical('/shell-integrity.js').toString('utf8');
+ assert.match(historicalIntegrity,/INTEGRITY_VERSION='language-platform-shell-v23'/);
+ historicalPaths=Object.keys(JSON.parse(historicalIntegrity.split('Object.freeze(')[1].split(');')[0]));
+ for(const path of [...historicalPaths,'/sw.js','/shell-integrity.js'])historicalAssets.set(path,readHistorical(path));
+ for(const line of readHistorical('/_headers').toString('utf8').split('\n')){const i=line.indexOf(':');if(line.startsWith('  ')&&i>0)historicalHeaders[line.slice(0,i).trim()]=line.slice(i+1).trim();}
+ assert.ok(historicalAssets.has('/audio-ui.js')&&historicalAssets.has('/speech.js'));
+}
+let generation=scopeMigration?23:original,failInstall=false,corruptInstall=false,failedRequests=0,corruptRequests=0;const served=new Map();
 function generationBytes(path){
  let data=assets.get(path);
  if(path==='/offline-policy.js')data=policy.replace("CACHE_PREFIX+'v"+original+"'","CACHE_PREFIX+'v"+generation+"'");
@@ -33,6 +46,13 @@ function generationBytes(path){
 const server=http.createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
  served.set(path,(served.get(path)||0)+1);
+ if(scopeMigration){
+  const old=generation===23,inventory=old?historicalAssets:assets,policyHeaders=old?historicalHeaders:headers;
+  if(req.method!=='GET'||req.url!==path||!inventory.has(path)){res.writeHead(404,{...policyHeaders,'Cache-Control':'no-store'});res.end('Not found');return;}
+  const type=HTTP_TYPES[path]||(path.endsWith('.js')?'text/javascript;charset=utf-8':null);
+  assert.ok(type,'historical MIME missing');
+  res.writeHead(200,{...policyHeaders,'Content-Type':type,'Cache-Control':'no-store'});res.end(inventory.get(path));return;
+ }
  if(!assets.has(path)){res.writeHead(404,headers);res.end('Not found');return;}
  if(failInstall&&path==='/style.css'){failedRequests++;res.writeHead(503,headers);res.end('Synthetic installation failure');return;}
  let data;
@@ -76,6 +96,48 @@ try{
  const debuggerUrl=await until(async()=> (await (await fetch('http://127.0.0.1:'+port+'/json/version')).json()).webSocketDebuggerUrl,'browser debugger');
  ws=new WebSocket(debuggerUrl);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP connection failed')),{once:true});});
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);});
+ if(scopeMigration){
+  const a=await openTab();assert.equal(await evaluate(a,"!!document.querySelector('#audio-heading')&&!!document.querySelector('#speech-heading')"),true);
+  await evaluate(a,"document.querySelector('#enable-offline').click()");await until(()=>active(a),'historical v23 worker activation');
+  await evaluate(a,"caches.open("+JSON.stringify(unrelated)+").then(()=>true)");
+  assert.deepEqual(await cacheInventory(a,23),[...historicalPaths].sort());
+  const b=await openTab();await until(()=>active(b),'second historical tab');
+  await evaluate(a,"(()=>{const e=document.querySelector('#editor');e.value="+JSON.stringify(privateMarker)+";e.dispatchEvent(new Event('input'));})()");
+  generation=original;await requestUpdate(a);
+  await until(()=>evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),'exact writing generation waiting');
+  assert.deepEqual(await keys(a),[cacheName(23),cacheName(original),unrelated].sort());
+  assert.deepEqual(await cacheInventory(a,original),[...SHELL_PATHS].sort());
+  assert.equal(await evaluate(a,"!!document.querySelector('#audio-heading')&&document.querySelector('#editor').value==="+JSON.stringify(privateMarker)),true);
+  assert.equal(await evaluate(b,"!!document.querySelector('#speech-heading')"),true);
+  await closeTab(b);assert.equal(await evaluate(a,"(async()=>!!(await navigator.serviceWorker.getRegistration('/'))?.waiting)()"),true);
+  await evaluate(a,"(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();}finally{window.confirm=old}})()");
+  await closeTab(a);
+  let c;const deadline=Date.now()+20000;
+  while(Date.now()<deadline){
+   const tab=await openTab();
+   try{if(await active(tab)&&!(await keys(tab)).includes(cacheName(23))&&await evaluate(tab,"!document.querySelector('#audio-heading,#speech-heading,#mic-start,#audio-file')")){c=tab;break;}}catch{}
+   await closeTab(tab);await delay(250);
+  }
+  assert.ok(c,'writing generation activates after old clients close');
+  assert.deepEqual(await keys(c),[cacheName(original),unrelated].sort());
+  assert.deepEqual(await cacheInventory(c,original),[...SHELL_PATHS].sort());
+  assert.equal(await evaluate(c,"(()=>{const p=document.permissionsPolicy||document.featurePolicy;return p?p.allowsFeature('microphone'):false})()"),false);
+  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0},c.session);
+  await send('Page.reload',{ignoreCache:false},c.session);
+  await until(()=>evaluate(c,"!navigator.onLine&&!!document.querySelector('#keyboard button')"),'writing-only offline reload');
+  assert.equal(await evaluate(c,"!document.querySelector('#audio-heading,#speech-heading,#mic-start,#audio-file')"),true);
+  assert.equal(await evaluate(c,"document.querySelector('#editor').value"),'');
+  assert.equal(await evaluate(c,"(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
+  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1},c.session);
+  const removed=historicalPaths.filter(p=>!SHELL_PATHS.includes(p));
+  assert.equal(removed.length,12);
+  assert.deepEqual(await evaluate(c,"Promise.all("+JSON.stringify(removed)+".map(async p=>(await fetch(p)).status))"),removed.map(()=>404));
+  await evaluate(c,"(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();}finally{window.confirm=old}})()");
+  await closeTab(c);
+  assert.deepEqual(exceptions,[],'page JavaScript errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
+  console.log('Exact writing scope migration PASS: v23 to v'+original+'; two old clients, explicit discard of synthetic edits, waiting activation, old audio cache removed, unrelated cache preserved, 12 former audio paths 404, writing-only offline reload.');
+  console.log('Scope: exact historical Git source and current local assets in Chromium loopback; not deployed or physical-device evidence.');
+ }else{
  const a=await openTab();
  await evaluate(a,"document.querySelector('#enable-offline').click()");
  await until(()=>active(a),'initial worker activation');
@@ -166,6 +228,7 @@ try{
  assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
  console.log('Offline update PASS: two old clients, waiting generation, removal refusal, activation after close, old cache cleanup, unrelated cache preserved, offline reload and no synthetic document cached.');
  console.log('Scope: synthetic same-origin generations in Chromium, not deployed update, rollback or physical device evidence.');
+ }
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  if(browser&&browser.exitCode===null&&browser.signalCode===null){browser.kill();await until(()=>browser.exitCode!==null||browser.signalCode!==null,'browser cleanup',5000).catch(()=>browser.kill('SIGKILL'));}

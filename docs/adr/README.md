@@ -130,3 +130,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0067 Canonical local preview HTTP admission](0067-preview-http-admission.md)
 
 - [0068 Owner-approved writing-only release](0068-writing-only-scope.md)
+
+- [0069 Exact historical writing-scope migration](0069-writing-scope-migration.md)

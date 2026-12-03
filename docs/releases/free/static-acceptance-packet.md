@@ -123,3 +123,33 @@ Full per-file SHA-256 in observed manifest. Review development tool and GitHub A
 - Final go/no-go: exact source, manifest hash, approved scope and provider after gates pass. General go ahead is not publication authorization.
 
 See [evidence matrix](evidence-matrix.md), [acceptance handoff](acceptance-handoff.md), [rights register](../../licensing/register.md) and [release runbook](../../operations/release.md). All independent acceptance pending.
+
+## Current writing-only candidate — supersedes v23 inventory for release review
+PR #71 merged 48150c803a738661bbf78b2d7c4d662a4d40f849; initial CI 47036192071 detected two indirect research imports; repaired without dropping tests. Final PR CI 47036294029 candidate job 144013217336 passed 252/252; exact base job 144013217779 passed. Main push CI 47036443226 job 144013709564 succeeded. Cache v23->v24; 18 public assets, 64,860 bytes; largest 19,689 bytes; exact observed tree SHA-256 4f4ef7979b68257fe6cbbd7380b1deddf0f4b07b82362dce62ca5bf11bb4a362. Chromium writing-only smoke observed 30 canonical static GETs plus one denied favicon probe. Owner scope approved; independent acceptance and publication remain pending.
+[Observed v24 candidate manifest](observed-candidate-0068.json) records the exact merged CI log metadata, not a deployable archive. Review the following 18 assets (not the archived audio modules) for actual origin, authority, third-party notices and rights. All independent decisions pending.
+
+| Asset | Bytes | Rights decision |
+|---|---:|---|
+| `_headers` | 445 | PENDING |
+| `app.js` | 19689 | PENDING |
+| `document-search.js` | 2066 | PENDING |
+| `document-templates.js` | 2043 | PENDING |
+| `documents.js` | 4621 | PENDING |
+| `docx-export.js` | 3548 | PENDING |
+| `icon.svg` | 335 | PENDING |
+| `index.html` | 10461 | PENDING |
+| `keyboard.js` | 1025 | PENDING |
+| `manifest.webmanifest` | 412 | PENDING |
+| `offline-policy.js` | 1352 | PENDING |
+| `offline.js` | 2197 | PENDING |
+| `shell-integrity.js` | 1571 | PENDING |
+| `static-assets.js` | 1128 | PENDING |
+| `style.css` | 4897 | PENDING |
+| `sw.js` | 1328 | PENDING |
+| `text.js` | 1955 | PENDING |
+| `transliteration.js` | 5787 | PENDING |
+
+
+## Exact historical scope migration (ADR-0069)
+PR #71 merged 48150c803a738661bbf78b2d7c4d662a4d40f849; initial CI 47036192071 detected two indirect research imports; repaired without dropping tests. Final PR CI 47036294029 candidate job 144013217336 passed 252/252; exact base job 144013217779 passed. Main push CI 47036443226 job 144013709564 succeeded. Cache v23->v24; 18 public assets, 64,860 bytes; largest 19,689 bytes; exact observed tree SHA-256 4f4ef7979b68257fe6cbbd7380b1deddf0f4b07b82362dce62ca5bf11bb4a362. Chromium writing-only smoke observed 30 canonical static GETs plus one denied favicon probe. Owner scope approved; independent acceptance and publication remain pending.
+Candidate adds an actual Chromium transition from exact committed v23 audio-enabled bytes to the current writing-only assets using an isolated loopback fixture, no deployment. Both old clients retain their current document and generation until explicit close; new generation waits and old audio cache is purged on activation, unrelated cache preserved. Verify absent audio controls and microphone denial, offline typing and denied former audio URLs after activation. CI checkout includes history to read the immutable prior source; no dependency or public asset changes. Existing synthetic update/failure/eviction tests are retained. Physical and hosted migration remain unverified; no deployment or tag authorization.
