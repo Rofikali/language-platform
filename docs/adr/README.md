@@ -156,3 +156,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0080 Release guard filesystem boundaries](0080-release-guard-filesystem.md)
 
 - [0081 Owner source-license policy and supplementary notice review](0081-source-license-policy.md)
+
+- [0082 Exact upstream package metadata and acceptance handoff](0082-upstream-notice-evidence.md)
