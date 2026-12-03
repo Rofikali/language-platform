@@ -9,6 +9,9 @@ export function classifyPageRequest(request,origin){
  if(request.hasPostData===true||Object.hasOwn(request,'postData')||(Array.isArray(request.postDataEntries)&&request.postDataEntries.length>0))return 'request-body';
  // Exact URL comparison rejects even empty query/fragment delimiters and credentials.
  if(request.url!==origin+url.pathname)return 'noncanonical-url';
+ // Chromium may request the conventional favicon when no icon link is declared.
+ // This is a distinct denied probe, not a public asset or general path exception.
+ if(url.pathname==='/favicon.ico')return 'favicon-probe';
  if(!Object.hasOwn(HTTP_TYPES,url.pathname))return 'unlisted-path';
  return 'static-get';
 }

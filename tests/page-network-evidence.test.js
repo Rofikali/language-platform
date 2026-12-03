@@ -23,3 +23,12 @@ test('page network evidence distinguishes non-HTTP and malformed observations',(
  for(const url of ['blob:'+origin+'/id','data:text/plain,synthetic','about:blank'])assert.equal(classify(url),'non-http');
  assert.equal(classify('not a URL'),'invalid');assert.equal(classifyPageRequest(null,origin),'invalid');
 });
+
+test('conventional favicon probe is separately classified, never a static asset',()=>{
+ assert.equal(classify(origin+'/favicon.ico'),'favicon-probe');
+ assert.equal(Object.hasOwn(HTTP_TYPES,'/favicon.ico'),false);
+ assert.equal(classify(origin+'/favicon.ico?x=synthetic'),'noncanonical-url');
+ assert.equal(classify(origin+'/favicon.ico',{method:'POST'}),'non-get');
+ assert.equal(classify(origin+'/favicon.ico',{hasPostData:true}),'request-body');
+ assert.equal(classify(origin+'/favicon.ico/'),'unlisted-path');
+});

@@ -13,6 +13,6 @@ try{
   assert.equal(r.status,200,path);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.equal(r.headers.get('x-content-type-options'),'nosniff');const body=await r.text();assert.ok(body.length>0,path);
   assert.equal(r.headers.get('content-type'),HTTP_TYPES[path]);
  }
- for(const path of ['/missing','/research/wasm/audio-energy.mjs','/../AGENTS.md','/package.json','/_headers']){const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});assert.equal(r.status,404,path);await r.text();}
+ for(const path of ['/favicon.ico','/missing','/research/wasm/audio-energy.mjs','/../AGENTS.md','/package.json','/_headers']){const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});assert.equal(r.status,404,path);await r.text();}
  console.log('HTTP smoke passed: allowlisted assets, headers, denied nonpublic routes. No browser execution implied.');
 }finally{clearTimeout(timeout);if(child.exitCode===null&&child.signalCode===null){child.kill();await once(child,'exit');}}
