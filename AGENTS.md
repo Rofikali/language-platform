@@ -1,5 +1,8 @@
 # Engineering operating contract
 
+## IMGENGINE Free operator policy adoption (ADR-0084; 2026-12-03)
+Owner directs reuse of IMGENGINE Free operator, contact, privacy, support and release procedures adapted to writing-only Language Platform: individual operator, existing source-published Gmail contact, 12 calendar months after last support interaction, monthly manual review, private security reports, no paid services. 30 days refers to Gmail Trash only. See [operator policy adoption](docs/releases/free/operator-policy-adoption.md). Do not repeat inherited policy decisions. Actual mailbox verification/rehearsal, independent acceptance, final public notices, exact freeze and publication authorization remain pending. No public asset, endpoint, gate or account change.
+
 > **Current release review (v25):** use [the current acceptance packet](docs/releases/free/current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
 
 ## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)

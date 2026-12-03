@@ -1,6 +1,9 @@
 # Current Free writing release acceptance — v25
 Status: REVIEW ONLY / NOT AUTHORIZED / NOT DEPLOYED. This is an evidence intake packet, not a release freeze or an approval.
 
+## Owner-directed reuse (ADR-0084; 2026-12-03)
+The [operator policy adoption](operator-policy-adoption.md) supersedes generic contact/retention proposals: individual operator, existing source-published IMGENGINE Gmail contact, 12 calendar months after last support interaction, monthly manual review and private security intake. 30 days concerns Trash, not ordinary retention. Policy selected; project-specific control/rehearsal, legal and independent review and final notice approval remain pending. No deployment.
+
 ## Exact observed baseline
 PR #77 merged 0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6; exact PR CI 47044483143 jobs 144040740432 and 144040740816 passed; main CI 47044616229 job 144041183633 passed. 258/258 tests; 17 canonical HTTP responses and 64,331 response bytes verified against source in local Cloudflare runtime, headers/MIME/redirect/refusal and browser offline/accessibility passed. Frozen toolchain audit 134 dependencies, zero known advisories at review time. v25 public tree 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555; 18 staged files, 64776 bytes. No hosted or physical-device evidence.
 
