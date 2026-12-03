@@ -1,5 +1,8 @@
 # Draft terms and support — NOT APPROVED FOR PUBLICATION
 
+## Rendered public-notice review (ADR-0085)
+PR #87 merged `78cbe6eab76996b1a6e6d9d2d440165124bf1355`; PR CI 47102779106 both checks passed, main CI 47103209133 job 144242052968 passed 281/281 with unchanged public tree `31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555`. Candidate adds a browser-readable, script-free privacy/terms/support review page outside public/ with shared inherited operator/contact, 12-month retention, explicit limitations and draft status. Open locally only; no actual mailbox or legal/hosting acceptance, no public assets or release authorization. Use the [notice review page](notice-review.html) and [review procedure](notice-review.md); after approval integrate final notices into the public shell via separate tested change, update cache/inventory and re-freeze. Both CI checks required.
+
 ## Owner-directed reuse (ADR-0084; 2026-12-03)
 The [operator policy adoption](operator-policy-adoption.md) supersedes generic contact/retention proposals: individual operator, existing source-published IMGENGINE Gmail contact, 12 calendar months after last support interaction, monthly manual review and private security intake. 30 days concerns Trash, not ordinary retention. Policy selected; project-specific control/rehearsal, legal and independent review and final notice approval remain pending. No deployment.
 

@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Rendered public-notice review (ADR-0085)
+PR #87 merged `78cbe6eab76996b1a6e6d9d2d440165124bf1355`; PR CI 47102779106 both checks passed, main CI 47103209133 job 144242052968 passed 281/281 with unchanged public tree `31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555`. Candidate adds a browser-readable, script-free privacy/terms/support review page outside public/ with shared inherited operator/contact, 12-month retention, explicit limitations and draft status. Open locally only; no actual mailbox or legal/hosting acceptance, no public assets or release authorization. Use the [notice review page](docs/releases/free/notice-review.html) and [review procedure](docs/releases/free/notice-review.md); after approval integrate final notices into the public shell via separate tested change, update cache/inventory and re-freeze. Both CI checks required.
+
 ## IMGENGINE Free operator policy adoption (ADR-0084; 2026-12-03)
 Owner directs reuse of IMGENGINE Free operator, contact, privacy, support and release procedures adapted to writing-only Language Platform: individual operator, existing source-published Gmail contact, 12 calendar months after last support interaction, monthly manual review, private security reports, no paid services. 30 days refers to Gmail Trash only. See [operator policy adoption](docs/releases/free/operator-policy-adoption.md). Do not repeat inherited policy decisions. Actual mailbox verification/rehearsal, independent acceptance, final public notices, exact freeze and publication authorization remain pending. No public asset, endpoint, gate or account change.
 
