@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {layouts,insertText,deletePrevious} from '../public/text.js';import {localRecognition} from '../public/speech.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {layouts,insertText,deletePrevious} from '../public/text.js';import {localRecognition} from '../research/audio-speech/speech.js';
 test('Assamese palette preserves distinct ra and wa and numerals',()=>{for(const k of ['ৰ','ৱ','০','৯','্','ি'])assert.ok(layouts['as-IN'].includes(k));assert.notEqual('ৰ','র');});
 test('insertion replaces selection and preserves UTF-16 offsets',()=>assert.deepEqual(insertText('abc',1,2,'অসমীয়া'),{text:'aঅসমীয়াc',cursor:1+'অসমীয়া'.length}));
 test('delete grapheme',()=>assert.deepEqual(deletePrevious('aকি',3,3),{text:'a',cursor:1}));

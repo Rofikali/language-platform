@@ -1,5 +1,8 @@
 # Free static editor — source-bound acceptance packet
 
+## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)
+Owner explicitly approved retaining writing, dictionaries, document exports and offline tools, excluding experimental speech recognition, microphone capture and WAV analysis while preserving research. This is scope approval only; deployment, tag, paid spend and final release authorization remain prohibited until independently accepted. The twelve audio/speech modules move byte-for-byte to research/audio-speech/; the full previous UI, integration tests and cache v23 remain preserved at cfc1124b837c59bc380c0eefc9e4cae07fbc8629 on research/audio-speech-prototype-v23. The writing-only public inventory is 18 assets (candidate), cache v24, microphone=(), no wasm-unsafe-eval. Historical audio/ASR milestones below describe the former prototype, not shipped capabilities. Research unit tests remain in CI; previous audio browser integration is preserved in the research branch, not a current product gate. Verify actual CI, new manifest, native/physical accessibility, rights, privacy/legal, hosting and final exact owner approval independently. Do not deploy or restore the old speech-enabled public scope by rollback; a future audio release needs separate review and authorization.
+
 Status: REVIEW_ONLY_NOT_DEPLOYABLE. Source/CI observations and blank acceptance worksheets only, not language, device, legal, privacy or release approval.
 
 ## Observed candidate
@@ -71,12 +74,12 @@ Use approved local or access-controlled HTTPS review environment; loopback-only 
 | D09 | Offline opt-in, airplane mode, removal | Shell only; export before closing; recovery works | NOT RUN |
 | D10 | Keyboard and screen reader | Focus order, names, status announcements | NOT RUN |
 | D11 | Firefox/WebKit when available | Core editing/export/offline and feature refusal | NOT RUN |
-| D12 | Conditional audio/mic/speech if retained | Permission, denial/cancel, track/network evidence | NOT RUN |
+| D12 | Excluded audio/mic/speech | Controls absent; microphone denied; excluded paths not served/cached | NOT RUN |
 
 Synthetic fixture proposal: `মই অসমীয়া ভাষাত কথা কওঁ। ০১২৩৪৫৬৭৮৯ / ৰ ৱ র / শিক্ষা / English 😀`. Native reviewer may correct wording separately from technical preservation tests.
 
 ## Rights/provenance — not run
-Inventory from observed candidate. For each asset verify origin, ownership or redistribution license, third-party content and notices. Public visibility/AI assistance is not proof of rights. Conditional audio assets remain present pending owner scope decision.
+Inventory from observed candidate. For each asset verify origin, ownership or redistribution license, third-party content and notices. Public visibility/AI assistance is not proof of rights. This table is the historical v23 inventory. Audio assets were approved for exclusion; regenerate current 18-asset review inventory after CI.
 
 | Asset | Bytes | Review category | Rights result |
 |---|---:|---|---|
@@ -114,7 +117,7 @@ Inventory from observed candidate. For each asset verify origin, ownership or re
 Full per-file SHA-256 in observed manifest. Review development tool and GitHub Action terms separately. No model/runtime/fonts/corpus added; independent rights review and owner authorization remain necessary.
 
 ## Owner decisions — unresolved
-- Scope: explicitly retain or exclude each of WAV analysis, microphone signal check, browser-local speech. If excluded, remove/disable reachable behavior, review permissions and inventory, then retest. Recommended first release: core writing tools, no unverified speech claims.
+- Scope: owner approved excluding WAV analysis, microphone signal check and browser-local speech; verify implementation and exact manifest before release.
 - Hosting: approve asset-only Free provider, verify account/quota/billing, actual metadata/log retention, HTTPS and rollback. No upload inferred.
 - Rights and trust: confirm operator, controlled support/privacy contact, ownership, notices, applicable legal review, approved privacy/terms; no private identifiers in public worksheet.
 - Final go/no-go: exact source, manifest hash, approved scope and provider after gates pass. General go ahead is not publication authorization.

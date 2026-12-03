@@ -1,11 +1,14 @@
 # Language Platform Free — independent release evidence
+
+## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)
+Owner explicitly approved retaining writing, dictionaries, document exports and offline tools, excluding experimental speech recognition, microphone capture and WAV analysis while preserving research. This is scope approval only; deployment, tag, paid spend and final release authorization remain prohibited until independently accepted. The twelve audio/speech modules move byte-for-byte to research/audio-speech/; the full previous UI, integration tests and cache v23 remain preserved at cfc1124b837c59bc380c0eefc9e4cae07fbc8629 on research/audio-speech-prototype-v23. The writing-only public inventory is 18 assets (candidate), cache v24, microphone=(), no wasm-unsafe-eval. Historical audio/ASR milestones below describe the former prototype, not shipped capabilities. Research unit tests remain in CI; previous audio browser integration is preserved in the research branch, not a current product gate. Verify actual CI, new manifest, native/physical accessibility, rights, privacy/legal, hosting and final exact owner approval independently. Do not deploy or restore the old speech-enabled public scope by rollback; a future audio release needs separate review and authorization.
 Status: NOT RELEASED. No paid edition. Review-only candidate is not deployable.
 | Gate | Evidence required | Current checkpoint |
 |---|---|---|
 | Exact source | clean committed revision, static allowlist, SHA-256 manifest, reproducibility | previous PR CI passed; reverify final freeze |
-| Functional | keyboard, editor, speech capability refusal, WAV and offline | previous Chromium synthetic passed; real Assamese ASR not demonstrated |
+| Functional | keyboard, editor, dictionary, exports, offline, audio exclusion | Owner approved writing-only scope; exact candidate CI and physical tests pending |
 | Browser/accessibility | desktop/mobile Chromium, Firefox/WebKit, physical Android, IME, screen reader, print | partial; synthetic Chromium print and local Writer fixture verified; 320/390 CSS-pixel layout and keyboard-focus verified; representative contrast candidate; physical mobile, screen reader and native review outstanding |
-| Language/model | qualified native review, artifact hashes/rights, tokenizer, real WER/CER | Owner private actual WASM smoke and three repeat runs; 1/3 provisional matches; representative native review, browser accuracy and redistribution approval pending (ADR-0043) |
+| Language | qualified native review of included palette, dictionary, templates and UI | pending; model/ASR evidence is research-only, not a first-release gate |
 | Security/privacy | worker lifecycle, network inspection, CSP, no user uploads/cache, vulnerability review | partial synthetic evidence only |
 | Supply chain | exact pins, generated lock, dependency audit, notices/SBOM where applicable | no application runtime dependencies; external research runtime pinned/audited on owner evidence; independent release review and notices pending |
 | Public trust | approved privacy/terms/support, operator and contact, retention/legal applicability | pending; do not import IMGENGINE private identity or legal conclusions |

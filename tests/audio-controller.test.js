@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createAudioController,validAudioResult} from '../public/audio-controller.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {createAudioController,validAudioResult} from '../research/audio-speech/audio-controller.js';
 const result={sampleRate:16000,sourceRate:16000,durationSeconds:2/16000,rms:.5,peak:.5,backend:'WebAssembly'};
 function fixture(){
  const states=[],workers=[],timers=new Map();let id=0;

@@ -128,3 +128,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0066 Page network evidence](0066-page-network-evidence.md)
 
 - [0067 Canonical local preview HTTP admission](0067-preview-http-admission.md)
+
+- [0068 Owner-approved writing-only release](0068-writing-only-scope.md)
