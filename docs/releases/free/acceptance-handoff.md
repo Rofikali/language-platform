@@ -1,6 +1,9 @@
 # Free static editor — acceptance handoff
 
-Status: NOT_AUTHORIZED. Proposed critical path, not evidence of release acceptance. Model/runtime artifacts remain excluded. Owner must explicitly choose whether to retain or remove WAV, microphone and local speech experiments; recommendation: first release prioritizes writing without unverified speech claims.
+## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)
+Owner explicitly approved retaining writing, dictionaries, document exports and offline tools, excluding experimental speech recognition, microphone capture and WAV analysis while preserving research. This is scope approval only; deployment, tag, paid spend and final release authorization remain prohibited until independently accepted. The twelve audio/speech modules move byte-for-byte to research/audio-speech/; the full previous UI, integration tests and cache v23 remain preserved at cfc1124b837c59bc380c0eefc9e4cae07fbc8629 on research/audio-speech-prototype-v23. The writing-only public inventory is 18 assets (candidate), cache v24, microphone=(), no wasm-unsafe-eval. Historical audio/ASR milestones below describe the former prototype, not shipped capabilities. Research unit tests remain in CI; previous audio browser integration is preserved in the research branch, not a current product gate. Verify actual CI, new manifest, native/physical accessibility, rights, privacy/legal, hosting and final exact owner approval independently. Do not deploy or restore the old speech-enabled public scope by rollback; a future audio release needs separate review and authorization.
+
+Status: NOT_AUTHORIZED. Proposed critical path, not evidence of release acceptance. Model/runtime artifacts remain excluded. Owner approved excluding WAV, microphone and speech experiments on 2026-12-03; implementation and exact source evidence still require verification.
 
 ## Historical GitHub baseline (2026-12-03)
 Main: `30b5064b3e9e4028653cd2204f66d3f13b9f4f83`. [Main push CI](https://github.com/Rofikali/language-platform/actions/runs/46863115237) passed. PR-base job intentionally skipped on push. Recent evidence reconciled directly from PR metadata, job conclusions and candidate logs:
@@ -20,11 +23,11 @@ Main: `30b5064b3e9e4028653cd2204f66d3f13b9f4f83`. [Main push CI](https://github.
 
 | Gate | Evidence required | Responsible |
 |---|---|---|
-| Scope | Explicit retain/remove decision for experimental audio/speech; neural models excluded; retest assets/cache after changes | Owner/engineering |
+| Scope | Owner approved writing-only scope; verify public exclusion and cache migration | Engineering |
 | Native language | Review distinct ৰ/ৱ/র, vowel marks, conjuncts, mixed scripts, keyboard, unknown Roman words and six templates; independent expected/actual fixtures | Assamese reviewer |
 | Physical device | Actual Android and desktop OS/browser/version; IME, caret, undo, TXT/DOCX open, PDF print, offline airplane mode and cache removal | Tester |
 | Accessibility | Keyboard, zoom, focus, contrast, screen reader; Firefox/WebKit where supported | Tester |
-| Security/privacy | Synthetic network capture, no uploads, CSP/headers, cache exclusion, microphone permission/refusal/cleanup if retained | Security reviewer |
+| Security/privacy | Synthetic network capture, no uploads, CSP/headers, cache exclusion, microphone denied, excluded audio paths unreachable | Security reviewer |
 | Rights | Verify shipped assets/templates notices; model/runtime redistribution separate | Owner/reviewer |
 | Public trust | Confirm operator/contact, effective date, hosting logs/retention, applicable law and approved notices | Owner |
 | Hosting/finance | Approve asset-only free provider; account/billing/quota and HTTPS/headers; no executable Worker/Functions or paid resources | Owner/SRE |

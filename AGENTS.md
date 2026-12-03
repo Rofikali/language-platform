@@ -1,5 +1,8 @@
 # Engineering operating contract
 
+## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)
+Owner explicitly approved retaining writing, dictionaries, document exports and offline tools, excluding experimental speech recognition, microphone capture and WAV analysis while preserving research. This is scope approval only; deployment, tag, paid spend and final release authorization remain prohibited until independently accepted. The twelve audio/speech modules move byte-for-byte to research/audio-speech/; the full previous UI, integration tests and cache v23 remain preserved at cfc1124b837c59bc380c0eefc9e4cae07fbc8629 on research/audio-speech-prototype-v23. The writing-only public inventory is 18 assets (candidate), cache v24, microphone=(), no wasm-unsafe-eval. Historical audio/ASR milestones below describe the former prototype, not shipped capabilities. Research unit tests remain in CI; previous audio browser integration is preserved in the research branch, not a current product gate. Verify actual CI, new manifest, native/physical accessibility, rights, privacy/legal, hosting and final exact owner approval independently. Do not deploy or restore the old speech-enabled public scope by rollback; a future audio release needs separate review and authorization.
+
 Scope: free static product only. Assamese first, English second; other languages require validated demand. No backend, paid API, payment integration, registration, paid product, remote speech fallback, tracking or ads without separate owner decision. Never present unverified Assamese recognition as working. Obtain explicit microphone permission. Do not publish user text, recordings or confidential inputs in logs/issues.
 
 ## Manual continuation
