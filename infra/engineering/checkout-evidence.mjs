@@ -23,7 +23,9 @@ function checkout(log,step,expected,command){
  // The pinned workflow prints its command, shell, env, group end and HEAD.
  // Restrict accepted lines to the assertion step's timestamp window.
  const part=lines.slice(i,i+7).map(l=>/^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z) (.*)$/.exec(l));
- if(part.length!==7||part.some(m=>!m||Date.parse(m[1])<start||Date.parse(m[1])>=end+1000))return false;
+ if(part.length!==7||part.some(m=>!m))return false;
+ let last=start;
+ for(const m of part){const t=Date.parse(m[1]);if(!Number.isFinite(t)||t<last||t>=end+1000)return false;last=t;}
  return part[1][2].replace(/\x1b\[[0-9;]*m/g,'')===command
   && /^shell: \/usr\/bin\/bash -e \{0\}$/.test(part[2][2])
   && part[3][2]==='env:'
@@ -43,10 +45,12 @@ export function verifyCheckoutEvidence(observation,proof){
   const {metadata:j,log}=matches[0], expected=name===CAND?o.candidate:o.base;
   if(!pos(j.id)||ids.has(j.id)||j.id!==o.jobs[name]?.id||j.run_id!==o.runId||j.run_attempt!==o.attempt
    ||j.head_sha!==o.head||j.status!=='completed'||j.conclusion!==o.jobs[name]?.conclusion
-   ||!['success','failure'].includes(j.conclusion)||!Array.isArray(j.steps))return refuse('job-binding-mismatch');
+   ||!['success','failure'].includes(j.conclusion)||!Array.isArray(j.steps)||j.steps.length>128||j.steps.some(s=>!s||typeof s!=='object'))return refuse('job-binding-mismatch');
   ids.add(j.id);
   const stepName=name===CAND?'Assert event source revision':'Assert exact PR base source';
   const steps=j.steps.filter(s=>s.name===stepName);
+  const prior=j.steps.filter(s=>s.number===2);
+  if(prior.length!==1||prior[0].name!=='Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683'||prior[0].status!=='completed'||prior[0].conclusion!=='success')return refuse('checkout-step-mismatch');
   if(steps.length!==1||steps[0].number!==3||steps[0].status!=='completed'||steps[0].conclusion!=='success'
    ||!checkout(log,steps[0],expected,prefix+(name===BASE?' && test -z "$(git status --porcelain)"':'')))return refuse('checkout-proof-mismatch');
   conclusions[name]=j.conclusion;
