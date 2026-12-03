@@ -12,3 +12,5 @@ Read docs/engineering/context-routing.md and scope-specific prior rules before t
 For ADR-0095 see docs/engineering/independent-handoff-2026-12-03.md. Reconcile stale checkpoints against actual main; do not advance acceptance before reviewed CI/merge.
 
 For explicit GitHub event intake read docs/engineering/github-event-intake.md; do not infer checkout proof or start AI execution from metadata.
+
+Group compatible implementation slices and continue eligible work rather than stopping at every PR. Read docs/engineering/execution-batch.md; use native Codex Goals where supported and explicitly started by owner. Never claim synthetic worker tests demonstrate actual AI execution.

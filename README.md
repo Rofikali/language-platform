@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Bounded engineering execution
+[Execution batch and native Goals](docs/engineering/execution-batch.md) adds deterministic state, durable history, bounded synthetic-worker verification and a plan-only handoff; no automatic model execution.
+
+
 ## Engineering execution lease
 [Historical replay and preparatory lease](docs/engineering/execution-lease.md) add exact observed assertion replay and bounded local coordination; no automatic agent execution.
 

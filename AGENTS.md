@@ -1,5 +1,9 @@
 # Engineering operating contract
 
+## Batch execution and native Codex Goals (ADR-0100)
+[Execution batch](docs/engineering/execution-batch.md): group compatible work, continue eligible independent work within current execution resources; do not stop only because one PR merged. Prefer owner-started Codex Goals for thread continuation. Preparatory state/history/supervisor are not live dispatch, authentication or spend authority. Preserve ENG-04/05 gates, both CI checks and all existing release restrictions.
+
+
 ## Historical replay and execution lease (ADR-0099)
 Read [lease contract](docs/engineering/execution-lease.md). Historical connector evidence is not live CLI acceptance. ENG-04 remains ready, ENG-05 blocked. The preparatory exclusive lease does not launch an agent, reclaim expired locks, or authorize execution; preserve all CI, release and financial restrictions.
 

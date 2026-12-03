@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Execution lifecycle and native Goal
+Read [execution batch](docs/engineering/execution-batch.md). Use the native Goal handoff only after current task reconciliation; no credential forwarding, automatic retries, spend or deployment. Treat unknown worker state as a blocker, not release authority.
+
+
 ## Lease and historical evidence
 Read [lease contract](docs/engineering/execution-lease.md); reserve only in a trusted private local directory after eligible registry selection. No automatic takeover or process launch. Historical replay is not live authentication.
 

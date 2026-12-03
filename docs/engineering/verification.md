@@ -52,3 +52,6 @@ See [integrated event processing](integrated-event-processing.md) for explicit a
 
 ## Historical replay and preparatory lease (ADR-0099)
 See [lease contract](execution-lease.md). Actual connector assertion excerpts replayed as historical evidence; local signed-storage authentication remains unverified. Lease tests cover exclusive reservation, process exit, expiry refusal, private directory and stale owner. ENG-04 ready; ENG-05 blocked; no agent invocation.
+
+## Execution batch (ADR-0100)
+See [execution batch](execution-batch.md). Lifecycle, bounded history and trusted synthetic subprocess tests plus plan-only native Goals; live ENG-04/05/06 requirements unchanged. No automatic dispatch. Both required CI jobs remain mandatory.
