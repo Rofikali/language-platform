@@ -152,3 +152,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0078 Browser persistence privacy review](0078-browser-persistence.md)
 
 - [0079 Guarded Cloudflare build preparation](0079-cloudflare-build-prepare.md)
+
+- [0080 Release guard filesystem boundaries](0080-release-guard-filesystem.md)

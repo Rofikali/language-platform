@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-import {approvedCheckout} from './cloudflare-git-preflight.mjs';
+import {approvedCheckout,assertPristineToolchain} from './cloudflare-git-preflight.mjs';
 export function assertZeroAuditResult(report){
  let a;try{a=JSON.parse(report.stdout);}catch{throw Error('Registry audit returned invalid JSON');}
  const v=a?.metadata?.vulnerabilities,levels=['info','low','moderate','high','critical'];
@@ -29,6 +29,7 @@ export async function prepareBuild(steps){
 async function runApprovedPreparation(){
  // Refuse before creating directories or running any package manager process.
  const identity=await approvedCheckout();
+ await assertPristineToolchain();
  assert.equal(process.versions.node.split('.')[0],'22','Node 22 required for approved build');
  const tool=resolve('infra/cloudflare-toolchain'),home=await mkdtemp(join(tmpdir(),'lp-build-home-'));
  try{

@@ -1,0 +1,10 @@
+# ADR-0080 — Release guard filesystem boundaries
+
+Status: candidate; no release authorization.
+
+
+## Release guard filesystem boundaries (ADR-0080)
+PR #82 merged 9cb7dcc948d697de994a8c8b78e0f53b0768cc8a; PR CI 47048316008 jobs 144053539152/144053539688 passed, main CI 47048782490 job 144055096396 passed 268/268. Actual build preparation refused before toolchain work without external approval. Public tree 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555 unchanged.
+Candidate verifies checkout root, regular ancestor directories and committed regular control-file modes/bytes, rejects local dotenv/provider vars/package-manager override files at root and deployment-toolchain directory, and requires a pristine deployment-only directory before package installation (no preexisting node_modules or ignored files). Never delete preexisting local content to make guard pass. Real temporary Git fixture tests exercise matching synthetic approval, mismatched approval, ignored public payload, assume-unchanged control byte mutation, symlinked asset/control ancestors, ignored local environment and stale dependency tree. These are synthetic trusted-runner filesystem tests, not defense against a hostile administrator/concurrent writer, external provider override or compromised CI tool. No real approval, package install or deploy in fixture. Existing actual blocked build and credentials-free frozen runtime tests retained. No public asset, dependency, release register or configuration changes. No deployment.
+
+The actual production guard operates on the trusted source checkout. A Git clean status alone is insufficient because ignored files and index flags can hide local content. Require a fresh toolchain directory and refuse rather than remove unknown files; independently compare committed control bytes, check ancestor directories and reject local override configuration. Fixture uses a temporary synthetic Git commit and matching synthetic external identifiers only; does not call install or deploy. Both existing CI jobs required.

@@ -1,6 +1,6 @@
 # ADR-0079 — Guarded Cloudflare build preparation
 
-Status: candidate; no deployment authorization.
+Status: merged and CI verified; no deployment authorization.
 
 
 ## Guarded Cloudflare build preparation (ADR-0079)
@@ -8,3 +8,5 @@ PR #81 merged cc5b8d392c8f2d7b28da1c79de2d3fd3b6fac364; PR CI 47047846623 jobs 1
 Provide one explicit future Workers Builds build command: node infra/cloudflare-build-prepare.mjs. It checks committed control files and public bytes, release state and external exact-source/tree approval before any package-manager process, then checks Node 22/pnpm pin, audits locked deployment graph, installs frozen dependencies with scripts disabled in the toolchain directory using credential-free isolated HOME/environment, verifies the installed Wrangler identity and rechecks exact source/authorization. The build preparation command contains no live deployment action. Actual current unapproved invocation must refuse before any install/audit; synthetic unit tests exercise success/failure sequencing without network or credentials. Shared audit parser rejects invalid/unknown/nonzero advisory reports. Actual isolated frozen install/dry-run/browser evidence remains in existing review CI; the successful authorized provider build path is not executed against the real repo before approval. Keep the separate deploy command unauthorized, require preflight immediately before it and use the pinned local executable only. No config, public assets, dependency versions, gate approvals or account changes. No deployment.
 
 Future provider build command is a single guarded preparation script. It does not grant provider credentials or call deploy. Existing real CI exercise proves current actual refusal plus separate credentials-free frozen install and local runtime; success sequencing is synthetic only until the approved provider environment exists. Explicit external owner approval and branch controls still required. Both existing checks required.
+
+PR #82 merged 9cb7dcc948d697de994a8c8b78e0f53b0768cc8a; PR CI 47048316008 jobs 144053539152/144053539688 passed, main CI 47048782490 job 144055096396 passed 268/268. Actual build preparation refused before toolchain work without external approval. Public tree 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555 unchanged.
