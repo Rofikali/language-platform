@@ -10,3 +10,6 @@ Manual usage in approved local environment: `node infra/engineering/observe-gith
 
 ## Subsequent evidence slice (ADR-0097)
 See [exact checkout and local reservation](event-evidence-journal.md). The verifier and reservation library are separate from the metadata CLI; authenticated live log acquisition and integration remain outstanding.
+
+## Integrated observation (ADR-0098)
+See [integrated event processing](integrated-event-processing.md) for explicit authenticated acquisition and dry-run/optional journal path. Mock verification is not live authentication; ENG-04 acceptance and ENG-05 dependencies unchanged. No new workflow or execution authority.
