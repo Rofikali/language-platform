@@ -38,3 +38,6 @@ Existing pnpm test checks original Git blob identity, bounded root size and crit
 
 ## Subsequent independent observation (ADR-0095)
 ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
+
+## GitHub intake verification (ADR-0096)
+Existing pnpm test runs synthetic metadata/transport fixtures and context route checks. Keep both required checks; actual connector observations informed contract but local CLI authentication and checkout evidence remain unverified.

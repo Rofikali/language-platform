@@ -6,3 +6,6 @@ Fresh agent: start from current repository, not this historical main. Read AGENT
 
 ## Subsequent independent observation (ADR-0095)
 ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
+
+## Reconciled independent observation
+PR #98 merged 4cb5c2d8d5e5b8e6aa1f9dd27aa3e0d213c80d62 after 310/310 candidate tests and both required jobs passed. Its independent handoff evidence is now integrated and ENG-02 accepted in registry. Owner's selection excerpt was consistent with the pre-merge state; use latest main, not the historical excerpt. No Codex or live dispatch acceptance implied.

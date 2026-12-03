@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current engineering checkpoint (ADR-0096)
+PR #98 merged 4cb5c2d8d5e5b8e6aa1f9dd27aa3e0d213c80d62; both candidate jobs passed 310/310 ([CI](https://github.com/Rofikali/language-platform/actions/runs/47116689743)). ENG-02 independent ChatGPT Web handoff accepted; [context review and event-intake slice](docs/adr/0096-context-acceptance-and-event-intake.md) propose ENG-03 acceptance on verified merge and begin ENG-04 metadata implementation. ENG-04 remains unaccepted, ENG-05 blocked; no dispatch, spend, schedule or publication.
+
+
 ## Current engineering checkpoint (ADR-0095)
 PR #97 merged 954d3c2d8bf5bbfad24ea801a1a11b0568021eb0; candidate 309/309 and base 307/307 in [PR CI](https://github.com/Rofikali/language-platform/actions/runs/47115121407), main 309/309 in [push CI](https://github.com/Rofikali/language-platform/actions/runs/47115409892). ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](docs/engineering/independent-handoff-2026-12-03.md).
 

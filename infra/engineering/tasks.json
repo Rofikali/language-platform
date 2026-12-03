@@ -12,7 +12,7 @@
       "id": "ENG-03",
       "priority": 2,
       "authorized": true,
-      "status": "ready",
+      "status": "accepted",
       "dependsOn": [
         "ENG-02"
       ]

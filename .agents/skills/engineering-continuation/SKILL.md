@@ -10,3 +10,5 @@ For remaining work read docs/engineering/continuation-roadmap.md and infra/engin
 Read docs/engineering/context-routing.md and scope-specific prior rules before touching a domain; use docs/engineering/handoff-checkpoint.md for the independent handoff procedure. Re-fetch live state; do not treat historical evidence as authorization.
 
 For ADR-0095 see docs/engineering/independent-handoff-2026-12-03.md. Reconcile stale checkpoints against actual main; do not advance acceptance before reviewed CI/merge.
+
+For explicit GitHub event intake read docs/engineering/github-event-intake.md; do not infer checkout proof or start AI execution from metadata.

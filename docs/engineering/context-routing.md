@@ -6,3 +6,6 @@ Acceptance: archive Git blob identity matches baseline, root stays below 24 KiB,
 
 ## Subsequent independent observation (ADR-0095)
 ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
+
+## Semantic review (ADR-0096)
+Review of original archived headings, retained stable sections and scoped routes found missing explicit pointers for CI baseline, Codespaces/local research, local speech admission and release packet/provenance. Candidate strengthens these routes and mandates checking uncategorized applicable sections. Original blob remains exact; no broader authorization. [Review and acceptance](../adr/0096-context-acceptance-and-event-intake.md). ENG-02 accepted in PR #98; ENG-03 proposed accepted only after candidate CI and merge. Context savings are structural, not measured inference performance.

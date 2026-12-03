@@ -30,3 +30,6 @@ Use supported local Codex authentication only after validation in an authorized 
 
 ## Subsequent independent observation (ADR-0095)
 ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
+
+## Context review and preparatory ENG-04 slice (ADR-0096)
+ENG-02 accepted by merged PR #98. [Context semantic review](../adr/0096-context-acceptance-and-event-intake.md) proposes ENG-03 acceptance on verified integration. [Read-only intake](github-event-intake.md) adds metadata identity, attempt and staleness checks and bounded GET transport. Checkout proof, durable deduplication and live owner-environment verification remain outstanding. ENG-04 not accepted; ENG-05 blocked. No automatic execution.
