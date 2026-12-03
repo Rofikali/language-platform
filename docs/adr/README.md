@@ -132,3 +132,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0068 Owner-approved writing-only release](0068-writing-only-scope.md)
 
 - [0069 Exact historical writing-scope migration](0069-writing-scope-migration.md)
+
+- [0070 Writing accessibility and local acceptance](0070-writing-accessibility.md)
