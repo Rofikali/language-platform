@@ -53,7 +53,7 @@
     {
       "id": "privacy",
       "state": "PENDING",
-      "evidence": "Owner approved Privacy, Terms and Support policies in principle including Assamese and English (ADR-0091); selected 12-calendar-month ordinary retention and separate Gmail Trash. Bilingual draft integrated; actual provider settings, legal applicability, support operations and final wording remain pending."
+      "evidence": "Owner approved Privacy, Terms and Support policies in principle including Assamese and English (ADR-0091); selected 12-calendar-month ordinary retention and separate Gmail Trash. Bilingual draft integrated; actual provider settings, legal applicability, support operations and final wording remain pending. Gmail Trash separate from ordinary correspondence retention."
     },
     {
       "id": "rights",
