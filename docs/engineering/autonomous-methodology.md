@@ -29,3 +29,6 @@ Rollback: revert this isolated methodology change using reviewed PR; do not reve
 
 ## Remaining engineering implementation (ADR-0093)
 See [roadmap and acceptance](continuation-roadmap.md). The registry and CLI are advisory only; no new schedule or AI invocation. Independent-session handoff remains required.
+
+## Scoped context (ADR-0094)
+See [context routing](context-routing.md) for the preserved exact prior operating contract, scoped reading and current root controls. No policy expansion by omission.

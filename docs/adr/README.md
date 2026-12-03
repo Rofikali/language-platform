@@ -180,3 +180,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0092 Autonomous engineering methodology pilot](0092-harness-methodology-pilot.md)
 
 - [0093 Durable continuation foundation](0093-durable-continuation.md)
+
+- [0094 Scoped agent context and handoff packet](0094-context-routing.md)
