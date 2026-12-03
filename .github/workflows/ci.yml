@@ -39,12 +39,12 @@ jobs:
         run: pnpm test:offline:update
       - name: WASM research measurements (no performance gate)
         run: pnpm bench:wasm
-      - name: Credentials-free Cloudflare CLI dry run and blocked preflight
+      - name: Frozen Cloudflare toolchain audit, dry run and blocked preflight
         run: node infra/cloudflare-review-check.mjs
       - name: Build review-only static candidate
         run: pnpm release:prepare
       - name: Verify lockfile unchanged
-        run: git diff --exit-code -- pnpm-lock.yaml
+        run: git diff --exit-code -- pnpm-lock.yaml infra/cloudflare-toolchain/pnpm-lock.yaml
 
   verify-merged-source:
     if: github.event_name == 'pull_request'
