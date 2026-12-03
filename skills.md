@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Lease and historical evidence
+Read [lease contract](docs/engineering/execution-lease.md); reserve only in a trusted private local directory after eligible registry selection. No automatic takeover or process launch. Historical replay is not live authentication.
+
+
 ## Integrated GitHub evidence procedure
 Use [integrated observation](docs/engineering/integrated-event-processing.md) in an authorized local environment; dry-run by default, optional private journal reservation. No raw logs, signed URLs or credentials in output. No agent execution.
 

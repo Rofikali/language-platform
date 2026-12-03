@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current engineering checkpoint (ADR-0099)
+PR #102 merged dc40d8c09ec45f4116eb1d3854ce218cd8980a41 with 335/335 tests, both jobs and main CI 47120326750 passed. [Historical checkout replay and lease](docs/engineering/execution-lease.md) candidate adds actual connector excerpt replay and preparatory exclusive reservation. ENG-04 local live CLI still unverified, ENG-05 blocked. No dispatch, schedule, spend or release.
+
+
 ## Current engineering checkpoint (ADR-0098)
 PR #101 merged 68f0515cf475d94d978f3b90887b78a604a10da0 with 327/327 tests and both required checks ([CI](https://github.com/Rofikali/language-platform/actions/runs/47119467931)); initial fixture failure repaired on same PR. [Integrated event processing](docs/engineering/integrated-event-processing.md) is the next candidate. ENG-04 remains ready until actual live authentication and end-to-end evidence; ENG-05 blocked. No dispatch, spend, schedule or release.
 

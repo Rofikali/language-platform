@@ -39,3 +39,6 @@ ENG-02 accepted by merged PR #98. [Context semantic review](../adr/0096-context-
 
 ## Integrated observation (ADR-0098)
 See [integrated event processing](integrated-event-processing.md) for explicit authenticated acquisition and dry-run/optional journal path. Mock verification is not live authentication; ENG-04 acceptance and ENG-05 dependencies unchanged. No new workflow or execution authority.
+
+## Historical replay and preparatory lease (ADR-0099)
+See [lease contract](execution-lease.md). Actual connector assertion excerpts replayed as historical evidence; local signed-storage authentication remains unverified. Lease tests cover exclusive reservation, process exit, expiry refusal, private directory and stale owner. ENG-04 ready; ENG-05 blocked; no agent invocation.
