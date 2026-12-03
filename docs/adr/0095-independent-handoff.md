@@ -1,0 +1,3 @@
+# ADR-0095 — Independent session handoff
+
+Owner explicitly requested fresh-session continuation. [Evidence](../engineering/independent-handoff-2026-12-03.md) records exact current main, stale checkpoint, PR and main CI, limits and task selection. Prefer actual handoff over synthetic restart. Propose ENG-02 acceptance with historical replay; preserve ENG-03 dependency and semantic review. Require exact head/base/candidate review, both CI checks and postmerge reconciliation. Revert through reviewed PR if required. No product, dependency, workflow, release, deployment, paid service or schedule change.

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "observedDate": "2026-12-03",
+  "environment": "Fresh ChatGPT Web conversation using authenticated GitHub connector, not originating session or Codex",
+  "historicalCheckpoint": {
+    "version": 1,
+    "main": "90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392",
+    "taskId": "ENG-02"
+  },
+  "observation": {
+    "main": "954d3c2d8bf5bbfad24ea801a1a11b0568021eb0",
+    "openIntegrationPRs": 0
+  },
+  "registry": {
+    "version": 1,
+    "tasks": [
+      {
+        "id": "ENG-02",
+        "priority": 1,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": []
+      },
+      {
+        "id": "ENG-03",
+        "priority": 2,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-02"
+        ]
+      },
+      {
+        "id": "ENG-04",
+        "priority": 3,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-03"
+        ]
+      },
+      {
+        "id": "ENG-05",
+        "priority": 4,
+        "authorized": true,
+        "status": "blocked",
+        "dependsOn": [
+          "ENG-04"
+        ]
+      },
+      {
+        "id": "ENG-06",
+        "priority": 5,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-05"
+        ]
+      },
+      {
+        "id": "ENG-07",
+        "priority": 6,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-06"
+        ]
+      },
+      {
+        "id": "ENG-08",
+        "priority": 7,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-07"
+        ]
+      },
+      {
+        "id": "ENG-09",
+        "priority": 8,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-08"
+        ]
+      },
+      {
+        "id": "ENG-10",
+        "priority": 9,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-09"
+        ]
+      },
+      {
+        "id": "ENG-11",
+        "priority": 10,
+        "authorized": true,
+        "status": "ready",
+        "dependsOn": [
+          "ENG-06"
+        ]
+      }
+    ]
+  },
+  "pr": {
+    "number": 97,
+    "head": "903b24b56f7db179b9eb5b458b3378fb57b8b680",
+    "base": "90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392",
+    "candidate": "e57c09e691c0b5b4998e892405e53ae4dca9189a",
+    "merge": "954d3c2d8bf5bbfad24ea801a1a11b0568021eb0",
+    "run": 47115121407,
+    "attempt": 1,
+    "candidateJob": 144283926330,
+    "baseJob": 144283926015,
+    "candidateTests": 309,
+    "baseTests": 307
+  },
+  "mainCI": {
+    "run": 47115409892,
+    "attempt": 1,
+    "job": 144284950287,
+    "tests": 309,
+    "failed": 0
+  },
+  "publicTreeSha256": "3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070",
+  "planner": {
+    "method": "Manual reasoning against exact planner, not CLI execution",
+    "stale": {
+      "action": "reconcile",
+      "reason": "stale-checkpoint",
+      "checkpoint": null
+    },
+    "reconciled": {
+      "action": "review-task",
+      "reason": "eligible-advisory-only",
+      "checkpoint": {
+        "version": 1,
+        "main": "954d3c2d8bf5bbfad24ea801a1a11b0568021eb0",
+        "taskId": "ENG-02"
+      }
+    }
+  }
+}

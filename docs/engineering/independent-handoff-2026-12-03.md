@@ -1,0 +1,15 @@
+# ENG-02 independent session observation — 2026-12-03
+
+Fresh ChatGPT Web conversation explicitly instructed to resume; authenticated GitHub retrieval independent of originating conversation, not a synthetic subprocess. Read AGENTS.md, SPEC.md, current next.md checkpoint, roadmap, registry, handoff packet, methodology, skill, verification, context routing, planner and tests at exact main. No independent human signoff, Codex invocation or dispatcher operation claimed.
+
+## Observed evidence
+
+Historical checkpoint 90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392, expected ENG-02. Current main [954d3c2d8bf5bbfad24ea801a1a11b0568021eb0](https://github.com/Rofikali/language-platform/commit/954d3c2d8bf5bbfad24ea801a1a11b0568021eb0); [PR #97](https://github.com/Rofikali/language-platform/pull/97) merged; direct open-PR collection and search both returned zero. [PR run 47115121407](https://github.com/Rofikali/language-platform/actions/runs/47115121407), attempt 1: head 903b24b56f7db179b9eb5b458b3378fb57b8b680; base 90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392; candidate e57c09e691c0b5b4998e892405e53ae4dca9189a. Candidate job 144283926330 passed 309/309; exact base job 144283926015 passed 307/307. Logs contain expected exact SHA and zero failures. [Main push run 47115409892](https://github.com/Rofikali/language-platform/actions/runs/47115409892), attempt 1, static-checks job 144284950287 passed 309/309, zero failures; source assertion and staged candidate match main. Baseline job skipped on push by design. Public tree SHA-256 3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070 matched both PR jobs and main.
+
+Workflow push/PR triggers only, contents read-only, two required jobs. Branch protection read returned 403; rulesets list empty, so server-enforced protection not verified. Auto-merge disabled. Preserve both checks regardless. Scope register NOT_AUTHORIZED (scope approved, nine gates pending); Workers endpoint and preview URLs false. No paid services, automatic dispatch, schedule, deployment, provider/mailbox mutation or release.
+
+## Independent selection and acceptance
+
+Manually evaluated exact planner: stale checkpoint returns reconcile/stale-checkpoint; after reviewing PR #97 changed-file scope and exact CI, fresh observation selects ENG-02 (authorized, ready, no dependencies, priority 1). No local CLI execution claimed. [Historical normalized snapshot](independent-handoff-2026-12-03.json) captures inputs and expected advice. Replay test verifies deterministic output, not independent reasoning.
+
+Hypothesis: actual fresh session plus deterministic replay closes remaining ENG-02 requirement without dispatch. Candidate proposes registry transition; both required CI checks and exact revision review/merge before acceptance. ENG-03 then eligible for semantic review, not automatically accepted. No public asset, dependency, workflow, archive, release or financial change. Rollback via reviewed revert, retain observations and reconcile registry. No local shell test or qualified independent human review claimed.

@@ -32,3 +32,7 @@ See [roadmap and acceptance](continuation-roadmap.md). The registry and CLI are 
 
 ## Scoped context (ADR-0094)
 See [context routing](context-routing.md) for the preserved exact prior operating contract, scoped reading and current root controls. No policy expansion by omission.
+
+
+## Subsequent independent observation (ADR-0095)
+ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
