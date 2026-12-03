@@ -1,0 +1,11 @@
+# ADR-0076 — Owner provenance and deployment-toolchain license intake
+
+Status: candidate; no release authorization.
+
+
+## Owner provenance and deployment-toolchain license intake (ADR-0076; 2026-12-03)
+PR #78 merged 0a030689ef3199bf41ef7af227a525711fd91750; PR CI 47045371724 jobs 144043719745/144043720117 succeeded, main CI 47045511260 job 144044174908 succeeded. 259/259 tests, exact historical manifest validation, local Cloudflare asset and browser verification, 134-dependency audit zero known vulnerabilities at review time. Public tree SHA-256 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
+The owner expressly confirms ownership/control of Language Platform, AI-assisted development and no knowing copying of third-party proprietary code, dictionaries, fonts, models or other unauthorized material into the public application. Owner authorizes continued release preparation without deployment. Record this as owner-reported evidence bound to the observed v25 inventory, not independent copyright/legal clearance, a guarantee of original authorship, or a license grant. Do not ask again absent changed scope/evidence. Source-license policy, independent rights/notice review and permission to publish final exact source remain pending. No private identity/contact or account details in public evidence.
+The isolated frozen Wrangler install now inventories actual installed package identities, declared license metadata, and digest/size of conventional root license/notice files (without reproducing license text or private filesystem paths). Report unknown or missing metadata/documents explicitly; no automated legal approval. Linux installed subset differs from 134-dependency all-platform lock/audit graph; review uninstalled platform packages and CI tool licenses separately where applicable. No public asset or runtime dependency change, no credentialed action, deployment or publication authorization.
+
+Review actual installed metadata rather than infer licenses from advisory counts. Keep the source lock and public tree unchanged; report actual Linux package coverage, missing metadata and license/notice digest evidence. A declaration and package metadata do not decide licensing obligations. Do not silently assign SPDX license expressions or publish a third-party notice as legally sufficient. Both CI jobs required.

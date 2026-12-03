@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "evidenceType": "OWNER_DECLARATION",
+  "project": "Rofikali/language-platform",
+  "observedSourceCommit": "0a030689ef3199bf41ef7af227a525711fd91750",
+  "observedPublicTreeSha256": "31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555",
+  "statement": "I own and control the Language Platform project. Its application code was developed with AI coding assistance, and I have not knowingly copied third-party proprietary code, dictionaries, fonts, models or other unauthorized material into the public application. I authorize continued release preparation, but not deployment.",
+  "independentRightsReview": "PENDING",
+  "sourceLicenseDecision": "PENDING",
+  "deploymentAuthorization": "NOT_AUTHORIZED"
+}

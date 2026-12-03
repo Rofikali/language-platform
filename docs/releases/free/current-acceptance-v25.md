@@ -6,7 +6,7 @@ PR #77 merged 0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6; exact PR CI 47044483143 
 
 [Observed CI manifest](observed-candidate-0074.json) records the historical exact merged source. [Main CI](https://github.com/Rofikali/language-platform/actions/runs/47044616229). The tests verify the record against committed Git blobs, including the tree digest. Prepare and independently re-read a fresh candidate for the final source; unchanged asset bytes may preserve relevant asset-level evidence, but do not certify a new commit, provider, or legal situation.
 
-Owner already confirmed the writing-only scope, GitHub-connected Cloudflare preference, Workers Free active, no paid subscriptions enabled and no existing Worker named language-platform. Do not request these confirmations again unless circumstances change or the final billing recheck is due. No account identifier or private contact is recorded here.
+Owner already confirmed the project ownership/provenance declaration (see [owner evidence](owner-provenance-2026-12-03.json)), writing-only scope, GitHub-connected Cloudflare preference, Workers Free active, no paid subscriptions enabled and no existing Worker named language-platform. Do not request these confirmations again unless circumstances change or the final billing recheck is due. No account identifier or private contact is recorded here.
 
 ## A. Native-language acceptance (reviewer, not automated)
 Reviewer role, date, source/tree, browser/device, familiarity with Assamese, corrections and decision: PENDING. No supplied linguistic reference is certified. All observations below are product outputs, not independent gold labels.
@@ -66,24 +66,24 @@ Record owner declaration and independent reviewer determination separately. Curr
 
 | Asset | Bytes | Rights decision | Origin/notice evidence |
 |---|---:|---|---|
-| `_headers` | 445 | PENDING | — |
-| `app.js` | 19689 | PENDING | — |
-| `document-search.js` | 2066 | PENDING | — |
-| `document-templates.js` | 2043 | PENDING | — |
-| `documents.js` | 4621 | PENDING | — |
-| `docx-export.js` | 3548 | PENDING | — |
-| `icon.svg` | 335 | PENDING | — |
-| `index.html` | 10461 | PENDING | — |
-| `keyboard.js` | 1025 | PENDING | — |
-| `manifest.webmanifest` | 412 | PENDING | — |
-| `offline-policy.js` | 1352 | PENDING | — |
-| `offline.js` | 2197 | PENDING | — |
-| `shell-integrity.js` | 1486 | PENDING | — |
-| `static-assets.js` | 1129 | PENDING | — |
-| `style.css` | 4897 | PENDING | — |
-| `sw.js` | 1328 | PENDING | — |
-| `text.js` | 1955 | PENDING | — |
-| `transliteration.js` | 5787 | PENDING | — |
+| `_headers` | 445 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `app.js` | 19689 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `document-search.js` | 2066 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `document-templates.js` | 2043 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `documents.js` | 4621 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `docx-export.js` | 3548 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `icon.svg` | 335 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `index.html` | 10461 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `keyboard.js` | 1025 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `manifest.webmanifest` | 412 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `offline-policy.js` | 1352 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `offline.js` | 2197 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `shell-integrity.js` | 1486 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `static-assets.js` | 1129 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `style.css` | 4897 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `sw.js` | 1328 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `text.js` | 1955 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
+| `transliteration.js` | 5787 | PENDING | Owner declaration (project-wide); independent asset-level review pending |
 
 Confirm actual ownership or permission, AI-assisted origin and any third-party code/content or notices, icon and dictionary/template provenance, rights to operate and serve the site, and chosen source-license policy (public repository is not itself an open-source license). Do not assume no third-party content simply because there are no application runtime packages. Review the separate pinned deployment toolchain and CI tools' applicable license/notice obligations. No source license is selected or granted by this packet.
 
@@ -92,7 +92,7 @@ Use a private channel for legal identity, contact details, account information a
 
 | ID | Decision or evidence needed | State |
 |---|---|---|
-| O01 | Confirm actual ownership/authority for the writing-only project and disclose third-party material or uncertainty; choose source-license policy separately | PENDING |
+| O01 | Owner ownership/provenance declaration received; independent authority/notice review and source-license policy remain unresolved | OWNER EVIDENCE RECEIVED; REVIEW PENDING |
 | O02 | Confirm operator identity and controlled support/privacy contact plus private security-report channel | PENDING |
 | O03 | Review the privacy and terms drafts, support retention/access/deletion, actual provider metadata/retention and applicable legal obligations with qualified reviewer | PENDING |
 | O04 | Arrange actual native Assamese, device and independent security review; record observations and exceptions | PENDING |
@@ -103,3 +103,9 @@ Existing [privacy draft](privacy-draft.md), [terms/support draft](terms-support-
 
 ## E. Stop conditions
 All independent gates remain PENDING except approved scope. No deploy, production branch, tag, paid feature, credentialed tooling, or release authorization. Review-only manifest is not deployable. Re-check exact source and approved final configuration before any separate release decision.
+
+
+## Owner provenance and deployment-toolchain license intake (ADR-0076; 2026-12-03)
+PR #78 merged 0a030689ef3199bf41ef7af227a525711fd91750; PR CI 47045371724 jobs 144043719745/144043720117 succeeded, main CI 47045511260 job 144044174908 succeeded. 259/259 tests, exact historical manifest validation, local Cloudflare asset and browser verification, 134-dependency audit zero known vulnerabilities at review time. Public tree SHA-256 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
+The owner expressly confirms ownership/control of Language Platform, AI-assisted development and no knowing copying of third-party proprietary code, dictionaries, fonts, models or other unauthorized material into the public application. Owner authorizes continued release preparation without deployment. Record this as owner-reported evidence bound to the observed v25 inventory, not independent copyright/legal clearance, a guarantee of original authorship, or a license grant. Do not ask again absent changed scope/evidence. Source-license policy, independent rights/notice review and permission to publish final exact source remain pending. No private identity/contact or account details in public evidence.
+The isolated frozen Wrangler install now inventories actual installed package identities, declared license metadata, and digest/size of conventional root license/notice files (without reproducing license text or private filesystem paths). Report unknown or missing metadata/documents explicitly; no automated legal approval. Linux installed subset differs from 134-dependency all-platform lock/audit graph; review uninstalled platform packages and CI tool licenses separately where applicable. No public asset or runtime dependency change, no credentialed action, deployment or publication authorization.

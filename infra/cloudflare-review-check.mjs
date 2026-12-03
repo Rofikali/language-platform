@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import {assertStaticConfiguration,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
 import {PUBLIC_FILES} from '../public/static-assets.js';
 import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
+import {inventoryInstalledToolchain} from './cloudflare-license-inventory.mjs';
 const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
 const {commit,tree}=await verifyCheckout();
@@ -49,6 +50,9 @@ try{
  const install=run('pnpm',['install','--frozen-lockfile','--ignore-scripts',registry],tool,120000);
  console.log(install.stdout);assert.equal(install.status,0,install.stderr);
  const installed=JSON.parse(await readFile(join(tool,'node_modules','wrangler','package.json'),'utf8'));assert.equal(installed.version,version);
+ const inventory=await inventoryInstalledToolchain(tool);
+ for(const row of inventory.packages)console.log('LP_TOOL_LICENSE '+JSON.stringify(row));
+ console.log('Deployment toolchain license inventory (review only): '+JSON.stringify(inventory.summary));
  const result=run(join(tool,'node_modules','.bin','wrangler'),['deploy','--dry-run','--config','wrangler.jsonc','--outdir','out'],root,120000);
  console.log(result.stdout);if(result.stderr)console.log(result.stderr);assert.equal(result.status,0,'Wrangler dry run failed');
  await verifyLocalCloudflare({root,wrangler:join(tool,'node_modules','.bin','wrangler'),env});
