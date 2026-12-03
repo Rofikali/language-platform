@@ -1,6 +1,6 @@
 # ADR-0076 — Owner provenance and deployment-toolchain license intake
 
-Status: candidate; no release authorization.
+Status: merged and CI verified; no release authorization.
 
 
 ## Owner provenance and deployment-toolchain license intake (ADR-0076; 2026-12-03)
@@ -9,3 +9,5 @@ The owner expressly confirms ownership/control of Language Platform, AI-assisted
 The isolated frozen Wrangler install now inventories actual installed package identities, declared license metadata, and digest/size of conventional root license/notice files (without reproducing license text or private filesystem paths). Report unknown or missing metadata/documents explicitly; no automated legal approval. Linux installed subset differs from 134-dependency all-platform lock/audit graph; review uninstalled platform packages and CI tool licenses separately where applicable. No public asset or runtime dependency change, no credentialed action, deployment or publication authorization.
 
 Review actual installed metadata rather than infer licenses from advisory counts. Keep the source lock and public tree unchanged; report actual Linux package coverage, missing metadata and license/notice digest evidence. A declaration and package metadata do not decide licensing obligations. Do not silently assign SPDX license expressions or publish a third-party notice as legally sufficient. Both CI jobs required.
+
+PR #79 merged fd08638103e102b93fc753b2821851a457928c1b; PR CI 47046120417 jobs 144046193239/144046192821 passed, post-merge CI 47046245463 job 144046606428 passed 261/261. Actual frozen Linux inventory: 77 installed unique packages, no missing declared licenses, 11 without a conventional root notice file. Persist exact metadata and hashes as historical review-only evidence, not full license texts, legal clearance or complete all-platform inventory. Deployment lock SHA-256 aa7dfce4a17e7fe3bc00914b1488b2a5be814913b34b66b6ea63d5df45044383.

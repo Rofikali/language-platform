@@ -146,3 +146,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0075 Source-bound current release acceptance](0075-current-release-acceptance.md)
 
 - [0076 Owner provenance and deployment-toolchain license intake](0076-owner-provenance.md)
+
+- [0077 Release gate transition validation](0077-release-gate-transitions.md)
