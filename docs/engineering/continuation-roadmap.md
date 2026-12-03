@@ -33,3 +33,6 @@ ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main C
 
 ## Context review and preparatory ENG-04 slice (ADR-0096)
 ENG-02 accepted by merged PR #98. [Context semantic review](../adr/0096-context-acceptance-and-event-intake.md) proposes ENG-03 acceptance on verified integration. [Read-only intake](github-event-intake.md) adds metadata identity, attempt and staleness checks and bounded GET transport. Checkout proof, durable deduplication and live owner-environment verification remain outstanding. ENG-04 not accepted; ENG-05 blocked. No automatic execution.
+
+## ENG-04 checkout and reservation slice (ADR-0097)
+[Evidence/journal contract](event-evidence-journal.md) adds exact log binding and explicit durable local reservation. ENG-04 remains ready, ENG-05 blocked pending live acquisition/integration. No dispatch.

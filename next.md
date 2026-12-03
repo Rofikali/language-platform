@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current engineering checkpoint (ADR-0097)
+PR #99 merged 55be9a162c5854c13e855cb701a0897349445afb; 318/318 and both PR jobs passed; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47117702434) succeeded. ENG-02/03 accepted. [Checkout and reservation slice](docs/engineering/event-evidence-journal.md) adds exact log validation and durable local deduplication; verify candidate and both required CI jobs. ENG-04 still requires live authenticated acquisition and integrated observation; ENG-05 blocked. No dispatch, schedule, spend or release.
+
+
 ## Current engineering checkpoint (ADR-0096)
 PR #98 merged 4cb5c2d8d5e5b8e6aa1f9dd27aa3e0d213c80d62; both candidate jobs passed 310/310 ([CI](https://github.com/Rofikali/language-platform/actions/runs/47116689743)). ENG-02 independent ChatGPT Web handoff accepted; [context review and event-intake slice](docs/adr/0096-context-acceptance-and-event-intake.md) propose ENG-03 acceptance on verified merge and begin ENG-04 metadata implementation. ENG-04 remains unaccepted, ENG-05 blocked; no dispatch, spend, schedule or publication.
 

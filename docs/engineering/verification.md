@@ -41,3 +41,6 @@ ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main C
 
 ## GitHub intake verification (ADR-0096)
 Existing pnpm test runs synthetic metadata/transport fixtures and context route checks. Keep both required checks; actual connector observations informed contract but local CLI authentication and checkout evidence remain unverified.
+
+## Checkout evidence and event reservation (ADR-0097)
+Existing pnpm test exercises synthetic pinned workflow/step/log binding, stale and duplicate refusal, concurrent exclusive reservation, interrupted record refusal and private directory constraints. No live authenticated adapter or agent execution claimed; both CI gates remain mandatory.

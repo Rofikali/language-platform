@@ -1,5 +1,9 @@
 # Engineering operating contract
 
+## Exact checkout and durable event reservation (ADR-0097)
+Read [evidence/journal contract](docs/engineering/event-evidence-journal.md). Use independently authenticated attempt-specific job metadata, logs and exact workflow blob identities. Advisory verification and local reservation do not authorize dispatch/merge. ENG-04 remains ready; ENG-05 blocked. No new credentials, schedule, spend or release authority.
+
+
 ## Context review and read-only GitHub event intake (ADR-0096)
 ENG-02 independent handoff accepted by merged PR #98. [Context semantic review](docs/adr/0096-context-acceptance-and-event-intake.md) and [event intake contract](docs/engineering/github-event-intake.md) govern this candidate. Metadata cannot prove checkout revision or authorize dispatch; exact log binding and durable deduplication remain pending. Preserve all CI/release restrictions.
 
