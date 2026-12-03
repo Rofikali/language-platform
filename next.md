@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current engineering checkpoint (ADR-0100)
+PR #103 merged 36e644bd3f8b68241b27e22e3aebf67c28c8e7f3; 343/343, both required jobs and [main CI](https://github.com/Rofikali/language-platform/actions/runs/47121416890) passed. Owner requested batch continuation. [Execution batch](docs/engineering/execution-batch.md) adds preparatory lifecycle/history, bounded worker, resource controls and native Codex Goal handoff. ENG-04 live acquisition still unverified; ENG-05 blocked, ENG-06 dependency gated. Verify both candidate checks and exact source; no actual dispatch or spend.
+
+
 ## Current engineering checkpoint (ADR-0099)
 PR #102 merged dc40d8c09ec45f4116eb1d3854ce218cd8980a41 with 335/335 tests, both jobs and main CI 47120326750 passed. [Historical checkout replay and lease](docs/engineering/execution-lease.md) candidate adds actual connector excerpt replay and preparatory exclusive reservation. ENG-04 local live CLI still unverified, ENG-05 blocked. No dispatch, schedule, spend or release.
 
