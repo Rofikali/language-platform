@@ -1,5 +1,7 @@
 # Roadmap and next decision
 
+ENG-04 review follow-up: require successful pinned checkout step 2, bounded well-formed step metadata and finite nondecreasing assertion-log timestamps; malformed or missing observations reconcile. No live execution claim; ENG-04 remains ready and ENG-05 blocked.
+
 ## Current engineering checkpoint (ADR-0097)
 PR #99 merged 55be9a162c5854c13e855cb701a0897349445afb; 318/318 and both PR jobs passed; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47117702434) succeeded. ENG-02/03 accepted. [Checkout and reservation slice](docs/engineering/event-evidence-journal.md) adds exact log validation and durable local deduplication; verify candidate and both required CI jobs. ENG-04 still requires live authenticated acquisition and integrated observation; ENG-05 blocked. No dispatch, schedule, spend or release.
 

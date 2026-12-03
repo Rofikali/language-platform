@@ -1,5 +1,7 @@
 # Language Platform | অসমীয়া লিখন
 
+ENG-04 review follow-up: require successful pinned checkout step 2, bounded well-formed step metadata and finite nondecreasing assertion-log timestamps; malformed or missing observations reconcile. No live execution claim; ENG-04 remains ready and ENG-05 blocked.
+
 ## Engineering checkout evidence
 [Exact checkout evidence and event reservation](docs/engineering/event-evidence-journal.md) add source-bound advisory validation and explicit local deduplication; no product runtime or automatic execution.
 

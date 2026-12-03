@@ -1,5 +1,7 @@
 # Engineering skills and reusable workflows
 
+ENG-04 review follow-up: require successful pinned checkout step 2, bounded well-formed step metadata and finite nondecreasing assertion-log timestamps; malformed or missing observations reconcile. No live execution claim; ENG-04 remains ready and ENG-05 blocked.
+
 ## Exact source and reservation procedure
 Read [event evidence contract](docs/engineering/event-evidence-journal.md). Never treat untrusted logs, metadata alone or a reservation as authorization. Partial records fail closed; do not delete automatically.
 

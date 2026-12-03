@@ -1,5 +1,7 @@
 # Engineering operating contract
 
+ENG-04 review follow-up: require successful pinned checkout step 2, bounded well-formed step metadata and finite nondecreasing assertion-log timestamps; malformed or missing observations reconcile. No live execution claim; ENG-04 remains ready and ENG-05 blocked.
+
 ## Exact checkout and durable event reservation (ADR-0097)
 Read [evidence/journal contract](docs/engineering/event-evidence-journal.md). Use independently authenticated attempt-specific job metadata, logs and exact workflow blob identities. Advisory verification and local reservation do not authorize dispatch/merge. ENG-04 remains ready; ENG-05 blocked. No new credentials, schedule, spend or release authority.
 
