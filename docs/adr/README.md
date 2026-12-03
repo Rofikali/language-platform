@@ -150,3 +150,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0077 Release gate transition validation](0077-release-gate-transitions.md)
 
 - [0078 Browser persistence privacy review](0078-browser-persistence.md)
+
+- [0079 Guarded Cloudflare build preparation](0079-cloudflare-build-prepare.md)
