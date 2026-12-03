@@ -176,3 +176,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0090 Consolidated notice proposal v2](0090-notice-proposal-v2.md)
 
 - [0091 Bilingual notice policy and integration](0091-bilingual-notices.md)
+
+- [0092 Autonomous engineering methodology pilot](0092-harness-methodology-pilot.md)
