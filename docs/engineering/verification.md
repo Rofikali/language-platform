@@ -28,3 +28,6 @@ PR #62 merged 3e699e654c4f0819f101f5683d5c05a65cb7a3dd; CI 46859087219 candidate
 
 ## Harness pilot (ADR-0092)
 Existing static CI discovers tests/engineering-continuation.test.js via pnpm test. The evaluator is advisory, not a dispatcher or authorization engine. Keep both existing CI jobs unchanged; verify current head/base/synthetic merge and manually reconcile feature acceptance. No product or release gate changes. See autonomous-methodology.md.
+
+## Durable task planning (ADR-0093)
+Existing pnpm test discovers tests/engineering-task-state.test.js. Validate strict schema, dependency cycles, authorization, deterministic selection, stale checkpoints, active PR refusal, bounded stdin and fresh-process restart. No independent agent or live dispatcher evidence implied.

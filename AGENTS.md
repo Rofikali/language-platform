@@ -1,5 +1,9 @@
 # Engineering operating contract
 
+## Durable continuation and remaining milestones (ADR-0093)
+Read [remaining roadmap](docs/engineering/continuation-roadmap.md) and the versioned registry `infra/engineering/tasks.json`. Use the bounded read-only planner for advisory selection; independently verify live main/open PRs/CI before acting. No new background schedule, credentials, paid service or agent dispatcher. The next gate is actual independent-session handoff, not merely a subprocess test. Preserve existing release and serial integration boundaries.
+
+
 ## Autonomous engineering methodology (pilot)
 Owner-approved harness-driven, specification-led, event-driven methodology: read [SPEC.md](SPEC.md), [methodology and authority](docs/engineering/autonomous-methodology.md) and [continuation skill](.agents/skills/engineering-continuation/SKILL.md) before work. Existing manual continuation, one active integration milestone, both CI gates and release restrictions remain. Advisory event evaluator does not dispatch agents, merge or deploy. No new schedule or paid services. Historical evidence below remains; read relevant linked documents rather than relying on truncated context.
 

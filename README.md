@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Engineering continuation roadmap
+[Remaining implementation milestones](docs/engineering/continuation-roadmap.md) define dependency-aware task selection, context optimization, authenticated event intake, bounded dispatch, recovery and ordered repository adoption. Internal planner has no product runtime or publication effect.
+
+
 ## Engineering methodology
 This repository is the first pilot of [harness-driven, specification-led, event-driven engineering](docs/engineering/autonomous-methodology.md). See [specification index](SPEC.md). Product scope, existing release gates and public assets remain unchanged by this pilot.
 
