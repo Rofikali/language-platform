@@ -1,0 +1,3 @@
+# ADR-0085 — Rendered notice review
+
+Status: candidate, review only. PR #87 exact PR CI passed both jobs and main CI 47103209133 passed 281/281. Use a standalone script-free HTML review file outside public/ to consolidate the existing privacy, terms, support and operator drafts into inspectable wording. Do not expose unapproved notices or change the frozen public tree. No provider, legal, mailbox, native/device or final release evidence inferred. Tests check draft markers, scope, contact/retention consistency, static boundaries and absence of active content. After actual acceptance integrate final notices in a separate reviewed public-asset change, bump cache as needed and verify final source. Rollback is a documentation-only revert. Both CI checks required.
