@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {PUBLIC_FILES} from '../public/static-assets.js';
+const root=new URL('../docs/releases/free/',import.meta.url);
+test('owner policy in principle does not authorize bilingual draft publication',async()=>{
+ const decision=JSON.parse(await readFile(new URL('owner-notice-policy-2026-12-03.json',root),'utf8'));
+ assert.equal(decision.policyDecision,'APPROVED_IN_PRINCIPLE');
+ assert.deepEqual(decision.languages,['as','en']);
+ assert.equal(decision.finalNoticeDecision,'PENDING');
+ assert.equal(decision.deploymentAuthorization,'NOT_AUTHORIZED');
+ const html=await readFile(new URL('notice-review-v3-bilingual.html',root),'utf8');
+ assert.match(html,/PRE-LAUNCH DRAFT — NOT APPROVED FOR PUBLICATION/);
+ assert.match(html,/default-src 'none'/);
+ assert.doesNotMatch(html,/<(?:script|iframe|form|img|link|style)\b|\b(?:src|on\w+)\s*=/i);
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const match of html.matchAll(/\bhref="([^"]+)"/g))assert.ok(match[1].startsWith('#')&&ids.includes(match[1].slice(1)));
+ for(const id of ['privacy','terms','support','operator'])for(const lang of ['as','en'])assert.ok(html.includes('<section id="'+id+'-'+lang+'" lang="'+lang+'"'));
+ assert.ok(html.includes('১২ কেলেণ্ডাৰ মাহ')&&html.includes('৩০ দিন')&&html.includes('12 calendar months')&&html.includes('30 additional days'));
+ assert.ok(!PUBLIC_FILES.includes('notice-review-v3-bilingual.html'));
+});

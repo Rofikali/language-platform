@@ -174,3 +174,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0089 Owner-reported satisfactory outcomes and notice decision](0089-owner-outcomes.md)
 
 - [0090 Consolidated notice proposal v2](0090-notice-proposal-v2.md)
+
+- [0091 Bilingual notice policy and integration](0091-bilingual-notices.md)
