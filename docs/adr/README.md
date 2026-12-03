@@ -124,3 +124,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0064 Bounded tab-memory editor history](0064-editor-history.md)
 
 - [0065 Unsaved-work warning and explicit acknowledgement](0065-unsaved-work.md)
+
+- [0066 Page network evidence](0066-page-network-evidence.md)

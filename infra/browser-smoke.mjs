@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import {SHELL,CACHE_NAME} from '../public/offline-policy.js';
+import {classifyPageRequest} from './page-network-evidence.mjs';
 const chrome=process.env.CHROME_BIN||'google-chrome';
 console.log(execFileSync(chrome,['--version'],{encoding:'utf8'}).trim());
 const profile=await mkdtemp(join(tmpdir(),'lp-chrome-'));
@@ -21,8 +22,8 @@ try{
  const port=await until(async()=>{const p=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];return /^\d+$/.test(p)?p:null;},'Chrome debug startup');
  const target=await until(async()=>{const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return targets.find(t=>t.type==='page'&&t.webSocketDebuggerUrl)?.webSocketDebuggerUrl;},'Chrome target');
  ws=new WebSocket(target);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP socket failed')),{once:true});});
- const exceptions=[];const requests=[];
- ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);else if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});
+ const exceptions=[];const requestCounts=new Map();
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);else if(m.method==='Network.requestWillBeSent'){const kind=classifyPageRequest(m.params.request,origin);requestCounts.set(kind,(requestCounts.get(kind)||0)+1);}});
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
  await until(()=>evaluate("!!document.querySelector('#keyboard button')"),'keyboard startup');
  assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
@@ -222,8 +223,9 @@ try{
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
- assert.deepEqual(exceptions,[],'page JS errors');assert.deepEqual(requests.filter(url=>/^https?:/.test(url)&&new URL(url).origin!==origin),[],'unexpected external page requests');
- console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, synthetic microphone AudioWorklet/track cleanup, offline literal search/replacement, phrase preview/insertion and stale preview refusal, custom dictionary atomic apply/clear, ranked candidate selection and stale refusal, Unicode inspection and live metric cap, offline template preview/consent, DOCX Blob and XML roundtrip, actual offline browser PDF generation, removal, no external page HTTP requests. Fake microphone only; no physical microphone, real mobile or linguistic evidence.');
+ assert.deepEqual(exceptions,[],'page JS errors');assert.ok(requestCounts.get('static-get')>0,'no observed HTTP static requests');assert.deepEqual([...requestCounts].filter(([kind])=>kind!=='static-get'&&kind!=='non-http'&&kind!=='favicon-probe'),[],'unexpected page HTTP request metadata');
+ console.log('Page network evidence: static GETs='+requestCounts.get('static-get')+', conventional favicon probes='+(requestCounts.get('favicon-probe')||0)+'; all other HTTP metadata refused by assertion.');
+ console.log('Browser smoke passed: Assamese/English typing, candidate insertion, selection deletion, explicit worker, cache allowlist, no synthetic document cache, offline reload, offline WASM audio UI, deferred-read cancellation and actual worker retry, invalid WAV refusal/recovery, offline 48 kHz resampling, UTF-16 safe edits, UTF-8 import and synthetic print snapshot, synthetic microphone AudioWorklet/track cleanup, offline literal search/replacement, phrase preview/insertion and stale preview refusal, custom dictionary atomic apply/clear, ranked candidate selection and stale refusal, Unicode inspection and live metric cap, offline template preview/consent, DOCX Blob and XML roundtrip, actual offline browser PDF generation, removal, only body-free canonical allowlisted same-origin page HTTP GETs or the exact conventional favicon probe (separate HTTP smoke requires 404). Fake microphone only; no physical microphone, real mobile or linguistic evidence.');
 }finally{
  if(ws){for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('CDP closed'));}ws.close();}
  for(const child of [browser,server])if(child&&child.exitCode===null&&child.signalCode===null){child.kill();await until(()=>child.exitCode!==null||child.signalCode!==null,'process cleanup',5000).catch(()=>child.kill('SIGKILL'));}
