@@ -53,7 +53,7 @@
     {
       "id": "privacy",
       "state": "PENDING",
-      "evidence": "Owner-led review: inherited 12-calendar-month support retention, monthly review and exceptions; account identity matched. Actual provider metadata/retention, support rehearsal, final notices and applicable legal duties remain to be resolved; targeted qualified advice where required or materially uncertain."
+      "evidence": "Owner-led review: inherited 12-calendar-month support retention, monthly review and exceptions; account identity matched. Actual provider metadata/retention, support rehearsal, final notices and applicable legal duties remain to be resolved; targeted qualified advice where required or materially uncertain. Gmail Trash separate from ordinary correspondence retention."
     },
     {
       "id": "rights",
@@ -73,7 +73,7 @@
     {
       "id": "support",
       "state": "PENDING",
-      "evidence": "Inherited operator/contact and retention policy selected; connected Gmail account matches contact (read-only). Actual project-specific label/routing/rehearsal, restricted private intake and final notice acceptance remain pending. Owner-led operation evidence required."
+      "evidence": "Inherited operator/contact and retention policy selected; connected Gmail account matches contact (read-only). Actual project-specific label/routing/rehearsal, restricted private intake and final notice acceptance remain pending. Owner-led operation evidence required. Ordinary correspondence target: 12 calendar months after the last support interaction; monthly manual review."
     },
     {
       "id": "authorization",
