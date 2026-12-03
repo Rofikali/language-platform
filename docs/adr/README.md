@@ -158,3 +158,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0081 Owner source-license policy and supplementary notice review](0081-source-license-policy.md)
 
 - [0082 Exact upstream package metadata and acceptance handoff](0082-upstream-notice-evidence.md)
+
+- [0083 Pinned upstream notice evidence](0083-pinned-upstream-notices.md)
