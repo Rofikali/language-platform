@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "sourceCommit": "66158f11566e977abb5e047d40666d9477a30b7f",
+  "authorization": "REVIEW_ONLY_NOT_DEPLOYABLE",
+  "assets": [
+    {
+      "path": "_headers",
+      "bytes": 468,
+      "sha256": "70fd8186f4f316c67f9a3851964e5016acd14b960378ca9b40f176b5ca86e3c7"
+    },
+    {
+      "path": "app.js",
+      "bytes": 22158,
+      "sha256": "902e31b88686acdda6bad0088997223e268ecda78161ad3b0397b5145995f428"
+    },
+    {
+      "path": "audio-analysis.js",
+      "bytes": 976,
+      "sha256": "ca727557849ec530f98577b69fa7e03af6d2200351f3bf95175eff18e943e7e0"
+    },
+    {
+      "path": "audio-controller.js",
+      "bytes": 3110,
+      "sha256": "83307e284d723235afefd88a7a9877508d5f23e56498ac7256aeb78f01fe440f"
+    },
+    {
+      "path": "audio-energy.js",
+      "bytes": 1710,
+      "sha256": "6ba44b34852af2e1c1f1099387831f58c3a78485d0b30430f167ded16c18e670"
+    },
+    {
+      "path": "audio-resample.js",
+      "bytes": 1873,
+      "sha256": "25ff3e134f69ab9a6c1775adc7a6ba758e96a4ae759b94b60422fcc9a37453c3"
+    },
+    {
+      "path": "audio-ui.js",
+      "bytes": 2656,
+      "sha256": "3d93992b149c3c935cc2b2644193a132996a86eb440ed97df3f7a73a929f2c69"
+    },
+    {
+      "path": "audio-wav.js",
+      "bytes": 1966,
+      "sha256": "6c3f0b173274a6e8e6a5f0376297139973b717ddebc59db551401092658210fb"
+    },
+    {
+      "path": "audio-worker.js",
+      "bytes": 321,
+      "sha256": "0ff5fb7c92bb47677e687904a66a3cec7095b7f5edb397ae9542c920abd15598"
+    },
+    {
+      "path": "document-search.js",
+      "bytes": 2066,
+      "sha256": "9820cb277012252d3de59283b33b89ec0c1db3959ef7f3fc908962e9585d23a9"
+    },
+    {
+      "path": "document-templates.js",
+      "bytes": 2043,
+      "sha256": "d2f8125efa6419e67c63d2b1663d6dcfed2c20ed52708bee4049a5d6a573e0d4"
+    },
+    {
+      "path": "documents.js",
+      "bytes": 4621,
+      "sha256": "1ac5bbda67dd6cd741d10e0fc4509deaf3c4312c376b19fd0749221a3bb29436"
+    },
+    {
+      "path": "docx-export.js",
+      "bytes": 3548,
+      "sha256": "57e1e8b34aee817085dad97e418889a46f8ad9aa1ea938f1122c37bcc47d806c"
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 335,
+      "sha256": "e42f3284812e90e592eea069dfa5d04264cc0d1ab0a85f7acd6ddae5e0f848ef"
+    },
+    {
+      "path": "index.html",
+      "bytes": 12335,
+      "sha256": "444e36cd5718488b9ed97008b81a1155155d4ac20f39d5427bf609a1e5864a18"
+    },
+    {
+      "path": "keyboard.js",
+      "bytes": 1025,
+      "sha256": "436956307bf1281e8e99c030639e75f89469d31aecdebc7317f9e11d97f9b5c7"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 412,
+      "sha256": "a77faca230339c16f56e96b6a12128c4688d3440ed097d3c7760f80c8f7cd6b1"
+    },
+    {
+      "path": "microphone-controller.js",
+      "bytes": 3836,
+      "sha256": "b0dff46e973c7dbf061423ca6f10f8b80d01b1006235a77e30d56b19e0132ea6"
+    },
+    {
+      "path": "microphone-lock.js",
+      "bytes": 422,
+      "sha256": "f49c45502ea596fa950d6b963f6b7fd4c9c4994ec360e5194202c522ee6573bd"
+    },
+    {
+      "path": "microphone-pcm.js",
+      "bytes": 1029,
+      "sha256": "da2b8d90d15b6c4ebf775e399b0c8af18d2532b00b73d537703a2eb405faae66"
+    },
+    {
+      "path": "microphone-worklet.js",
+      "bytes": 1102,
+      "sha256": "d4bc080c64a8d96a827b319928225283d31a82c0f01ea75de05e444c689b99c0"
+    },
+    {
+      "path": "offline-policy.js",
+      "bytes": 1352,
+      "sha256": "23009335c7e15c45545166c119797498dcbdf7dddaf66d31b3061d478b2d0b3f"
+    },
+    {
+      "path": "offline.js",
+      "bytes": 2197,
+      "sha256": "7bdb81aee3c9c96fab910db3c64d318bad690154e0aad8709d8cc794527a21a1"
+    },
+    {
+      "path": "shell-integrity.js",
+      "bytes": 2666,
+      "sha256": "1506dfc1f3006173eace6d9a317d75c57611833d48a1752d44ea21871db38a25"
+    },
+    {
+      "path": "speech.js",
+      "bytes": 1063,
+      "sha256": "9cd77953be869b640b1902588959bee39b3cd0ebe501f57c1936e74c7c2b2ce5"
+    },
+    {
+      "path": "static-assets.js",
+      "bytes": 1503,
+      "sha256": "9fd5159f3a0c1d0ab916fdcfc3bc45810b255ce808e03e4da1012e28c776fbb7"
+    },
+    {
+      "path": "style.css",
+      "bytes": 4897,
+      "sha256": "59c42f407855a1dd3a22103a7d814fc0042a85b3cf96ceb411abcab985f0e693"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1328,
+      "sha256": "29745796392c32fd96007ed69ded0895f85b3638cacb000f495111ab17f90fda"
+    },
+    {
+      "path": "text.js",
+      "bytes": 1955,
+      "sha256": "5a344f6314fbd12d0070438a9bb4c7f9f86bff288920d09cee304b743ddff762"
+    },
+    {
+      "path": "transliteration.js",
+      "bytes": 5787,
+      "sha256": "ac0d3ec4d315fe15a1ab9858763e15db096afcd4dcef484b618cff16aa401b8c"
+    }
+  ],
+  "treeSha256": "e5387fb59dadffa22c795b799f5440590b27ddab4763e027adaeb4fbf2567347"
+}

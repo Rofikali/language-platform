@@ -35,3 +35,8 @@ For each observation record gate, source SHA, date, reviewer/device/browser, syn
 
 ## Subsequent verified integration
 PR #68 merged 7dd6907e25b3943ace968a18afb02a7dd13e2927; final CI 47033692951 candidate 144004515083 passed 245/245, exact baseline 144004515534 passed. Chromium observed 50 canonical static GETs and one conventional favicon probe, no other classified HTTP violation. HTTP smoke confirmed the favicon is denied (404). Main push CI 47033806164 static-checks succeeded; baseline intentionally skipped on push. Cache v23 unchanged. No public assets or release authorization changed.
+
+
+## Static acceptance packet
+PR #69 merged 66158f11566e977abb5e047d40666d9477a30b7f; PR CI 47034759151 candidate job 144008057944 passed 249/249, exact base job 144008058444 passed; raw HTTP refusal/recovery and Chromium 50 static GETs plus one denied favicon probe passed; cache v23 unchanged. Main push CI 47034868726 static-checks job 144008423800 succeeded. No public assets or runtime hosting change.
+See [static acceptance packet](static-acceptance-packet.md) for source-bound native-language, physical-device, rights and owner decision worksheets. Reviewer decisions remain pending; no deployment, spend or release authorization. Refresh affected evidence on asset or scope change.
