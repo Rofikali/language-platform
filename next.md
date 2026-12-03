@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current engineering checkpoint (ADR-0095)
+PR #97 merged 954d3c2d8bf5bbfad24ea801a1a11b0568021eb0; 309/309 tests, both required jobs and [main CI](https://github.com/Rofikali/language-platform/actions/runs/47115409892) passed. Owner reported task selection consistent with registry, but independent agent/revision/CI evidence missing. ENG-02 remains ready; [ENG-04 preparatory event intake](docs/engineering/github-event-intake.md) is independently scoped, not accepted or dispatched. Verify both candidate jobs; preserve task dependencies and release boundaries.
+
+
 ## Current engineering checkpoint (ADR-0094)
 PR #96 merged 90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392; both candidate jobs passed 307/307 and [main CI](https://github.com/Rofikali/language-platform/actions/runs/47114307733) succeeded. ENG-02 still needs a real independent agent handoff. [Handoff packet](docs/engineering/handoff-checkpoint.md) and [context-routing slice](docs/engineering/context-routing.md) prepare ENG-03 independently; registry acceptance and dependencies unchanged. Verify this candidate with both required checks; no dispatcher, spend, deployment or schedule.
 

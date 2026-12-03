@@ -1,5 +1,9 @@
 # Engineering operating contract
 
+## Read-only GitHub event intake (ADR-0095)
+[Event intake contract](docs/engineering/github-event-intake.md) defines preparatory ENG-04 metadata reconciliation. The optional local CLI uses existing authorized credentials, never creates or stores them. Metadata cannot prove checkout revision or authorize dispatch; exact log binding and durable deduplication remain pending. Preserve task dependencies and all CI/release restrictions.
+
+
 ## Start here — current authority and context routing
 Read [SPEC.md](SPEC.md), [next.md](next.md) current checkpoint, [engineering roadmap](docs/engineering/continuation-roadmap.md), [methodology](docs/engineering/autonomous-methodology.md) and [continuation skill](.agents/skills/engineering-continuation/SKILL.md). Inspect live main, active PR and exact CI independently before editing. The root is a concise entry point; historical and scoped requirements are not waived. The [prior complete contract](docs/engineering/history/agents-0093.md) is preserved byte-for-byte (links in it are relative to the original repository root; use the [original revision](https://github.com/Rofikali/language-platform/blob/90cc8b6cf2aeaf109e4f4a0a71f8037d75c21392/AGENTS.md) for navigation). Read relevant historical sections and linked current contracts before touching their scope. If unsure whether a restriction applies, inspect the complete prior contract; no permission expansion by omission. Current owner decisions and narrower safety restrictions prevail over superseded historical prototype statements.
 

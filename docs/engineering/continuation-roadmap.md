@@ -26,3 +26,6 @@ Use supported local Codex authentication only after validation in an authorized 
 
 ## Preparatory context slice (ADR-0094)
 [Context routing](context-routing.md) and [handoff packet](handoff-checkpoint.md) are independent preparatory work; ENG-02 acceptance and ENG-03 dependency remain unchanged. No runtime dispatcher enabled.
+
+## Preparatory ENG-04 slice (ADR-0095)
+[Read-only intake](github-event-intake.md) adds metadata identity, attempt and staleness checks and bounded GET transport. Checkout proof, durable deduplication and live owner-environment verification remain outstanding. No dependency acceptance or automatic execution.

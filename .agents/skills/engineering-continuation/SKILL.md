@@ -8,3 +8,5 @@ Read AGENTS.md, SPEC.md, next.md, docs/engineering/autonomous-methodology.md and
 For remaining work read docs/engineering/continuation-roadmap.md and infra/engineering/tasks.json. Reconcile actual main and open PRs before evaluating a portable checkpoint. A fresh agent session must independently obtain evidence; the CLI is advisory, not authorization.
 
 Read docs/engineering/context-routing.md and scope-specific prior rules before touching a domain; use docs/engineering/handoff-checkpoint.md for the independent handoff procedure. Re-fetch live state; do not treat historical evidence as authorization.
+
+For explicit GitHub event intake read docs/engineering/github-event-intake.md; do not infer checkout proof or start AI execution from metadata.

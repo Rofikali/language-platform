@@ -182,3 +182,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0093 Durable continuation foundation](0093-durable-continuation.md)
 
 - [0094 Scoped agent context and handoff packet](0094-context-routing.md)
+
+- [0095 Read-only GitHub event intake](0095-github-event-intake.md)

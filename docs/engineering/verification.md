@@ -34,3 +34,6 @@ Existing pnpm test discovers tests/engineering-task-state.test.js. Validate stri
 
 ## Context integrity (ADR-0094)
 Existing pnpm test checks original Git blob identity, bounded root size and critical routing links. Structural tests do not replace semantic governance review. Preserve both CI checks.
+
+## GitHub intake verification (ADR-0095)
+Existing pnpm test runs synthetic metadata/transport fixtures. Keep both required checks; actual read-only connector observations informed contract but local CLI authentication and checkout evidence remain unverified.

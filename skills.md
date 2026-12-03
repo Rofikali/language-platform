@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## GitHub event observation
+Read [event intake contract](docs/engineering/github-event-intake.md). Only explicit authorized local observation; no credentials in repository or prompts. Exact checkout evidence and durable deduplication are separate gates.
+
+
 ## Context routing and independent handoff
 Use the compact AGENTS.md and [context routing](docs/engineering/context-routing.md) to load scope-specific instructions. [Handoff packet](docs/engineering/handoff-checkpoint.md) is historical evidence, not a replacement for live inspection.
 

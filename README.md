@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Read-only engineering event intake
+[Event intake](docs/engineering/github-event-intake.md) adds fixed GitHub metadata validation and a bounded local read-only adapter, not a background dispatcher or publication action.
+
+
 ## Scoped engineering context
 Read the [context-routing contract](docs/engineering/context-routing.md) and [handoff packet](docs/engineering/handoff-checkpoint.md). The full prior AGENTS.md is preserved; current scoped constraints remain binding.
 

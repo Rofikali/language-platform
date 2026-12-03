@@ -32,3 +32,6 @@ See [roadmap and acceptance](continuation-roadmap.md). The registry and CLI are 
 
 ## Scoped context (ADR-0094)
 See [context routing](context-routing.md) for the preserved exact prior operating contract, scoped reading and current root controls. No policy expansion by omission.
+
+## Read-only event intake (ADR-0095)
+See [event intake](github-event-intake.md). Metadata observation is advisory and never an execution authorization.
