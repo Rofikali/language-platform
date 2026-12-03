@@ -1,5 +1,7 @@
 # Cloudflare Free through GitHub — gated release plan
 
+> **Current release review (v25):** use [the current acceptance packet](../releases/free/current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
+
 Status: NOT AUTHORIZED / NOT DEPLOYED. Owner prefers direct Git integration, not manual upload. Owner confirms Workers Free active, no paid subscriptions enabled, no existing Worker named language-platform (2026-12-03). Independent provider integration, actual billing and quotas remain unverified. No deployment approved.
 
 ## Provider selection (official docs checked 2026-12-03)
@@ -14,7 +16,7 @@ Workers Builds is Cloudflare's recommended Git-connected path for new projects. 
 - https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 
 ## Prepare now (no Cloudflare actions)
-Root wrangler.jsonc is review-only: name language-platform, assets ./public, auto-trailing-slash, not_found_handling none, no main, bindings, routes, script or paid services, workers_dev false, preview_urls false. Do not rely on noindex or disabled version URLs as an access control. ADR-0072 proposes a credentials-free actual Wrangler 4.169.1 CLI dry run; CI evidence must be recorded after completion. Local simulator and real provider behavior remain unverified. ADR-0073 adopts a separately frozen, audited deployment toolchain. Final CI must verify frozen installation and dry run. Before publication confirm actual build image and account, provenance/rights, routing/headers and rollback/stop plan.
+Root wrangler.jsonc is review-only: name language-platform, assets ./public, auto-trailing-slash, not_found_handling none, no main, bindings, routes, script or paid services, workers_dev false, preview_urls false. Do not rely on noindex or disabled version URLs as an access control. ADR-0072/0073/0074 verified credentials-free frozen Wrangler 4.169.1 dry run and actual local static serving, headers, redirects, bytes and Chromium offline behavior. Actual hosted provider behavior remains unverified. ADR-0073 adopts a separately frozen, audited deployment toolchain. Frozen installation, audit and dry run passed at the observed checkpoint; repeat on final exact source. Before publication confirm actual build image and account, provenance/rights, routing/headers and rollback/stop plan.
 
 ## Future connection — DO NOT execute until final approval
 The first import wizard can deploy immediately. Do not click Save and Deploy, connect an auto-deploy integration, or create a public preview now. After language/device, rights/privacy/support, security and hosting gates have actual accepted evidence, review the final endpoint config (workers_dev true for free subdomain, preview URLs false), update gate register via reviewed PR, confirm all CI and exact final commit/manifest. Owner separately approves that exact SHA and asset tree digest. Establish dedicated production/free branch at the accepted SHA, protect it and disable previews; never connect main or research branches for automatic publication. Branch creation and provider connection remain separate final actions.

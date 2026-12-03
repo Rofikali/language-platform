@@ -1,0 +1,105 @@
+# Current Free writing release acceptance — v25
+Status: REVIEW ONLY / NOT AUTHORIZED / NOT DEPLOYED. This is an evidence intake packet, not a release freeze or an approval.
+
+## Exact observed baseline
+PR #77 merged 0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6; exact PR CI 47044483143 jobs 144040740432 and 144040740816 passed; main CI 47044616229 job 144041183633 passed. 258/258 tests; 17 canonical HTTP responses and 64,331 response bytes verified against source in local Cloudflare runtime, headers/MIME/redirect/refusal and browser offline/accessibility passed. Frozen toolchain audit 134 dependencies, zero known advisories at review time. v25 public tree 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555; 18 staged files, 64776 bytes. No hosted or physical-device evidence.
+
+[Observed CI manifest](observed-candidate-0074.json) records the historical exact merged source. [Main CI](https://github.com/Rofikali/language-platform/actions/runs/47044616229). The tests verify the record against committed Git blobs, including the tree digest. Prepare and independently re-read a fresh candidate for the final source; unchanged asset bytes may preserve relevant asset-level evidence, but do not certify a new commit, provider, or legal situation.
+
+Owner already confirmed the writing-only scope, GitHub-connected Cloudflare preference, Workers Free active, no paid subscriptions enabled and no existing Worker named language-platform. Do not request these confirmations again unless circumstances change or the final billing recheck is due. No account identifier or private contact is recorded here.
+
+## A. Native-language acceptance (reviewer, not automated)
+Reviewer role, date, source/tree, browser/device, familiarity with Assamese, corrections and decision: PENDING. No supplied linguistic reference is certified. All observations below are product outputs, not independent gold labels.
+
+| ID | Source material | Review focus | Result |
+|---|---|---|---|
+| L01 | স্বৰবৰ্ণ: অ আই ঈ উ ঊ ঋ এ ঐ ও ঔ | Completeness, order, label | NOT RUN |
+| L02 | ব্যঞ্জনবৰ্ণ: ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য ৰ ল ৱ শ ষ স হ ৎ য় ক্ষ জ্ঞ | Distinct letters, conjuncts and grouping | NOT RUN |
+| L03 | চিহ্ন: ং ঃ ঁ া ি ী ু ূ ৃ ে ৈ ো ৌ ্ ় | Marks and composition | NOT RUN |
+| L04 | সংখ্যা আৰু যতি চিহ্ন: ০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯ । , ? ! - | Digits, punctuation and label | NOT RUN |
+| L05 | ৰ (U+09F0), ৱ (U+09F1), র (U+09B0) | Preserve distinct code points and natural usage | NOT RUN |
+| L06 | অসমীয়া লিখন, লিখনী, কীবৰ্ড, ইয়াত লিখক… | Title, section labels and prompt | NOT RUN |
+| L07 | অসমীয়া আৰু ইংৰাজী লিখাৰ বাবে এটা বিনামূলীয়া পৰীক্ষামূলক সঁজুলি। | Natural description and meaning | NOT RUN |
+| L08 | Unknown Roman words, mixed-script tokens, explicit insertion | No silent correction or general-translation claim | NOT RUN |
+
+[Exact keyboard](https://github.com/Rofikali/language-platform/blob/0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6/public/keyboard.js), [UI](https://github.com/Rofikali/language-platform/blob/0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6/public/index.html), [text functions](https://github.com/Rofikali/language-platform/blob/0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6/public/text.js). Experimental palette, not a standard InScript layout.
+
+| Roman input | Product output | Native correction/variant | Result |
+|---|---|---|---|
+| moi | মই | — | NOT RUN |
+| ami | আমি | — | NOT RUN |
+| tumi | তুমি | — | NOT RUN |
+| apuni | আপুনি | — | NOT RUN |
+| axomiya | অসমীয়া | — | NOT RUN |
+| asomiya | অসমীয়া | — | NOT RUN |
+| axom | অসম | — | NOT RUN |
+| asom | অসম | — | NOT RUN |
+| namaskar | নমস্কাৰ | — | NOT RUN |
+| aji | আজি | — | NOT RUN |
+| bhal | ভাল | — | NOT RUN |
+| dhanyabad | ধন্যবাদ | — | NOT RUN |
+| pani | পানী | — | NOT RUN |
+| ghar | ঘৰ | — | NOT RUN |
+| bhasha | ভাষা | — | NOT RUN |
+| kotha | কথা | — | NOT RUN |
+
+[Exact dictionary implementation](https://github.com/Rofikali/language-platform/blob/0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6/public/transliteration.js). Assess spelling, variants and honest limited coverage; never feed reviewer evaluation labels back into the evaluation set or automatically import them into the dictionary.
+
+Review all six full [template texts and placeholders](https://github.com/Rofikali/language-platform/blob/0503e0f5fa643e5f56e8f88c42a7a89a852bb0b6/public/document-templates.js). Generic starting points only, no official forms or legal advice.
+
+| Template | Review focus | Result |
+|---|---|---|
+| as-letter — সাধাৰণ চিঠি | Address, subject, salutation, closing | NOT RUN |
+| as-notice — জাননী | Heading, details, designation | NOT RUN |
+| as-meeting — সভাৰ টোকা | Agenda, decisions, next actions | NOT RUN |
+| en-letter | Generic letter wording | NOT RUN |
+| en-notice | Generic notice wording | NOT RUN |
+| en-meeting | Generic meeting-note wording | NOT RUN |
+
+If a correction is needed, record it and use a reviewed PR; retest affected source. A fluent owner may provide owner-language feedback, but an independent reviewer is still required by existing acceptance policy. Neural and ASR evaluation is not required for the approved writing-only scope.
+
+## B. Physical and accessibility review
+Use [local acceptance protocol](local-acceptance-protocol.md) and D01–D12 in [historical task worksheet](static-acceptance-packet.md). Current tests use v25 root-only HTML precache. Actual Android, native IME, desktop browsers, document-reader rendering and assistive technology observations: NOT RUN. No emulation or CLI test may be recorded as physical or independent evidence. Keep synthetic text, no personal files. Record exact version, date, actual result, limitations, safe evidence reference.
+
+## C. Rights inventory
+Record owner declaration and independent reviewer determination separately. Current public asset inventory only; historic excluded research rights remain separate.
+
+| Asset | Bytes | Rights decision | Origin/notice evidence |
+|---|---:|---|---|
+| `_headers` | 445 | PENDING | — |
+| `app.js` | 19689 | PENDING | — |
+| `document-search.js` | 2066 | PENDING | — |
+| `document-templates.js` | 2043 | PENDING | — |
+| `documents.js` | 4621 | PENDING | — |
+| `docx-export.js` | 3548 | PENDING | — |
+| `icon.svg` | 335 | PENDING | — |
+| `index.html` | 10461 | PENDING | — |
+| `keyboard.js` | 1025 | PENDING | — |
+| `manifest.webmanifest` | 412 | PENDING | — |
+| `offline-policy.js` | 1352 | PENDING | — |
+| `offline.js` | 2197 | PENDING | — |
+| `shell-integrity.js` | 1486 | PENDING | — |
+| `static-assets.js` | 1129 | PENDING | — |
+| `style.css` | 4897 | PENDING | — |
+| `sw.js` | 1328 | PENDING | — |
+| `text.js` | 1955 | PENDING | — |
+| `transliteration.js` | 5787 | PENDING | — |
+
+Confirm actual ownership or permission, AI-assisted origin and any third-party code/content or notices, icon and dictionary/template provenance, rights to operate and serve the site, and chosen source-license policy (public repository is not itself an open-source license). Do not assume no third-party content simply because there are no application runtime packages. Review the separate pinned deployment toolchain and CI tools' applicable license/notice obligations. No source license is selected or granted by this packet.
+
+## D. Owner evidence intake — unresolved decisions
+Use a private channel for legal identity, contact details, account information and nonpublic evidence. Public repo should contain only approved public contact details and non-sensitive evidence summaries.
+
+| ID | Decision or evidence needed | State |
+|---|---|---|
+| O01 | Confirm actual ownership/authority for the writing-only project and disclose third-party material or uncertainty; choose source-license policy separately | PENDING |
+| O02 | Confirm operator identity and controlled support/privacy contact plus private security-report channel | PENDING |
+| O03 | Review the privacy and terms drafts, support retention/access/deletion, actual provider metadata/retention and applicable legal obligations with qualified reviewer | PENDING |
+| O04 | Arrange actual native Assamese, device and independent security review; record observations and exceptions | PENDING |
+| O05 | Confirm actual provider build image, Git integration controls, billing/quotas, TLS/headers and rollback/stop plan without public deployment | PENDING |
+| O06 | Accept independently verified final exact candidate and separately authorize publication by commit and tree digest | PENDING |
+
+Existing [privacy draft](privacy-draft.md), [terms/support draft](terms-support-draft.md), [scope register](scope-register.json), [Cloudflare Git runbook](../../operations/cloudflare-git.md). These drafts are not approved for publication; no private details or placeholder legal notices enter public assets. The actual first hosted endpoint requires a separate explicit authorization; if a hosted-only check cannot occur before publication, record that dependency and obtain an approved, nonpublic verification path or separate written gate sequencing decision. Do not silently waive a gate or deploy to obtain evidence.
+
+## E. Stop conditions
+All independent gates remain PENDING except approved scope. No deploy, production branch, tag, paid feature, credentialed tooling, or release authorization. Review-only manifest is not deployable. Re-check exact source and approved final configuration before any separate release decision.
