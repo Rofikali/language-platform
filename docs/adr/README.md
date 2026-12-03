@@ -196,3 +196,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0100 Execution batch and native Goals](0100-execution-batch-native-goals.md)
 
 - [0101 Execution history bounds and strict persisted evidence](0101-execution-history-bounds.md)
+
+- [0102 Read-only interrupted-execution inspection](0102-recovery-inspection.md)

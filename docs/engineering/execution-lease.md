@@ -10,3 +10,7 @@ Historical checkout replay: [PR #102](https://github.com/Rofikali/language-platf
 
 ## Execution batch (ADR-0100)
 See [execution batch](execution-batch.md). Lifecycle, bounded history and trusted synthetic subprocess tests plus plan-only native Goals; live ENG-04/05/06 requirements unchanged. No automatic dispatch. Both required CI jobs remain mandatory.
+
+
+## Operator recovery inspection (ADR-0102)
+ADR-0102: read-only operator recovery inspection reconciles active lease, exact persisted history, current trusted Git observation and advisory wall-clock expiry. All outcomes require reconciliation; no PID takeover, signal, mutation, release, auto-retry, dispatch or acceptance. ENG-04 live CLI remains outstanding; ENG-05 blocked, ENG-06 gated. See [recovery contract](recovery-inspection.md).

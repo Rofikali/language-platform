@@ -14,3 +14,7 @@ For ADR-0095 see docs/engineering/independent-handoff-2026-12-03.md. Reconcile s
 For explicit GitHub event intake read docs/engineering/github-event-intake.md; do not infer checkout proof or start AI execution from metadata.
 
 Group compatible implementation slices and continue eligible work rather than stopping at every PR. Read docs/engineering/execution-batch.md; use native Codex Goals where supported and explicitly started by owner. Never claim synthetic worker tests demonstrate actual AI execution.
+
+
+## Operator recovery inspection (ADR-0102)
+ADR-0102: read-only operator recovery inspection reconciles active lease, exact persisted history, current trusted Git observation and advisory wall-clock expiry. All outcomes require reconciliation; no PID takeover, signal, mutation, release, auto-retry, dispatch or acceptance. ENG-04 live CLI remains outstanding; ENG-05 blocked, ENG-06 gated. See [recovery contract](../../../docs/engineering/recovery-inspection.md).

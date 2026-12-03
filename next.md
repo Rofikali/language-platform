@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Operator recovery inspection (ADR-0102)
+PR #105 merged d242519882d8b78f83792d1a74d6c781eb6976bd; [CI 47123953499](https://github.com/Rofikali/language-platform/actions/runs/47123953499) candidate 356/356, base 354/354; same public tree. Main push 47124289873 observed pending at preparation. ADR-0102: read-only operator recovery inspection reconciles active lease, exact persisted history, current trusted Git observation and advisory wall-clock expiry. All outcomes require reconciliation; no PID takeover, signal, mutation, release, auto-retry, dispatch or acceptance. ENG-04 live CLI remains outstanding; ENG-05 blocked, ENG-06 gated.
+
 ## Execution history hardening (ADR-0101)
 PR #104 merged 89d5b5196640b6b5f0433ab620cb968f68f784e7; both [PR CI](https://github.com/Rofikali/language-platform/actions/runs/47122436359) jobs passed, [main CI](https://github.com/Rofikali/language-platform/actions/runs/47122666227) 354/354, public tree unchanged. ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change.
 
