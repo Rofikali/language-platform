@@ -38,12 +38,12 @@
     {
       "id": "source",
       "state": "PENDING",
-      "evidence": "Owner-led assessment (ADR-0087) requires final clean exact source, both PR checks and main CI, fresh staged manifest and separate read-back verification. v26 observed candidate and main 285/285 are review evidence only; final notices not accepted."
+      "evidence": "v27 bilingual draft candidate: exact new manifest and both CI checks required. Owner policy approval in principle is not final notice or exact source approval; v26 historical."
     },
     {
       "id": "language",
       "state": "PENDING",
-      "evidence": "Owner reports all completed tests satisfactory (ADR-0089); the earlier activity included review of Assamese characters, dictionary and templates. No corrections reported; tested revision and detailed coverage not supplied. Preserve positive owner evidence, no routine retest; final exact-scope acceptance pending."
+      "evidence": "Owner reports all completed tests satisfactory (ADR-0089); the earlier activity included review of Assamese characters, dictionary and templates. No corrections reported; tested revision and detailed coverage not supplied. Preserve positive owner evidence, no routine retest; final exact-scope acceptance pending. New AI-assisted Assamese notice translation requires competent owner equivalence review; earlier satisfactory tests not repeated."
     },
     {
       "id": "devices",
@@ -53,7 +53,7 @@
     {
       "id": "privacy",
       "state": "PENDING",
-      "evidence": "Owner-led review and inherited 12-calendar-month ordinary support retention selected; Gmail Trash separate. Connected Gmail identity matched. Notice review completed but owner explicitly says notice decision pending (ADR-0089). Provider generic processing disclosures researched; actual account data categories/access/retention/locations, operational rehearsal, applicable legal determination and final wording pending."
+      "evidence": "Owner approved Privacy, Terms and Support policies in principle including Assamese and English (ADR-0091); selected 12-calendar-month ordinary retention and separate Gmail Trash. Bilingual draft integrated; actual provider settings, legal applicability, support operations and final wording remain pending."
     },
     {
       "id": "rights",
@@ -73,12 +73,12 @@
     {
       "id": "support",
       "state": "PENDING",
-      "evidence": "Inherited operator/contact and retention policy selected, connected Gmail profile matches contact. Owner reviewed support wording, but decision explicitly pending. Ordinary correspondence target: 12 calendar months after last support interaction; monthly manual review and separate Gmail Trash lifecycle. Actual project-specific routing/rehearsal and restricted access pending."
+      "evidence": "Owner approved support policy in principle including bilingual notice; connected Gmail profile matches inherited contact. Ordinary correspondence target 12 calendar months after last interaction; monthly review, Gmail Trash separate. Actual project routing/rehearsal, restricted access and final operational wording pending."
     },
     {
       "id": "authorization",
       "state": "PENDING",
-      "evidence": "Owner approves owner-led assessment policy, not exact deployment. Separate final explicit owner approval of exact source/tree, scope, provider configuration and staged hosted verification required; draft-notice refusal and endpoint disabled until approved."
+      "evidence": "Owner approves bilingual notice policy in principle and continued release preparation, not exact public deployment. Final factual/legal/wording approval and exact source/tree/provider approval required."
     }
   ]
 }

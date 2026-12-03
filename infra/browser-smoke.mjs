@@ -217,6 +217,7 @@ try{
  // Native in-page disclosures remain accessible offline without navigating away from unsaved edits.
  assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor'),d=document.querySelector('#notice-privacy');e.value='LP_NOTICE_SYNTHETIC';e.dispatchEvent(new Event('input'));e.setSelectionRange(2,5);const url=location.href;d.querySelector('summary').click();const opened=d.open;d.querySelector('summary').click();return {opened,closed:!d.open,text:e.value,start:e.selectionStart,end:e.selectionEnd,samePage:location.href===url}})()"),{opened:true,closed:true,text:'LP_NOTICE_SYNTHETIC',start:2,end:5,samePage:true});
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0)})()");
+ assert.equal(await evaluate("(()=>['privacy','terms','support','operator'].every(id=>{const d=document.querySelector('#notice-'+id);return !!d?.querySelector('div[lang=as]')?.textContent.trim()&&!!d?.querySelector('div[lang=en]')?.textContent.trim()}))()"),true,'both language blocks available offline');
  console.log('Offline notice disclosure PASS: same page, editor text and selection retained.');
  assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
  // Offline document literal search and explicit replacement confirmation.

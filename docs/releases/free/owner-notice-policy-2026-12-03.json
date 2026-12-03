@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "project": "Rofikali/language-platform",
+  "statement": "I approve the proposed Privacy, Terms and Support policies in principle, including Assamese and English notices. Retain applicable legal obligations, resolve outstanding factual issues, finalize the notices and proceed toward Cloudflare Workers Free publication.",
+  "policyDecision": "APPROVED_IN_PRINCIPLE",
+  "languages": [
+    "as",
+    "en"
+  ],
+  "finalNoticeDecision": "PENDING",
+  "deploymentAuthorization": "NOT_AUTHORIZED",
+  "observedRepositoryCommit": "e29b751264fe09e3ef18db4383b6432ce35920bf"
+}
