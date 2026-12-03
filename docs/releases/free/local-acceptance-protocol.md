@@ -1,8 +1,11 @@
 # Writing-only release — local acceptance protocol
 
+## Current owner-led release governance (ADR-0087; 2026-12-03)
+The owner explicitly approved a proportionate owner-led release assessment for Language Platform Free, retaining applicable legal, privacy, copyright and security obligations and maximum-progress preparation for Cloudflare Workers Free. [Current owner-led policy and evidence worksheet](owner-led-release-assessment.md) supersedes prior blanket independent-review requirements, not historical observations or mandatory obligations. Owner or a competent delegated reviewer may assess actual manual and automated evidence; targeted independent/qualified advice is required for material unresolved risks, lack of competence or where legally required. Do not convert a governance decision, CI success, AI inspection or missing observation into a gate PASS. All ten gates, exact-source/tree external approval, disabled endpoint, draft-notice refusal, zero-paid-service boundary and both CI checks remain. Complete real native/device checks and support/provider evidence; unresolved material risks block publication. PR #89 merged 38cafd882ee10be9f00124734f041685760b3d67; both PR jobs passed, main CI 47105309399 job 144249436150 passed 285/285. v26 observed tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497 (18 assets, 71512 bytes); notice content still draft; v25 inventory is historical. No deployment or release authorization. No routine documentation PRs for activity.
+
 > **Current release review (v25):** use [the current acceptance packet](current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
 
-Status: NOT AUTHORIZED FOR PUBLICATION. Owner has approved scope, not release. This is a procedure for independent reviewer observations; no results pre-filled. Use synthetic fixtures only.
+Status: NOT AUTHORIZED FOR PUBLICATION. Owner has approved scope, not release. This is a procedure for actual observations by the competent owner or delegated reviewer; no results pre-filled. Use synthetic fixtures only.
 
 ## 1. Exact local source and review candidate
 
@@ -37,7 +40,7 @@ Complete the D01-D12 tasks in [static acceptance packet](static-acceptance-packe
 ০১২৩৪৫৬৭৮৯ / ৰ ৱ র / শিক্ষা / English 😀
 ```
 
-Confirm actual native keyboard composition, selection, undo/redo, Roman dictionary unknown words, custom dictionary import/export, templates, actual TXT/DOCX/PDF file open, screen reader labels and live status, 200% zoom, keyboard-only focus, portrait/landscape, offline opt-in and airplane mode where feasible. Export before closing or removing cache. No claim that the UI acknowledges a real filesystem write. Test actual fonts/IME and record exceptions. Native language reviewer must assess natural wording independently from technical code-point preservation.
+Confirm actual native keyboard composition, selection, undo/redo, Roman dictionary unknown words, custom dictionary import/export, templates, actual TXT/DOCX/PDF file open, screen reader labels and live status, 200% zoom, keyboard-only focus, portrait/landscape, offline opt-in and airplane mode where feasible. Export before closing or removing cache. No claim that the UI acknowledges a real filesystem write. Test actual fonts/IME and record exceptions. A fluent owner or competent language reviewer must assess natural wording separately from technical code-point preservation.
 
 ## 3. Evidence record (one per device/task)
 
@@ -48,7 +51,7 @@ Confirm actual native keyboard composition, selection, undo/redo, Roman dictiona
 - Actual result: PASS / FAIL / NOT RUN:
 - Non-sensitive evidence reference:
 - Limitations / remediation / retest:
-- Independent reviewer acceptance: PENDING until explicitly decided.
+- Owner-led reviewer acceptance: PENDING until explicitly decided.
 
 Do not include personal documents, IP addresses, device serials, private emails, passwords or recordings in public issues. Local reviewer can share a redacted summary. If permissions or physical access are unavailable, report the exact blocker; do not simulate approval.
 
@@ -58,4 +61,4 @@ Export any synthetic documents you want to keep, acknowledge only intentional di
 
 ## 5. Remaining owner decisions
 
-No new work on excluded research is needed for first release. Confirm rights/operator/support, independently reviewed privacy/terms, provider account and no paid features, actual hosting headers/retention and final exact candidate approval. No deployment or tag until gates pass. A private review environment decision is separate from publication.
+No new work on excluded research is needed for first release. Confirm rights/operator/support, accepted privacy/terms with targeted qualified advice where required, provider account and no paid features, actual hosting headers/retention and final exact candidate approval. No deployment or tag until gates pass. A private review environment decision is separate from publication.

@@ -1,4 +1,7 @@
-# Remaining acceptance handoff — writing-only Free v25
+# Remaining acceptance handoff — writing-only Free v26
+
+## Current owner-led release governance (ADR-0087; 2026-12-03)
+The owner explicitly approved a proportionate owner-led release assessment for Language Platform Free, retaining applicable legal, privacy, copyright and security obligations and maximum-progress preparation for Cloudflare Workers Free. [Current owner-led policy and evidence worksheet](owner-led-release-assessment.md) supersedes prior blanket independent-review requirements, not historical observations or mandatory obligations. Owner or a competent delegated reviewer may assess actual manual and automated evidence; targeted independent/qualified advice is required for material unresolved risks, lack of competence or where legally required. Do not convert a governance decision, CI success, AI inspection or missing observation into a gate PASS. All ten gates, exact-source/tree external approval, disabled endpoint, draft-notice refusal, zero-paid-service boundary and both CI checks remain. Complete real native/device checks and support/provider evidence; unresolved material risks block publication. PR #89 merged 38cafd882ee10be9f00124734f041685760b3d67; both PR jobs passed, main CI 47105309399 job 144249436150 passed 285/285. v26 observed tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497 (18 assets, 71512 bytes); notice content still draft; v25 inventory is historical. No deployment or release authorization. No routine documentation PRs for activity.
 
 ## Rendered public-notice review (ADR-0085)
 PR #87 merged `78cbe6eab76996b1a6e6d9d2d440165124bf1355`; PR CI 47102779106 both checks passed, main CI 47103209133 job 144242052968 passed 281/281 with unchanged public tree `31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555`. Candidate adds a browser-readable, script-free privacy/terms/support review page outside public/ with shared inherited operator/contact, 12-month retention, explicit limitations and draft status. Open locally only; no actual mailbox or legal/hosting acceptance, no public assets or release authorization. Use the [notice review page](notice-review.html) and [review procedure](notice-review.md); after approval integrate final notices into the public shell via separate tested change, update cache/inventory and re-freeze. Both CI checks required.
@@ -11,21 +14,22 @@ Status: NOT AUTHORIZED / NOT DEPLOYED. This handoff supersedes stale action list
 PR #84 merged b2dc24ee3a90e61eb6d0001db9b141f753192394; PR CI 47050808974 jobs 144061966812/144061966358 passed, main CI 47050951215 job 144062443981 passed 276/276. Owner source-license policy recorded; supplementary conventional notice scan found no additional files across 11 packages and no reported bound truncation. Exact public tree remains 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
 
 ## Already supplied, do not ask again
+- Owner-led assessment governance approved 2026-12-03 (ADR-0087); no blanket outside-review requirement or waiver of obligations.
 - Writing/dictionary/export/offline scope, excluded speech and audio research.
 - Direct GitHub-to-Cloudflare Workers Free preference; owner reports Free active, no paid subscriptions, Worker name available.
 - Ownership/provenance declaration and source-license policy (retain project-owned rights, no general open-source license, respect third-party terms).
 
-## Required owner and independent reviewer inputs
+## Required owner-led assessment inputs
 | Input | What is required | State |
 |---|---|---|
-| Operator | Inherited individual operator and existing IMGENGINE contact; verify actual control and final notice | POLICY SELECTED; VERIFICATION PENDING |
+| Operator | Inherited individual operator and existing IMGENGINE contact; connected account identity matched; final notice approval remains | CONTACT MATCHED; NOTICE PENDING |
 | Support/privacy | Inherited Gmail contact; dedicated Language Platform label and synthetic incoming/outgoing rehearsal | POLICY SELECTED; VERIFICATION PENDING |
 | Security | Private vulnerability-reporting channel, restricted access, triage and response process; confirm availability before use | PENDING |
 | Data handling | 12-month target, monthly manual review and exceptions selected; provider logging/retention/transfer, rehearsal and qualified review outstanding | POLICY SELECTED; REVIEW PENDING |
-| Native Assamese | Independent reviewer checks current palette, 16 dictionary entries, six templates and UI; actual corrections or limitations | NOT RUN |
+| Native Assamese | Fluent owner or competent reviewer checks palette, 16 dictionary entries, six templates and UI; actual corrections or limitations | NOT RUN |
 | Physical device | D01–D12 on real desktop/Android where available, native IME, reader, keyboard and screen reader; actual observed results | NOT RUN |
-| Rights | Independent exact public inventory, upstream tooling notice evidence and applicable obligations; owner's policy does not override third-party terms | PENDING |
-| Security and hosting | Independent review, approved Git/build controls, actual account and billing recheck, TLS/headers and rollback plan; hosted-only tests require separately approved sequencing | PENDING |
+| Rights | Owner-led exact inventory and tooling notice assessment; targeted rights advice for material unresolved issues; no override of third-party terms | PENDING |
+| Security and hosting | Owner-led source/security assessment with targeted expert escalation, approved Git/build controls, actual account and billing recheck, TLS/headers and rollback plan; hosted-only tests require separately approved sequencing | PENDING |
 | Source freeze | Exact reviewed commit and manifest, clean source, both PR checks and main CI; repeat after public asset or relevant policy changes | PENDING |
 | Final approval | Explicit owner authorization for exact source and tree, provider configuration and staged first-publication plan | NOT AUTHORIZED |
 
@@ -36,7 +40,7 @@ Reuse existing IMGENGINE operator/contact and 12-month ordinary support correspo
 Use [current exact asset and native-language packet](current-acceptance-v25.md), [local device protocol](local-acceptance-protocol.md), [privacy draft](privacy-draft.md), [terms/support draft](terms-support-draft.md), [rights register](../../licensing/register.md), [Cloudflare Git runbook](../../operations/cloudflare-git.md). Record real observations, reviewer role/date, exact source/tree and limitations. Do not convert automated test success into an independent PASS. Public preview is not private access control. Do not use a public port or first-import wizard to obtain hosted evidence without explicit approval.
 
 ## Stop condition
-The current engineering path has automated evidence, not independent acceptance. When no concrete defect or unblocked acceptance work remains, report the remaining required inputs rather than generating documentation-only PRs for activity. The actual register remains authoritative; no approval, deployment, production branch, tag, account or paid service from generic continuation.
+The current engineering path has automated evidence, not completed owner-led acceptance. When no concrete defect or unblocked acceptance work remains, report the remaining required inputs rather than generating documentation-only PRs for activity. The actual register remains authoritative; no approval, deployment, production branch, tag, account or paid service from generic continuation.
 
 
 ## Pinned upstream notice evidence (ADR-0083)

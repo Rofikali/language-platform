@@ -38,47 +38,47 @@
     {
       "id": "source",
       "state": "PENDING",
-      "evidence": "Final exact freeze and both CI checks with staged manifest and independent verification."
+      "evidence": "Owner-led assessment (ADR-0087) requires final clean exact source, both PR checks and main CI, fresh staged manifest and separate read-back verification. v26 observed candidate and main 285/285 are review evidence only; final notices not accepted."
     },
     {
       "id": "language",
       "state": "PENDING",
-      "evidence": "Native review of palette, existing dictionary and Assamese UI/templates for included features."
+      "evidence": "Actual fluent owner or competent reviewer assesses palette, 16 built-in Roman mappings, six templates and UI, documents corrections and limitations. No manual observations yet; specialist escalation if competence or material uncertainty remains."
     },
     {
       "id": "devices",
       "state": "PENDING",
-      "evidence": "Physical Android/desktop IME, keyboard and assistive technology; real exports and offline acceptance."
+      "evidence": "Actual owner or delegated reviewer records physical desktop/Android where available, IME, keyboard, assistive technology, real exports and offline D01–D12. Missing coverage remains NOT RUN; resolve material gaps or narrow claims with evidence, never emulate a PASS."
     },
     {
       "id": "privacy",
       "state": "PENDING",
-      "evidence": "Owner-directed IMGENGINE Free reuse: 12 calendar months after last support interaction, monthly review and exceptions; Gmail Trash separate. Actual provider metadata/retention, support rehearsal, approved notices and qualified legal review pending."
+      "evidence": "Owner-led review: inherited 12-calendar-month support retention, monthly review and exceptions; account identity matched. Actual provider metadata/retention, support rehearsal, final notices and applicable legal duties remain to be resolved; targeted qualified advice where required or materially uncertain. Gmail Trash separate from ordinary correspondence retention."
     },
     {
       "id": "rights",
       "state": "PENDING",
-      "evidence": "Owner declaration and source-license decision received 2026-12-03: ownership/control, AI-assisted development, no knowing unauthorized copying; retain project-owned source rights, no general open-source license, respect third-party licenses. See owner-provenance-2026-12-03.json and owner-source-license-2026-12-03.json. Independent exact-asset rights, applicable notices and redistribution review pending. Continued preparation only; no deployment authorization."
+      "evidence": "Owner provenance and source-license decisions recorded; retain project-owned rights and respect third-party terms. Owner-led exact 18-asset and deployment-toolchain rights/notice assessment; escalate material unresolved provenance, license/redistribution issues or required specialist advice. No clearance inferred."
     },
     {
       "id": "security",
       "state": "PENDING",
-      "evidence": "Independent review of exact source, CSP, permissions, cache/update, local data and hosted behavior."
+      "evidence": "Owner-led source-bound review of threat model, CSP, permissions, cache/update, data and actual local runtime; CI evidence supports but does not itself accept the gate. Escalate material unresolved security risk or lack of competence; hosted checks staged after separately authorized exposure."
     },
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Owner confirmed on 2026-12-03: Workers Free active, no paid subscriptions enabled, no existing Worker named language-platform. Owner-reported only; Git-connected Workers Builds configuration, final billing recheck, provider routing/headers, disabled previews, rollback and exact-source approval guard remain unverified. No deployment authorization."
+      "evidence": "Workers Free owner-reported active, no paid subscriptions or named Worker. Git-connected Workers Builds, final billing and provider logging/TLS/rollback review required. Stage hosted-only checks after exact-source owner authorization and before stable release; no claim of predeployment hosted PASS."
     },
     {
       "id": "support",
       "state": "PENDING",
-      "evidence": "Owner-directed IMGENGINE Free policy reuse: individual operator, existing source-published Gmail contact, monthly manual review, 12 calendar months from last interaction and private security intake selected. Project-specific control, routing/rehearsal and final notice acceptance pending; operator-policy-adoption.md."
+      "evidence": "Inherited operator/contact and retention policy selected; connected Gmail account matches contact (read-only). Actual project-specific label/routing/rehearsal, restricted private intake and final notice acceptance remain pending. Owner-led operation evidence required. Ordinary correspondence target: 12 calendar months after the last support interaction; monthly manual review."
     },
     {
       "id": "authorization",
       "state": "PENDING",
-      "evidence": "Separate owner approval of exact source and manifest, scope and hosting path."
+      "evidence": "Owner approves owner-led assessment policy, not exact deployment. Separate final explicit owner approval of exact source/tree, scope, provider configuration and staged hosted verification required; draft-notice refusal and endpoint disabled until approved."
     }
   ]
 }
