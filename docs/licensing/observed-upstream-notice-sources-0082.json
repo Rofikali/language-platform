@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "sourceCommit": "e96fb511563ff8df1db4691d177ad88c3f6d9c48",
+  "ciRun": 47051754472,
+  "ciJob": 144065165547,
+  "lockSha256": "aa7dfce4a17e7fe3bc00914b1488b2a5be814913b34b66b6ea63d5df45044383",
+  "authorization": "REVIEW_ONLY",
+  "registryLeads": [
+    {
+      "package": "@cloudflare/kv-asset-handler@0.5.1",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "integrity": "sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==",
+      "repository": "https://github.com/cloudflare/workers-sdk.git",
+      "repositoryDirectory": "packages/kv-asset-handler",
+      "gitHead": null
+    },
+    {
+      "package": "@cloudflare/unenv-preset@2.16.2",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "integrity": "sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==",
+      "repository": "https://github.com/cloudflare/workers-sdk.git",
+      "repositoryDirectory": "packages/unenv-preset",
+      "gitHead": null
+    },
+    {
+      "package": "@cloudflare/workerd-linux-64@1.20261127.1",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "Apache-2.0",
+      "integrity": "sha512-/7c3pJfyn9tg38nXEzLqdZPTwWolhlVOVyBv85FoWSmMPC23eQsFunRQAgsWi1Os/h1a6n3505MAChgqYrpq7w==",
+      "repository": "https://github.com/cloudflare/workerd.git",
+      "repositoryDirectory": null,
+      "gitHead": "9eeb52b0c7f86c7020508db45072ad6e8dd7320d"
+    },
+    {
+      "package": "@cloudflare/workers-utils@0.59.0",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "integrity": "sha512-3H7Dp21Vok2KUI1NceDvHTgz0VtoP4o5z9miFLTVvVWyFQtINHTkXNWEouTOeNv9H+p/DmPOWpbxBY1PnwPE1Q==",
+      "repository": "https://github.com/cloudflare/workers-sdk.git",
+      "repositoryDirectory": "packages/workers-utils",
+      "gitHead": null
+    },
+    {
+      "package": "@esbuild/linux-x64@0.28.2",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT",
+      "integrity": "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==",
+      "repository": "https://github.com/evanw/esbuild.git",
+      "repositoryDirectory": null,
+      "gitHead": "609683d892977362a0f99026cb74b96263d728a9"
+    },
+    {
+      "package": "@img/sharp-libvips-linux-x64@1.3.4",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "LGPL-3.0-or-later",
+      "integrity": "sha512-GJ//SSXbnwSDes02umB3nDJLFcQzw8a18V8fyhqr6tV515tOEMdImjjxj1AoafMRz56F3PHgftnj1QEKSU1zkw==",
+      "repository": "https://github.com/lovell/sharp-libvips.git",
+      "repositoryDirectory": "npm/linux-x64",
+      "gitHead": "ebb95f8add54eee8bed840e3fb587e4cbec857d7"
+    },
+    {
+      "package": "miniflare@5.20261127.1-beta",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT",
+      "integrity": "sha512-QEmP4WEmcKYtfL0ymm1zW443zwDLFGi32wAex7H9HHpFJ5sNhzQO/IoXJaum8vwQnduogmMf+2+6s8bK49Hzmw==",
+      "repository": "https://github.com/cloudflare/workers-sdk.git",
+      "repositoryDirectory": "packages/miniflare",
+      "gitHead": null
+    },
+    {
+      "package": "tr46@0.0.3",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT",
+      "integrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
+      "repository": "https://github.com/Sebmaster/tr46.js.git",
+      "repositoryDirectory": null,
+      "gitHead": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28"
+    },
+    {
+      "package": "undici-types@5.26.5",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT",
+      "integrity": "sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==",
+      "repository": "https://github.com/nodejs/undici.git",
+      "repositoryDirectory": null,
+      "gitHead": "9197790ae0d015b40b75fd0c5cdb7420704b5272"
+    },
+    {
+      "package": "workerd@1.20261127.1",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "Apache-2.0",
+      "integrity": "sha512-0iiH4PRpbGnXCh9MWYczOWciw6d0ddFZ1W/I/W8qCRS2oZSNv6swptZ/n1U5pJRyrYaO9Eh6oo3Kc7+iPix4hg==",
+      "repository": "https://github.com/cloudflare/workerd.git",
+      "repositoryDirectory": null,
+      "gitHead": "9eeb52b0c7f86c7020508db45072ad6e8dd7320d"
+    },
+    {
+      "package": "wrangler@4.169.1",
+      "state": "METADATA_MATCH",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "integrity": "sha512-V2XvOUONI3I8jJsH0t6euX9Y0EwnyjAJHdhvaxrA3COcg57kOQTdQcFa0rnzRbKtHlcwtUiJuXrA8Ow4c3odug==",
+      "repository": "https://github.com/cloudflare/workers-sdk.git",
+      "repositoryDirectory": "packages/wrangler",
+      "gitHead": null
+    }
+  ],
+  "sourceObservations": [
+    {
+      "package": "@cloudflare/kv-asset-handler@0.5.1",
+      "repository": "cloudflare/workers-sdk",
+      "commit": "b5929df1feb943d438f7ac75c9b91f9c1c98ea67",
+      "sourceBasis": "wrangler@4.169.1 tag resolved to exact commit; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "packages/kv-asset-handler/package.json",
+          "blob": "410478fa87972074ac013d94129663fec840402e",
+          "role": "matching source manifest"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "blob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+          "role": "upstream Apache-2.0 text"
+        }
+      ],
+      "limitation": "Registry gitHead unavailable; matching release tag manifest and repository root license texts are not tarball reproducibility or complete bundled notice proof."
+    },
+    {
+      "package": "@cloudflare/unenv-preset@2.16.2",
+      "repository": "cloudflare/workers-sdk",
+      "commit": "b5929df1feb943d438f7ac75c9b91f9c1c98ea67",
+      "sourceBasis": "wrangler@4.169.1 tag resolved to exact commit; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "packages/unenv-preset/package.json",
+          "blob": "a56f9e6e5d846769fad3321d6828662481e95723",
+          "role": "matching source manifest"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "blob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+          "role": "upstream Apache-2.0 text"
+        }
+      ],
+      "limitation": "Registry gitHead unavailable; matching release tag manifest and repository root license texts are not tarball reproducibility or complete bundled notice proof."
+    },
+    {
+      "package": "@cloudflare/workers-utils@0.59.0",
+      "repository": "cloudflare/workers-sdk",
+      "commit": "b5929df1feb943d438f7ac75c9b91f9c1c98ea67",
+      "sourceBasis": "wrangler@4.169.1 tag resolved to exact commit; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "packages/workers-utils/package.json",
+          "blob": "7dc6bc1555b52fd06344f72638cd6145392d0ef2",
+          "role": "matching source manifest"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "blob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+          "role": "upstream Apache-2.0 text"
+        }
+      ],
+      "limitation": "Registry gitHead unavailable; matching release tag manifest and repository root license texts are not tarball reproducibility or complete bundled notice proof."
+    },
+    {
+      "package": "miniflare@5.20261127.1-beta",
+      "repository": "cloudflare/workers-sdk",
+      "commit": "b5929df1feb943d438f7ac75c9b91f9c1c98ea67",
+      "sourceBasis": "wrangler@4.169.1 tag resolved to exact commit; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "packages/miniflare/package.json",
+          "blob": "fb8dedad11ddd24ba4341457581e6607dc04bd7e",
+          "role": "matching source manifest"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "blob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+          "role": "upstream Apache-2.0 text"
+        }
+      ],
+      "limitation": "Registry gitHead unavailable; matching release tag manifest and repository root license texts are not tarball reproducibility or complete bundled notice proof."
+    },
+    {
+      "package": "wrangler@4.169.1",
+      "repository": "cloudflare/workers-sdk",
+      "commit": "b5929df1feb943d438f7ac75c9b91f9c1c98ea67",
+      "sourceBasis": "wrangler@4.169.1 tag resolved to exact commit; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "packages/wrangler/package.json",
+          "blob": "318e65b626d39a76993aab02cf6499c509c9fb80",
+          "role": "matching source manifest"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "blob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+          "role": "upstream Apache-2.0 text"
+        }
+      ],
+      "limitation": "Registry gitHead unavailable; matching release tag manifest and repository root license texts are not tarball reproducibility or complete bundled notice proof."
+    },
+    {
+      "package": "@cloudflare/workerd-linux-64@1.20261127.1",
+      "repository": "cloudflare/workerd",
+      "commit": "9eeb52b0c7f86c7020508db45072ad6e8dd7320d",
+      "sourceBasis": "registry-reported gitHead",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "role": "upstream Apache-2.0 text"
+        },
+        {
+          "path": "npm/workerd-linux-64/package.json",
+          "blob": "9a188c5827bf054ad394f68284d77f8a2b7d89b3",
+          "role": "source manifest with different version 1.20220926.0"
+        }
+      ],
+      "limitation": "Exact published version not matched by source manifest; build-time version substitution not verified. Root NOTICE retrieval returned 404. Binary bundled notices remain unverified."
+    },
+    {
+      "package": "workerd@1.20261127.1",
+      "repository": "cloudflare/workerd",
+      "commit": "9eeb52b0c7f86c7020508db45072ad6e8dd7320d",
+      "sourceBasis": "registry-reported gitHead",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "role": "upstream Apache-2.0 text"
+        },
+        {
+          "path": "npm/workerd/package.json",
+          "blob": "de01663616aa4090130a11165bb41d9b6b54368a",
+          "role": "source manifest with different version 1.20220926.0"
+        }
+      ],
+      "limitation": "Exact published version not matched by source manifest; build-time version substitution not verified. Root NOTICE retrieval returned 404. Binary bundled notices remain unverified."
+    },
+    {
+      "package": "@esbuild/linux-x64@0.28.2",
+      "repository": "evanw/esbuild",
+      "commit": "609683d892977362a0f99026cb74b96263d728a9",
+      "sourceBasis": "registry-reported gitHead; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "blob": "2027e8dcf3787f5aac9fcd835e2b80cb75a39211",
+          "role": "upstream MIT text"
+        },
+        {
+          "path": "npm/@esbuild/linux-x64/package.json",
+          "blob": "0822e6ea729a778077d7a9f4a845c65331759d99",
+          "role": "matching source manifest"
+        }
+      ],
+      "limitation": "Binary distribution and complete bundled notice obligations not independently reviewed."
+    },
+    {
+      "package": "@img/sharp-libvips-linux-x64@1.3.4",
+      "repository": "lovell/sharp-libvips",
+      "commit": "ebb95f8add54eee8bed840e3fb587e4cbec857d7",
+      "sourceBasis": "registry-reported gitHead; matching manifest name/version/license",
+      "files": [
+        {
+          "path": "npm/linux-x64/package.json",
+          "blob": "ed7d03cc89377e05e1d804b612dcbc7a1cb05f03",
+          "role": "matching LGPL-3.0-or-later package manifest"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+          "role": "Apache-2.0 packaging scripts only"
+        },
+        {
+          "path": "README.md",
+          "blob": "6676201c9a8b14ddea13daa765fd64772a2a3b20",
+          "role": "distinguishes scripts and shared library licenses"
+        },
+        {
+          "path": "THIRD-PARTY-NOTICES.md",
+          "blob": "e6e343ff638ba6d444e1b5b2d66098bf0e9df098",
+          "role": "upstream shared-library notice inventory"
+        }
+      ],
+      "limitation": "Apache license of scripts does not relicense shared libraries. Review exact binary contents, applicable LGPL/GPL, other bundled terms, source availability and obligations before conveying tooling."
+    },
+    {
+      "package": "tr46@0.0.3",
+      "repository": "jsdom/tr46",
+      "commit": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28",
+      "sourceBasis": "registry gitHead; source manifest retrieved at alternate repository with registry original repository URL and matching name/version/license",
+      "files": [
+        {
+          "path": "package.json",
+          "blob": "b6826da1f7817f97ad6d307d698ad2004807c40a",
+          "role": "matching MIT source manifest"
+        }
+      ],
+      "limitation": "Registry repository path unreadable in connector; alternate exact source LICENSE and LICENSE.md returned 404. MIT text and Unicode data/table provenance still unresolved; no claim that notices do not exist."
+    },
+    {
+      "package": "undici-types@5.26.5",
+      "repository": "nodejs/undici",
+      "commit": "9197790ae0d015b40b75fd0c5cdb7420704b5272",
+      "sourceBasis": "registry-reported gitHead",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "e7323bb52ec35279e2df7d728a6dd5a10b99afd8",
+          "role": "upstream MIT text"
+        }
+      ],
+      "limitation": "types/package.json returned 404; exact package generation/version linkage and bundled notices remain unverified."
+    }
+  ],
+  "independentRightsReview": "PENDING"
+}
