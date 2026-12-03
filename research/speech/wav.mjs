@@ -1,1 +1,1 @@
-export * from '../../public/audio-wav.js';
+export * from '../audio-speech/audio-wav.js';

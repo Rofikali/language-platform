@@ -10,3 +10,5 @@ Removing the reachable audio/speech feature surface avoids shipping unverified r
 
 ## Acceptance and rollback
 Both PR jobs, exact base suite, writing Chromium online/offline, public path 404 for excluded files, static inventory and research unit tests must pass. Previous research UI/DOM tests are retained on the immutable v23 reference; they are not current product tests. Existing synthetic update lifecycle does not by itself prove actual v23-to-v24 physical migration; validate transition with old clients and explicit save/discard, cleanup of old cache and fresh writing-only scope. Do not silently force activation or erase unrelated cache. Rollback must remain within owner-approved writing-only scope, use a strictly increasing shell version, and be retested. No claim of physical/native, legal, hosting, or release approval.
+
+ADR-0068 candidate first CI run 47036192071 exposed two indirect research re-exports still pointing at public/audio-wav.js and public/audio-energy.js. Corrected both adapters to research/audio-speech/ without changing preserved module bytes or dropping tests. Final rerun required.
