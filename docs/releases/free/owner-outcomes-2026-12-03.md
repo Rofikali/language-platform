@@ -1,5 +1,8 @@
 # Owner outcome addendum and focused notice review — 2026-12-03
 
+## Consolidated notice proposal v2 (ADR-0090; 2026-12-03)
+[One review copy](notice-review-v2.html) incorporates the selected operator/retention policy, truthful Cloudflare metadata and international processing, Gmail Trash, user requests and free-use rights without internal placeholders in the proposed notice sections. Separate internal verification section retains unresolved provider/support/legal/rights/security facts. English retained as existing draft language, not a final language decision. Notice decision explicitly PENDING; no public byte or authorization change. PR #92 merged cf788f63b541cf9f30bc58295ed3e1576e30930e after both exact-head jobs passed, 289/289 tests, same v26 public digest. Existing notice-review.html remains historical source of current public draft; v2 is separate until accepted. Do not request repeat completed tests or generate further notice variants absent a concrete correction or decision. Both CI checks required.
+
 Status: OWNER-REPORTED SATISFACTORY COMPLETED TESTS / NOTICE DECISION PENDING / NOT AUTHORIZED.
 
 > My completed acceptance test outcomes: All completed tests were satisfactory. Notice decision: pending. Additional observations: Not supplied. Record this evidence and proceed toward publication without assuming missing facts.

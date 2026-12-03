@@ -172,3 +172,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0088 Owner acceptance observations and remaining evidence](0088-owner-acceptance-observations.md)
 
 - [0089 Owner-reported satisfactory outcomes and notice decision](0089-owner-outcomes.md)
+
+- [0090 Consolidated notice proposal v2](0090-notice-proposal-v2.md)
