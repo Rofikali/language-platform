@@ -68,7 +68,7 @@
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Owner prefers GitHub-connected Cloudflare hosting, no manual static upload. Proposed Workers Builds static-only Free configuration; verify actual account/billing, provider route/headers, disabled preview builds and exact-source approval guard before any deployment."
+      "evidence": "Owner confirmed on 2026-12-03: Workers Free active, no paid subscriptions enabled, no existing Worker named language-platform. Owner-reported only; Git-connected Workers Builds configuration, final billing recheck, provider routing/headers, disabled previews, rollback and exact-source approval guard remain unverified. No deployment authorization."
     },
     {
       "id": "support",

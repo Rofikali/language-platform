@@ -39,6 +39,8 @@ jobs:
         run: pnpm test:offline:update
       - name: WASM research measurements (no performance gate)
         run: pnpm bench:wasm
+      - name: Review-only deployment lock intake
+        run: node infra/cloudflare-lock-intake.mjs
       - name: Credentials-free Cloudflare CLI dry run and blocked preflight
         run: node infra/cloudflare-review-check.mjs
       - name: Build review-only static candidate
