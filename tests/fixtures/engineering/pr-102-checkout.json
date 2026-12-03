@@ -1,0 +1,90 @@
+{
+  "source": "Historical authenticated connector observation of public CI; minimal assertion excerpts, no signed URL, credentials or live CLI claim.",
+  "observation": {
+    "repository": "Rofikali/language-platform",
+    "key": "47120102354:1",
+    "prNumber": 102,
+    "runId": 47120102354,
+    "attempt": 1,
+    "head": "6172416a8dba4e23420a56c66d72711729c4c000",
+    "base": "68f0515cf475d94d978f3b90887b78a604a10da0",
+    "candidate": "063b4294b60ff5b359356312f8a3c3f55ce32d97",
+    "runConclusion": "success",
+    "jobs": {
+      "static-checks": {
+        "id": 144301511696,
+        "conclusion": "success"
+      },
+      "verify-merged-source": {
+        "id": 144301510975,
+        "conclusion": "success"
+      }
+    }
+  },
+  "proof": {
+    "candidateWorkflowBlob": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d",
+    "baseWorkflowBlob": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d",
+    "jobs": [
+      {
+        "metadata": {
+          "name": "static-checks",
+          "id": 144301511696,
+          "run_id": 47120102354,
+          "run_attempt": 1,
+          "head_sha": "6172416a8dba4e23420a56c66d72711729c4c000",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:51:21Z",
+              "completed_at": "2026-12-03T13:51:25Z"
+            },
+            {
+              "name": "Assert event source revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:51:25Z",
+              "completed_at": "2026-12-03T13:51:26Z"
+            }
+          ]
+        },
+        "log": "2026-12-03T13:51:25.4627948Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\n2026-12-03T13:51:25.4628510Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\u001b[0m\n2026-12-03T13:51:26.0688682Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:51:26.0689182Z env:\n2026-12-03T13:51:26.0689531Z   EXPECTED_SHA: 063b4294b60ff5b359356312f8a3c3f55ce32d97\n2026-12-03T13:51:26.0689813Z ##[endgroup]\n2026-12-03T13:51:26.0787117Z 063b4294b60ff5b359356312f8a3c3f55ce32d97"
+      },
+      {
+        "metadata": {
+          "name": "verify-merged-source",
+          "id": 144301510975,
+          "run_id": 47120102354,
+          "run_attempt": 1,
+          "head_sha": "6172416a8dba4e23420a56c66d72711729c4c000",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:51:19Z",
+              "completed_at": "2026-12-03T13:51:20Z"
+            },
+            {
+              "name": "Assert exact PR base source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:51:20Z",
+              "completed_at": "2026-12-03T13:51:20Z"
+            }
+          ]
+        },
+        "log": "2026-12-03T13:51:20.8716000Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\n2026-12-03T13:51:20.8717686Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\u001b[0m\n2026-12-03T13:51:20.8755862Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:51:20.8756437Z env:\n2026-12-03T13:51:20.8757004Z   EXPECTED_SHA: 68f0515cf475d94d978f3b90887b78a604a10da0\n2026-12-03T13:51:20.8757730Z ##[endgroup]\n2026-12-03T13:51:20.8847895Z 68f0515cf475d94d978f3b90887b78a604a10da0"
+      }
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # Engineering operating contract
 
+## Historical replay and execution lease (ADR-0099)
+Read [lease contract](docs/engineering/execution-lease.md). Historical connector evidence is not live CLI acceptance. ENG-04 remains ready, ENG-05 blocked. The preparatory exclusive lease does not launch an agent, reclaim expired locks, or authorize execution; preserve all CI, release and financial restrictions.
+
+
 ## Integrated event processing (ADR-0098)
 Read [integrated observation](docs/engineering/integrated-event-processing.md). Explicit local dry-run or optional private reservation only; no new credentials, dispatch, spend, schedule or release. Live owner-environment verification remains required before ENG-04 acceptance.
 

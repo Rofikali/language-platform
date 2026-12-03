@@ -190,3 +190,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0097 Checkout proof and local event reservation](0097-checkout-evidence-journal.md)
 
 - [0098 Integrated event processing](0098-integrated-event-processing.md)
+
+- [0099 Historical checkout replay and execution lease](0099-historical-evidence-execution-lease.md)

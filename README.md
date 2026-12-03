@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Engineering execution lease
+[Historical replay and preparatory lease](docs/engineering/execution-lease.md) add exact observed assertion replay and bounded local coordination; no automatic agent execution.
+
+
 ## Integrated engineering observation
 [Integrated event processing](docs/engineering/integrated-event-processing.md) connects bounded log and workflow acquisition, exact checkout evidence and optional journal reservation; advisory only.
 
