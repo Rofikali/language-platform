@@ -203,3 +203,6 @@ The owner confirms Workers Free is active, no paid subscriptions enabled, and no
 
 
 Toolchain intake CI 47043579405 job 144037703646 generated 134-dependency graph but reported one high advisory in Miniflare's ws@8.21.0: GHSA-37g9-w4hg-h9qr / CVE-2026-140009 (https://github.com/advisories/GHSA-37g9-w4hg-h9qr; patched 8.23.0). No public runtime exposure claimed. Refuse that lock; constrain miniflare>ws to exact 8.23.0 in isolated toolchain, generate fresh lock and repeat registry audit. Temporarily omit candidate unpinned dry run during patched lock intake; restore frozen dry run before merging. No advisory suppression, deployment or production authorization.
+
+
+Patched lock intake CI 47043824461 candidate job 144038515554 resolved 134 dependencies, registry audit status 0, no known vulnerabilities (info/low/moderate/high/critical all zero). Adopt its exact pnpm-generated lock with miniflare>ws 8.23.0. Temporary lock-generation script and job step removed before merge. Actual frozen install with scripts disabled, repeat audit and actual Wrangler CLI dry run in isolated HOME required in final CI. Only the deployment toolchain has dependencies; public assets and root runtime package remain unchanged. Audit is point-in-time known advisory evidence, not proof of absence of defects; provenance and rights review remain open. No deployment.
