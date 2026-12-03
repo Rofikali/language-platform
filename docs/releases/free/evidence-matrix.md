@@ -9,7 +9,7 @@ Status: NOT RELEASED. No paid edition. Review-only candidate is not deployable.
 | Security/privacy | worker lifecycle, network inspection, CSP, no user uploads/cache, vulnerability review | partial synthetic evidence only |
 | Supply chain | exact pins, generated lock, dependency audit, notices/SBOM where applicable | no application runtime dependencies; external research runtime pinned/audited on owner evidence; independent release review and notices pending |
 | Public trust | approved privacy/terms/support, operator and contact, retention/legal applicability | pending; do not import IMGENGINE private identity or legal conclusions |
-| Hosting/finance | Cloudflare Free account/quota, no paid resources, TLS/DNS/headers, analytics decision, rollback | Official static-hosting size limits checked; PR #61 review candidate fits size bounds. Account, provider selection, deployment and billing verification NOT RUN. |
+| Hosting/finance | Cloudflare Free account/quota, no paid resources, TLS/DNS/headers, analytics decision, rollback | Official static-hosting size limits checked; PR #62 review candidate fits size bounds. Account, provider selection, deployment and billing verification NOT RUN. |
 | Authorization | separate exact frozen candidate owner go/no-go | pending |
 No tag, deployment, ad integration or paid service from general go ahead. Record date/revision, evidence reference, reviewer, result and limitation. Re-evaluate on any asset or policy change. See release runbook.
 
