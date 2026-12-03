@@ -45,3 +45,7 @@ See [lease contract](execution-lease.md). Actual connector assertion excerpts re
 
 ## Execution batch (ADR-0100)
 See [execution batch](execution-batch.md). Lifecycle, bounded history and trusted synthetic subprocess tests plus plan-only native Goals; live ENG-04/05/06 requirements unchanged. No automatic dispatch. Both required CI jobs remain mandatory.
+
+
+## Execution history hardening (ADR-0101)
+ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change. Directory ceiling includes unrelated records; stop and reconcile with owner before any retention action. CI exercises synthetic local directory/records only. Re-fetch main, active PR and exact CI on every resume.

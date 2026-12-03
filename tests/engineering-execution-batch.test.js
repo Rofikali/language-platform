@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,chmod,rm,writeFile,readFile} from 'node:fs/promises';
+import {mkdtemp,chmod,rm,writeFile,readFile,symlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createExecutionState as init,transitionExecution as step,replayExecution} from '../infra/engineering/execution-state.mjs';
@@ -27,3 +27,17 @@ test('supervisor bounds timeout and output with confirmed worker stop',async()=>
 test('supervisor cancellation and invalid path fail closed',async()=>inDir(async d=>{const c=new AbortController();const p=supervise(command(d,'setInterval(()=>{},1000)',{signal:c.signal}));c.abort();const out=await p;assert.equal(out.outcome,'cancelled');assert.equal(out.workerStopped,true);await assert.rejects(()=>supervise({...command(d,''),executable:'node'}));}));
 test('integrated synthetic lifecycle reserves, journals, supervises and releases only after worker stop',async()=>inDir(async d=>{const l=await acquireExecutionLease(d,{registry,observation,checkpoint,maxSeconds:30});assert.equal(l.action,'reserved');await append(d,l.record,limits,start);const out=await supervise(command(d,'console.log("synthetic")'));assert.equal(out.workerStopped,true);assert.equal(out.outcome,'success');await append(d,l.record,limits,{type:'worker-stopped',...out});await append(d,l.record,limits,{type:'verify',main,candidate,checksPassed:true});await append(d,l.record,limits,{type:'checkpoint'});assert.equal((await load(d,l.record,limits)).state.phase,'checkpointed');assert.equal((await l.finish()).action,'released');}));
 test('native goal handoff uses eligible task and no execution authority',()=>{const g=buildGoalHandoff(registry,observation,checkpoint);assert.equal(g.action,'owner-starts-codex-goal');assert.ok(g.goal.startsWith('/goal Complete the authorized ENG-05'));assert.equal(buildGoalHandoff(registry,{...observation,openIntegrationPRs:1}).action,'reconcile');});
+
+// Bound directory traversal as well as selected lease records; no cleanup of operator evidence.
+test('history refuses symlink, malformed UTF-8, unknown record fields and extra policy keys',async()=>inDir(async d=>{
+ const p=join(d,'execution-'+lease.leaseId+'-01.json');
+ await append(d,lease,limits,start);const original=await readFile(p);
+ const parsed=JSON.parse(original);
+ for(const body of [JSON.stringify({...parsed,unexpected:true}),JSON.stringify({...parsed,limits:{...limits,unexpected:true}}),Buffer.concat([original.subarray(0,-2),Buffer.from([0xff]),Buffer.from('}')])]){await writeFile(p,body);await assert.rejects(()=>load(d,lease,limits));}
+ await rm(p);const target=join(d,'target');await writeFile(target,original,{mode:0o600});await symlink(target,p);await assert.rejects(()=>load(d,lease,limits));assert.deepEqual(await readFile(target),original);
+}));
+test('history directory cap refuses unrelated entries without deleting evidence',async()=>inDir(async d=>{
+ for(let i=0;i<4097;i+=64)await Promise.all(Array.from({length:Math.min(64,4097-i)},(_,j)=>writeFile(join(d,'unrelated-'+(i+j)),'',{mode:0o600})));
+ await assert.rejects(()=>load(d,lease,limits),/history-directory-limit/);
+ assert.equal(await readFile(join(d,'unrelated-4096'),'utf8'),'');
+}));

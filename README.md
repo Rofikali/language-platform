@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Execution history hardening (ADR-0101)
+ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change.
+
 ## Bounded engineering execution
 [Execution batch and native Goals](docs/engineering/execution-batch.md) adds deterministic state, durable history, bounded synthetic-worker verification and a plan-only handoff; no automatic model execution.
 
