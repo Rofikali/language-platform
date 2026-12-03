@@ -58,7 +58,7 @@
     {
       "id": "rights",
       "state": "PENDING",
-      "evidence": "Owner declaration received 2026-12-03: owns/controls Language Platform, AI-assisted development, no knowing copying of third-party proprietary code, dictionaries, fonts, models or other unauthorized public material. Continued preparation only. Source-license choice, independent rights/notice and redistribution review of exact assets and applicable deployment/CI tooling pending; no deployment or license grant."
+      "evidence": "Owner declaration and source-license decision received 2026-12-03: ownership/control, AI-assisted development, no knowing unauthorized copying; retain project-owned source rights, no general open-source license, respect third-party licenses. See owner-provenance-2026-12-03.json and owner-source-license-2026-12-03.json. Independent exact-asset rights, applicable notices and redistribution review pending. Continued preparation only; no deployment authorization."
     },
     {
       "id": "security",

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "evidenceType": "OWNER_SOURCE_LICENSE_DECISION",
+  "project": "Rofikali/language-platform",
+  "observedSourceCommit": "b79c75ce55c8020f4aad2b075f410bda9c83d7e2",
+  "observedPublicTreeSha256": "31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555",
+  "statement": "I approve the proposed source-license policy. Retain my source-code rights, respect third-party licenses, document this decision and continue release preparation without deploying.",
+  "sourceLicenseDecision": "RETAIN_PROJECT_OWNED_RIGHTS_NO_GENERAL_OPEN_SOURCE_LICENSE",
+  "websiteUseIntent": "FREE_TO_USE",
+  "independentRightsReview": "PENDING",
+  "deploymentAuthorization": "NOT_AUTHORIZED"
+}
