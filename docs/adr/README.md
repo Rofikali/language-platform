@@ -154,3 +154,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0079 Guarded Cloudflare build preparation](0079-cloudflare-build-prepare.md)
 
 - [0080 Release guard filesystem boundaries](0080-release-guard-filesystem.md)
+
+- [0081 Owner source-license policy and supplementary notice review](0081-source-license-policy.md)

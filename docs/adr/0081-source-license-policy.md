@@ -1,0 +1,11 @@
+# ADR-0081 — Owner source-license policy and supplementary notice review
+
+Status: candidate; no release authorization.
+
+
+## Owner source-license decision and supplementary notice review (ADR-0081; 2026-12-03)
+PR #83 merged b79c75ce55c8020f4aad2b075f410bda9c83d7e2; PR CI 47049913310 jobs 144058945045/144058944616 passed, main CI 47050033645 job 144059357967 passed 273/273. Actual Git guard fixture tests passed; current build refused before toolchain work. Public tree unchanged: 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
+Owner explicitly approves retaining rights in project-owned source, no general open-source license now, respecting applicable third-party licenses and continued preparation of a free-to-use website without deploying. See root SOURCE-LICENSE.md and docs/releases/free/owner-source-license-2026-12-03.json. The earlier ownership declaration remains unchanged as historical evidence. No grant of rights the owner does not hold, no restriction overriding third-party terms or applicable platform terms, no copyright/authorship certification. Independent rights/redistribution review remains PENDING, including exact public assets and applicable deployment/CI tooling. Do not request the same source-license decision again unless circumstances change.
+Previous frozen Linux toolchain inventory found 77 unique installed packages, all with declared metadata, 11 without conventional root notice files. Extend review-only inventory with bounded supplementary notice search for these 11 packages (nested conventional license/notice filenames and dedicated license directories, no symlink following, no node_modules descent, finite depth/entry/file/byte bounds). Report missing or truncated evidence explicitly, hash files rather than reproduce license text; no automatic clearance. Build tool packages remain outside public/, no dependency version, release register approval, endpoint or account change. No deployment.
+
+Use a separate source-policy document outside public assets rather than choosing a standard license or changing dependency metadata. The owner decision is not a determination of all ownership or third-party obligations. Bounded supplementary inspection extends, not replaces, historical root notice inventory. Both CI jobs required.

@@ -1,6 +1,6 @@
 # ADR-0080 — Release guard filesystem boundaries
 
-Status: candidate; no release authorization.
+Status: merged and CI verified; no release authorization.
 
 
 ## Release guard filesystem boundaries (ADR-0080)
@@ -8,3 +8,5 @@ PR #82 merged 9cb7dcc948d697de994a8c8b78e0f53b0768cc8a; PR CI 47048316008 jobs 1
 Candidate verifies checkout root, regular ancestor directories and committed regular control-file modes/bytes, rejects local dotenv/provider vars/package-manager override files at root and deployment-toolchain directory, and requires a pristine deployment-only directory before package installation (no preexisting node_modules or ignored files). Never delete preexisting local content to make guard pass. Real temporary Git fixture tests exercise matching synthetic approval, mismatched approval, ignored public payload, assume-unchanged control byte mutation, symlinked asset/control ancestors, ignored local environment and stale dependency tree. These are synthetic trusted-runner filesystem tests, not defense against a hostile administrator/concurrent writer, external provider override or compromised CI tool. No real approval, package install or deploy in fixture. Existing actual blocked build and credentials-free frozen runtime tests retained. No public asset, dependency, release register or configuration changes. No deployment.
 
 The actual production guard operates on the trusted source checkout. A Git clean status alone is insufficient because ignored files and index flags can hide local content. Require a fresh toolchain directory and refuse rather than remove unknown files; independently compare committed control bytes, check ancestor directories and reject local override configuration. Fixture uses a temporary synthetic Git commit and matching synthetic external identifiers only; does not call install or deploy. Both existing CI jobs required.
+
+PR #83 merged b79c75ce55c8020f4aad2b075f410bda9c83d7e2; PR CI 47049913310 jobs 144058945045/144058944616 passed, main CI 47050033645 job 144059357967 passed 273/273. Actual Git guard fixture tests passed; current build refused before toolchain work. Public tree unchanged: 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.

@@ -59,6 +59,8 @@ try{
  const inventory=await inventoryInstalledToolchain(tool);
  for(const row of inventory.packages)console.log('LP_TOOL_LICENSE '+JSON.stringify(row));
  console.log('Deployment toolchain license inventory (review only): '+JSON.stringify(inventory.summary));
+ for(const row of inventory.supplementary)console.log('LP_TOOL_SUPPLEMENTARY_NOTICE '+JSON.stringify(row));
+ console.log('Supplementary notice review (not clearance): '+JSON.stringify({packages:inventory.supplementary.length,withFindings:inventory.supplementary.filter(x=>x.findings.length>0).length,withoutFindings:inventory.supplementary.filter(x=>!x.findings.length).map(x=>x.package),truncated:inventory.supplementary.filter(x=>x.truncated).map(x=>x.package)}));
  const result=run(join(tool,'node_modules','.bin','wrangler'),['deploy','--dry-run','--config','wrangler.jsonc','--outdir','out'],root,120000);
  console.log(result.stdout);if(result.stderr)console.log(result.stderr);assert.equal(result.status,0,'Wrangler dry run failed');
  await verifyLocalCloudflare({root,wrangler:join(tool,'node_modules','.bin','wrangler'),env});
