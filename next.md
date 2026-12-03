@@ -1,5 +1,7 @@
 # Roadmap and next decision
 
+PR #101 same-PR recovery: the base-job synthetic log started at fractional second .814 but subsequent lines were .489 within the same second, violating the newly required monotonic timestamps. Use the observed earlier assertion start fractions and assert valid evidence before testing filesystem refusal. Preserve all fail-closed guards; no production validation or test bypass.
+
 ENG-04 review follow-up: require successful pinned checkout step 2, bounded well-formed step metadata and finite nondecreasing assertion-log timestamps; malformed or missing observations reconcile. No live execution claim; ENG-04 remains ready and ENG-05 blocked.
 
 ## Current engineering checkpoint (ADR-0097)

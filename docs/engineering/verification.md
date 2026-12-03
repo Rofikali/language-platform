@@ -44,3 +44,5 @@ Existing pnpm test runs synthetic metadata/transport fixtures and context route 
 
 ## Checkout evidence and event reservation (ADR-0097)
 Existing pnpm test exercises synthetic pinned workflow/step/log binding, stale and duplicate refusal, concurrent exclusive reservation, interrupted record refusal and private directory constraints. No live authenticated adapter or agent execution claimed; both CI gates remain mandatory.
+
+PR #101 same-PR recovery: the base-job synthetic log started at fractional second .814 but subsequent lines were .489 within the same second, violating the newly required monotonic timestamps. Use the observed earlier assertion start fractions and assert valid evidence before testing filesystem refusal. Preserve all fail-closed guards; no production validation or test bypass.
