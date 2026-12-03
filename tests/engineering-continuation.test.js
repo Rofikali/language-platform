@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateContinuation as evaluate} from '../infra/engineering/continuation.mjs';
+const task = {id:'ENG-001',authorized:true,dependenciesAccepted:true,blocked:false};
+const live = {head:'a'.repeat(40),base:'b'.repeat(40),candidate:'c'.repeat(40)};
+const jobs = {'static-checks':'success','verify-merged-source':'success'};
+const ci = {event:'ci.completed',task,live,evidence:{...live,jobs}};
+test('eligible manual task recommends implementation',()=>assert.equal(evaluate({event:'manual.resume',task}).action,'implement'));
+test('unknown event and invalid input fail closed',()=>{assert.equal(evaluate(null).action,'reconcile');assert.equal(evaluate({event:'comment.created',task}).action,'reconcile');});
+test('missing authorization, dependencies or clear blocker refuses task',()=>{for(const t of [{...task,authorized:false},{...task,dependenciesAccepted:false},{...task,blocked:true},{...task,blocked:undefined}])assert.equal(evaluate({...ci,task:t}).action,'hold');});
+test('every revision must match fresh observation',()=>{for(const key of Object.keys(live))assert.equal(evaluate({...ci,evidence:{...ci.evidence,[key]:'d'.repeat(40)}}).action,'reconcile');assert.equal(evaluate({...ci,live:{...live,head:'a'}}).action,'reconcile');});
+test('missing, skipped or pending required check cannot progress',()=>{for(const j of [{}, {'static-checks':'success','verify-merged-source':'skipped'}, {...jobs,'static-checks':'pending'}])assert.equal(evaluate({...ci,evidence:{...live,jobs:j}}).action,'wait');});
+test('required failure requests repair not merge',()=>{for(const state of ['failure','cancelled','timed_out'])assert.equal(evaluate({...ci,evidence:{...live,jobs:{...jobs,'static-checks':state}}}).action,'repair');});
+test('both exact checks merely recommend review',()=>assert.deepEqual(evaluate(ci),{action:'review',reason:'both-checks-successful-not-merge-authority'}));
+test('merged and quota events require reconciliation or checkpoint',()=>{assert.equal(evaluate({event:'pr.merged'}).action,'reconcile');assert.equal(evaluate({event:'quota.exhausted'}).action,'checkpoint');});

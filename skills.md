@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Autonomous engineering continuation
+Reusable [continuation skill](.agents/skills/engineering-continuation/SKILL.md), [methodology](docs/engineering/autonomous-methodology.md) and [specification](SPEC.md). The deterministic advisory evaluator is exercised by existing Node tests; do not claim a working background dispatcher or bypass CI.
+
+
 ## Bilingual notice policy approved in principle (ADR-0091; 2026-12-03)
 Owner expressly approved Privacy, Terms and Support policies in principle, including Assamese and English. [Decision and remaining facts](docs/releases/free/owner-notice-policy-2026-12-03.md) records the exact statement. PR #93 merged e29b751264fe09e3ef18db4383b6432ce35920bf, main CI 47110123421 passed. v27 candidate integrates consolidated English wording and AI-assisted Assamese equivalent in native same-page disclosures; no new public files or dependencies, no navigation away from unsaved text, draft marker and deployment refusal retained. Preserve v1/v2 and prior satisfactory owner tests as historical evidence. Repeat affected notice/asset/cache/CI checks only. Final native equivalence, operational provider/support facts, legal/rights/security disposition and exact source/manifest approval pending. No gate approved by policy alone; no deployment or account/mailbox change. Both CI checks required.
 
