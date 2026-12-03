@@ -1,0 +1,43 @@
+# Current Free release policy — owner-led assessment
+
+Status: OWNER-APPROVED GOVERNANCE / RELEASE NOT AUTHORIZED. 2026-12-03.
+
+## Owner decision (verbatim)
+
+> I approve the proposed owner-led release assessment. Update the release governance, retain applicable legal, privacy, copyright and security obligations, and proceed toward Cloudflare Workers Free publication with maximum progress.
+
+The approval replaces the blanket requirement for independent reviewers of every release gate for this bounded writing-only static Free product. It does not assert that the owner has performed any particular test, grant legal clearance, waive a mandatory obligation, approve the draft notices, authorize account or mailbox mutation, or authorize an exact public deployment. Owner-led assessment means the owner takes responsibility for acceptance, using competent delegated reviewers as needed. AI/code review and CI provide supporting engineering evidence, not a substitute for actual manual observations or professional judgments. Request specialist review only where material uncertainty, competence, an applicable obligation or a serious residual risk warrants it; unresolved material risks remain blocking. Preserve independent review where actually required. This policy supersedes conflicting older generic review-role wording, not historical records or release gates.
+
+## Scope and observed candidate
+
+- Approved writing, dictionary, document exports and optional offline shell; no audio/speech/microphone/WAV, neural models, accounts, ads, paid services or application analytics.
+- [Merged PR #89](https://github.com/Rofikali/language-platform/pull/89), exact main `38cafd882ee10be9f00124734f041685760b3d67`.
+- [PR CI](https://github.com/Rofikali/language-platform/actions/runs/47104740082) both jobs passed; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47105309399/job/144249436150) 285/285, zero test failures.
+- [Observed exact manifest](observed-candidate-0086.json): 18 files, 71512 bytes; SHA-256 tree `dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497`; REVIEW_ONLY_NOT_DEPLOYABLE. v25 evidence historical. The current same-page notices are marked draft; actual guard refuses unauthorized build. No approval inferred from the merge of PR #89.
+- Actual local Cloudflare 17 canonical GETs, 71,067 response bytes match source, security headers/MIME and denied routes. Chromium online/offline writing, exports, persistence checks, v23→v26 migration, same-page notice text/selection preservation. Frozen 134-dependency audit zero known advisories at that time. PDF extraction on local Cloudflare not run (pdftotext unavailable); no physical device, native language or hosted certification. Gmail connected account matched selected address; no label, synthetic mail or deletion performed.
+
+## Minimum acceptance, no blanket outside-review requirement
+
+| Gate | Owner-led required evidence | Current status |
+|---|---|---|
+| scope | Approved written-only inclusion/exclusions | APPROVED |
+| source | Final notice/public bytes, clean exact source, both PR checks and main CI, independently re-read manifest (a separate verification process, not a mandatory outside person) | PENDING; v26 candidate observed |
+| language | Fluent owner's actual review of palette, 16 Roman entries, six templates and Assamese labels, corrections or documented limitations | NOT RUN |
+| devices | Physical representative browser/OS/IME, keyboard, accessibility, actual TXT/DOCX/PDF outputs and offline checks per D01–D12; record unavailable combinations as NOT RUN, resolve material gaps or restrict supported claims explicitly | NOT RUN |
+| privacy | Accepted final notice wording, verified actual data flows including Gmail and provider metadata/access/retention/location, applicable legal determination and exceptions | PENDING |
+| rights | Exact public inventory provenance, applicable copyright/third-party notice and toolchain obligations; unresolved upstream version/notice evidence disposition | PENDING |
+| security | Owner-led exact-source threat-model and test assessment, credentials/MFA, failure/withdrawal, private reports, remediation of material findings | PENDING |
+| hosting | Dated Free billing/account and Git connection configuration evidence, previews disabled, provider privacy controls, documented first-publication withdrawal plan | PENDING |
+| support | Actual separate label and synthetic intake/reply/retention rehearsal, contact availability and restricted access, no raw private evidence | PENDING; contact match observed |
+| authorization | Explicit approval of final exact commit/tree, provider configuration and staged first-publication/withdrawal plan | NOT AUTHORIZED |
+
+For each gate record reviewer role/competence, UTC date, actual exact source/tree or account observation, evidence reference, pass/fail/not run, residual limitations, decision and next review trigger. No fabricated PASS or blanket risk waiver. Do not require a third-party committee for ordinary technical checks. A materially incomplete check remains pending; narrower support claims require a documented reviewed change, not silently skipping a gate.
+
+## Smallest remaining owner work
+
+1. Review the [current notice text](notice-review.html) and verify the [manual language/device checks](local-acceptance-protocol.md) using synthetic text on a real device. Report actual results or unavailable tasks. Owner may perform both checks; no paid reviewer mandated for routine work.
+2. Verify project-specific Gmail support routing and retention rehearsal under [adopted procedure](operator-policy-adoption.md); read-only mailbox identity match already recorded. Do not repeat inherited policy/ownership decisions.
+3. Verify actual Cloudflare Free billing, account permissions, intended Worker, analytics/logging and retention/location controls; assess legal/privacy/security/rights obligations, including the material unresolved CERT-In applicability/records and upstream tooling notice questions, with targeted qualified advice where needed. Do not assume provider internal logging from operator settings. Do not publish if applicable duties are unresolved or infeasible.
+4. Approve final notice language, wording and effective-date convention; integrate final non-draft wording and regenerate shell integrity/cache generation as needed. Complete remaining assessments against final bytes. Then approve exact freeze and provider configuration, explicitly authorize controlled first-publication sequence. Review actual hosted TLS, headers, bytes, privacy, exports/offline and cost immediately after authorized first exposure; withdraw if material failure. Hosted-only evidence must not be invented before deployment. Stable tag only after live acceptance. No paid services or unapproved public preview.
+
+The release guard retains all ten gates, external exact commit and tree inputs, production/free restriction, disabled preview and unapproved endpoint, draft refusal, frozen toolchain audit and clean checkout. The register remains NOT_AUTHORIZED. No new runtime dependencies, no public assets changed by this policy PR. Reassess if product, data flow, provider, law or costs change.

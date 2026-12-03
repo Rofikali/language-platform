@@ -166,3 +166,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0085 Rendered public-notice review](0085-rendered-notice-review.md)
 
 - [0086 Publication candidate notice integration](0086-notice-integration.md)
+
+- [0087 Proportionate owner-led Free release assessment](0087-owner-led-release-assessment.md)
