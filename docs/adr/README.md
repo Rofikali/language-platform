@@ -160,3 +160,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0082 Exact upstream package metadata and acceptance handoff](0082-upstream-notice-evidence.md)
 
 - [0083 Pinned upstream notice evidence](0083-pinned-upstream-notices.md)
+
+- [0084 IMGENGINE Free operator policy adoption](0084-operator-policy-adoption.md)

@@ -1,5 +1,8 @@
 # Draft privacy notice — NOT APPROVED FOR PUBLICATION
 
+## Owner-directed reuse (ADR-0084; 2026-12-03)
+The [operator policy adoption](operator-policy-adoption.md) supersedes generic contact/retention proposals: individual operator, existing source-published IMGENGINE Gmail contact, 12 calendar months after last support interaction, monthly manual review and private security intake. 30 days concerns Trash, not ordinary retention. Policy selected; project-specific control/rehearsal, legal and independent review and final notice approval remain pending. No deployment.
+
 Scope: owner-approved writing-only Free static prototype, not the separate private model research. Draft as of 2026-12-02. The operator, contact, hosting configuration and effective date must be confirmed before publication. The following wording is a proposal to review against the actual release, not a claim of legal compliance.
 
 ## Proposed user-facing notice
@@ -14,11 +17,11 @@ Language Platform is a browser-based Assamese-first writing tool. You do not nee
 
 **Hosting.** Loading application files involves requests to the hosting provider, which may process IP addresses, request times, browser/network information and other ordinary request metadata. The prototype has no application analytics or advertising integration. Actual hosting, security logs, retention, recipients and applicable notices remain to be confirmed. We do not promise that the provider collects nothing.
 
-**Support and rights.** A verified operator and support/privacy contact will be supplied before publication. Do not send real private documents, recordings, credentials or personal identifiers in public bug reports. Requests about personal data will be handled using the approved contact and applicable law.
+**Support and rights.** Draft operator: Rofik Ali, independent operator of Language Platform; shared support/privacy/private security contact selected from IMGENGINE Free source notices (see operator policy adoption). Google Gmail handles your email address, correspondence and attachments. Proposed ordinary retention is 12 calendar months after the last support interaction, with monthly manual review, earlier deletion where appropriate and documented holds. Gmail Trash normally retains deleted messages for up to 30 additional days; Google controls backup deletion. Actual project-specific verification is pending. Do not send real private documents, recordings, credentials or personal identifiers in public bug reports. Requests about personal data will be handled using the approved contact and applicable law.
 
 ## Owner and reviewer fields — unresolved
 
-- Legal operator and business/contact details: PENDING; do not reuse another project's identity without confirmation.
+- Operator and contact selected by owner-directed reuse; mailbox control and final notice approval PENDING.
 - Effective date, publication languages and approved version: PENDING.
 - Actual hosting provider/account, ordinary request logs, access, retention, transfers and deletion capability: PENDING.
 - Support intake categories, permissions, retention, deletion and response process: PENDING.

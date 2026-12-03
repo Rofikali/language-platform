@@ -1,8 +1,11 @@
 # Draft terms and support — NOT APPROVED FOR PUBLICATION
 
+## Owner-directed reuse (ADR-0084; 2026-12-03)
+The [operator policy adoption](operator-policy-adoption.md) supersedes generic contact/retention proposals: individual operator, existing source-published IMGENGINE Gmail contact, 12 calendar months after last support interaction, monthly manual review and private security intake. 30 days concerns Trash, not ordinary retention. Policy selected; project-specific control/rehearsal, legal and independent review and final notice approval remain pending. No deployment.
+
 > **Current release review (v25):** use [the current acceptance packet](current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
 
-Proposed for the Free static prototype only. No effective date, verified operator identity or approved contact yet. Independent review and explicit owner approval required.
+Proposed for the Free static prototype only. Individual operator and existing IMGENGINE source-published contact selected; verification, effective date and final notice approval pending. Independent review and explicit owner approval required.
 
 ## Proposed terms
 
@@ -17,7 +20,7 @@ Save your work explicitly. Availability, compatibility and linguistic accuracy a
 - Publish an owner-approved privacy/support channel and a private security-report channel only after verifying control. Public issues are suitable for reproducible non-sensitive bugs, not private content or vulnerability details.
 - Request the minimum needed: feature, browser/OS version, reproduction steps and synthetic sample. Do not request full documents, recordings, screenshots containing personal information, passwords or access tokens.
 - For security reports restrict access, acknowledge, assess affected revision and scope, contain, fix, regression test and coordinate disclosure. Do not promise a response SLA or legal notification deadline until approved.
-- Document retention/deletion and access arrangements for any actual support messages; do not assume the absence of an application database means absence of personal data.
+- Use 12-calendar-month ordinary support retention from last interaction, monthly manual review, project-specific label, earlier deletion review and documented exceptions; actual operation and legal review pending. No application database does not mean no personal data.
 - Confirm operator contact, rights register, privacy notice, approved scope, accessibility and hosting evidence before release.
 
 **Draft update for editor history and unsaved-work warning:** Recent document versions and selections may remain in bounded tab-memory undo history, including after Clear. No automatic persistence or guarantee of secure erasure. Export and confirm your copy yourself. Acknowledge saved copy or accepted discard only when appropriate; the browser may not show a leave warning, particularly on mobile or forced exit. No recovery guarantee. Verify exact final scope before publishing.

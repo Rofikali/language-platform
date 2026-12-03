@@ -1,5 +1,8 @@
 # Remaining acceptance handoff — writing-only Free v25
 
+## Owner-directed reuse (ADR-0084; 2026-12-03)
+The [operator policy adoption](operator-policy-adoption.md) supersedes generic contact/retention proposals: individual operator, existing source-published IMGENGINE Gmail contact, 12 calendar months after last support interaction, monthly manual review and private security intake. 30 days concerns Trash, not ordinary retention. Policy selected; project-specific control/rehearsal, legal and independent review and final notice approval remain pending. No deployment.
+
 Status: NOT AUTHORIZED / NOT DEPLOYED. This handoff supersedes stale action lists, not historical evidence or the gate register.
 
 PR #84 merged b2dc24ee3a90e61eb6d0001db9b141f753192394; PR CI 47050808974 jobs 144061966812/144061966358 passed, main CI 47050951215 job 144062443981 passed 276/276. Owner source-license policy recorded; supplementary conventional notice scan found no additional files across 11 packages and no reported bound truncation. Exact public tree remains 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
@@ -12,10 +15,10 @@ PR #84 merged b2dc24ee3a90e61eb6d0001db9b141f753192394; PR CI 47050808974 jobs 1
 ## Required owner and independent reviewer inputs
 | Input | What is required | State |
 |---|---|---|
-| Operator | Legal operator identity and capacity (individual/business); confirm only intended public identity and contact | PENDING |
-| Support/privacy | Controlled mailbox or other approved private intake; prove control using a synthetic message, record redacted evidence; never publicize a private inbox without consent | PENDING |
+| Operator | Inherited individual operator and existing IMGENGINE contact; verify actual control and final notice | POLICY SELECTED; VERIFICATION PENDING |
+| Support/privacy | Inherited Gmail contact; dedicated Language Platform label and synthetic incoming/outgoing rehearsal | POLICY SELECTED; VERIFICATION PENDING |
 | Security | Private vulnerability-reporting channel, restricted access, triage and response process; confirm availability before use | PENDING |
-| Data handling | Decide support access, retention/deletion and exceptions, provider logging/retention/transfer settings; qualified privacy and applicable legal review | PENDING |
+| Data handling | 12-month target, monthly manual review and exceptions selected; provider logging/retention/transfer, rehearsal and qualified review outstanding | POLICY SELECTED; REVIEW PENDING |
 | Native Assamese | Independent reviewer checks current palette, 16 dictionary entries, six templates and UI; actual corrections or limitations | NOT RUN |
 | Physical device | D01–D12 on real desktop/Android where available, native IME, reader, keyboard and screen reader; actual observed results | NOT RUN |
 | Rights | Independent exact public inventory, upstream tooling notice evidence and applicable obligations; owner's policy does not override third-party terms | PENDING |
@@ -23,8 +26,8 @@ PR #84 merged b2dc24ee3a90e61eb6d0001db9b141f753192394; PR CI 47050808974 jobs 1
 | Source freeze | Exact reviewed commit and manifest, clean source, both PR checks and main CI; repeat after public asset or relevant policy changes | PENDING |
 | Final approval | Explicit owner authorization for exact source and tree, provider configuration and staged first-publication plan | NOT AUTHORIZED |
 
-## Proposed low-overhead support model (not approved)
-One owner-controlled mailbox for support/privacy/security intake may be sufficient initially if private reporting, access and triage are workable. Use GitHub issues only for non-sensitive synthetic bug reproductions if issues are enabled. Verify a private vulnerability reporting route or mailbox separately. No paid mailbox, helpdesk, analytics or automated collection required. Do not assume repository settings, mailbox ownership, retention or provider terms. Do not create accounts or change settings merely to satisfy this draft. Owner chooses contact and retention; qualified reviewer checks obligations. Keep evidence private; only approved public contact and redacted acceptance summaries enter repository.
+## Selected low-overhead support model (not approved for publication)
+Reuse existing IMGENGINE operator/contact and 12-month ordinary support correspondence target, separate Language Platform label, monthly manual review, verified earlier deletion requests and documented holds. No paid mailbox, helpdesk, analytics or automated collection. See operator policy adoption. No mailbox change or evidence transfer.
 
 ## Reviewer execution
 Use [current exact asset and native-language packet](current-acceptance-v25.md), [local device protocol](local-acceptance-protocol.md), [privacy draft](privacy-draft.md), [terms/support draft](terms-support-draft.md), [rights register](../../licensing/register.md), [Cloudflare Git runbook](../../operations/cloudflare-git.md). Record real observations, reviewer role/date, exact source/tree and limitations. Do not convert automated test success into an independent PASS. Public preview is not private access control. Do not use a public port or first-import wizard to obtain hosted evidence without explicit approval.
