@@ -140,3 +140,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0072 Credentials-free Wrangler configuration review](0072-wrangler-dry-run.md)
 
 - [0073 Owner account confirmation and deployment toolchain](0073-cloudflare-account-toolchain.md)
+
+- [0074 Actual local Cloudflare asset-runtime review](0074-cloudflare-local-runtime.md)

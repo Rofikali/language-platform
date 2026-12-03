@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {assertStaticConfiguration,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
 import {PUBLIC_FILES} from '../public/static-assets.js';
+import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
 const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
 const {commit,tree}=await verifyCheckout();
@@ -50,6 +51,7 @@ try{
  const installed=JSON.parse(await readFile(join(tool,'node_modules','wrangler','package.json'),'utf8'));assert.equal(installed.version,version);
  const result=run(join(tool,'node_modules','.bin','wrangler'),['deploy','--dry-run','--config','wrangler.jsonc','--outdir','out'],root,120000);
  console.log(result.stdout);if(result.stderr)console.log(result.stderr);assert.equal(result.status,0,'Wrangler dry run failed');
+ await verifyLocalCloudflare({root,wrangler:join(tool,'node_modules','.bin','wrangler'),env});
  assert.deepEqual(await readFile(join(tool,'pnpm-lock.yaml')),locked,'Frozen lock changed');
  console.log('Frozen Wrangler '+version+' dry run PASS: SHA-256 '+createHash('sha256').update(locked).digest('hex')+'; isolated HOME, no live deployment.');
 }finally{await rm(root,{recursive:true,force:true,maxRetries:3,retryDelay:100});}

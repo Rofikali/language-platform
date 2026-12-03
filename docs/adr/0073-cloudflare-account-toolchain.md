@@ -1,6 +1,6 @@
 # ADR-0073 — Owner account confirmation and deployment toolchain
 
-Status: lock intake candidate; no deployment authorization.
+Status: merged and CI verified; no deployment authorization.
 
 
 ## Owner account confirmation and deployment toolchain intake (ADR-0073; 2026-12-03)
@@ -13,3 +13,5 @@ Toolchain intake CI 47043579405 job 144037703646 generated 134-dependency graph 
 
 
 Patched lock intake CI 47043824461 candidate job 144038515554 resolved 134 dependencies, registry audit status 0, no known vulnerabilities (info/low/moderate/high/critical all zero). Adopt its exact pnpm-generated lock with miniflare>ws 8.23.0. Temporary lock-generation script and job step removed before merge. Actual frozen install with scripts disabled, repeat audit and actual Wrangler CLI dry run in isolated HOME required in final CI. Only the deployment toolchain has dependencies; public assets and root runtime package remain unchanged. Audit is point-in-time known advisory evidence, not proof of absence of defects; provenance and rights review remain open. No deployment.
+
+PR #76 merged 53d54bcf3c89826296047d53482f13d60ccdbca8; PR CI 47044064817 jobs 144039343057/144039343471 and main CI 47044201058 job 144039810221 passed. 258/258 tests; frozen 134-dependency toolchain registry audit zero known advisories; Wrangler 4.169.1 dry run passed with isolated HOME; lock SHA-256 aa7dfce4a17e7fe3bc00914b1488b2a5be814913b34b66b6ea63d5df45044383. Owner confirms Free, no paid subscription, name available; no provider mutation.
