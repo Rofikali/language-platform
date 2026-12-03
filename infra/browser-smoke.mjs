@@ -27,6 +27,10 @@ try{
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
  await until(()=>evaluate("!!document.querySelector('#keyboard button')"),'keyboard startup');
  assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
+ // A real redirect would be rejected by integrity precache; only canonical root is cached.
+ assert.equal(await evaluate("fetch('/index.html',{redirect:'error'}).then(()=>false,()=>true)"),true,'canonical HTML alias actually redirects');
+ assert.equal(SHELL.includes('/index.html'),false);
+ console.log('Canonical HTML routing PASS: redirect refused by fetch, root-only HTML precache.');
  assert.equal(await evaluate("!document.querySelector('#speech-heading,#audio-heading,#start,#stop,#mic-start,#audio-file')"),true,'excluded controls absent online');
  assert.equal(await evaluate("(()=>{const p=document.permissionsPolicy||document.featurePolicy;return p?p.allowsFeature('microphone'):false})()"),false,'microphone denied if policy API available');
  // Verify browser accessibility semantics, without storing document content.

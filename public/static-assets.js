@@ -8,7 +8,7 @@ export const ASSETS=Object.freeze([
  ['documents.js',JS,true],
  ['docx-export.js',JS,true],
  ['icon.svg','image/svg+xml',true],
- ['index.html','text/html;charset=utf-8',true],
+ ['index.html','text/html;charset=utf-8',false],
  ['keyboard.js',JS,true],
  ['manifest.webmanifest','application/manifest+json',true],
  ['offline-policy.js',JS,true],

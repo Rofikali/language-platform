@@ -49,11 +49,13 @@ const server=http.createServer((req,res)=>{
  if(scopeMigration){
   const old=generation===23,inventory=old?historicalAssets:assets,policyHeaders=old?historicalHeaders:headers;
   if(req.method!=='GET'||req.url!==path||!inventory.has(path)){res.writeHead(404,{...policyHeaders,'Cache-Control':'no-store'});res.end('Not found');return;}
+  if(!old&&path==='/index.html'){res.writeHead(307,{...policyHeaders,Location:'/', 'Cache-Control':'no-store'});res.end();return;}
   const type=HTTP_TYPES[path]||(path.endsWith('.js')?'text/javascript;charset=utf-8':null);
   assert.ok(type,'historical MIME missing');
   res.writeHead(200,{...policyHeaders,'Content-Type':type,'Cache-Control':'no-store'});res.end(inventory.get(path));return;
  }
  if(!assets.has(path)){res.writeHead(404,headers);res.end('Not found');return;}
+ if(path==='/index.html'){res.writeHead(307,{...headers,Location:'/', 'Cache-Control':'no-store'});res.end();return;}
  if(failInstall&&path==='/style.css'){failedRequests++;res.writeHead(503,headers);res.end('Synthetic installation failure');return;}
  let data;
  if(path==='/shell-integrity.js'){
@@ -129,7 +131,9 @@ try{
   assert.equal(await evaluate(c,"document.querySelector('#editor').value"),'');
   assert.equal(await evaluate(c,"(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1},c.session);
-  const removed=historicalPaths.filter(p=>!SHELL_PATHS.includes(p));
+  const removed=historicalPaths.filter(p=>!SHELL_PATHS.includes(p)&&p!=='/index.html');
+  assert.equal(SHELL_PATHS.includes('/index.html'),false);
+  assert.equal(await evaluate(c,"fetch('/index.html',{redirect:'error'}).then(()=>false,()=>true)"),true);
   assert.equal(removed.length,12);
   assert.deepEqual(await evaluate(c,"Promise.all("+JSON.stringify(removed)+".map(async p=>(await fetch(p)).status))"),removed.map(()=>404));
   await evaluate(c,"(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();}finally{window.confirm=old}})()");
