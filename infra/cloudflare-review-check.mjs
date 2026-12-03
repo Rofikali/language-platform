@@ -10,6 +10,7 @@ import {PUBLIC_FILES} from '../public/static-assets.js';
 import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
 import {inventoryInstalledToolchain} from './cloudflare-license-inventory.mjs';
 import {assertZeroAuditResult} from './cloudflare-build-prepare.mjs';
+import {collectRegistryNoticeLeads} from './cloudflare-registry-notice-leads.mjs';
 const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
 const {commit,tree}=await verifyCheckout();
@@ -61,6 +62,9 @@ try{
  console.log('Deployment toolchain license inventory (review only): '+JSON.stringify(inventory.summary));
  for(const row of inventory.supplementary)console.log('LP_TOOL_SUPPLEMENTARY_NOTICE '+JSON.stringify(row));
  console.log('Supplementary notice review (not clearance): '+JSON.stringify({packages:inventory.supplementary.length,withFindings:inventory.supplementary.filter(x=>x.findings.length>0).length,withoutFindings:inventory.supplementary.filter(x=>!x.findings.length).map(x=>x.package),truncated:inventory.supplementary.filter(x=>x.truncated).map(x=>x.package)}));
+ const leads=await collectRegistryNoticeLeads(inventory,locked.toString('utf8'));
+ for(const row of leads)console.log('LP_TOOL_UPSTREAM_LEAD '+JSON.stringify(row));
+ console.log('Exact registry notice leads (not clearance): '+JSON.stringify({total:leads.length,matched:leads.filter(x=>x.state==='METADATA_MATCH').length,unresolved:leads.filter(x=>x.state!=='METADATA_MATCH').map(x=>({package:x.package,state:x.state})),sourceRevisionReported:leads.filter(x=>x.gitHead).length}));
  const result=run(join(tool,'node_modules','.bin','wrangler'),['deploy','--dry-run','--config','wrangler.jsonc','--outdir','out'],root,120000);
  console.log(result.stdout);if(result.stderr)console.log(result.stderr);assert.equal(result.status,0,'Wrangler dry run failed');
  await verifyLocalCloudflare({root,wrangler:join(tool,'node_modules','.bin','wrangler'),env});

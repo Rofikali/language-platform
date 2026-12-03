@@ -1,6 +1,6 @@
 # ADR-0081 — Owner source-license policy and supplementary notice review
 
-Status: candidate; no release authorization.
+Status: merged and CI verified; no release authorization.
 
 
 ## Owner source-license decision and supplementary notice review (ADR-0081; 2026-12-03)
@@ -9,3 +9,5 @@ Owner explicitly approves retaining rights in project-owned source, no general o
 Previous frozen Linux toolchain inventory found 77 unique installed packages, all with declared metadata, 11 without conventional root notice files. Extend review-only inventory with bounded supplementary notice search for these 11 packages (nested conventional license/notice filenames and dedicated license directories, no symlink following, no node_modules descent, finite depth/entry/file/byte bounds). Report missing or truncated evidence explicitly, hash files rather than reproduce license text; no automatic clearance. Build tool packages remain outside public/, no dependency version, release register approval, endpoint or account change. No deployment.
 
 Use a separate source-policy document outside public assets rather than choosing a standard license or changing dependency metadata. The owner decision is not a determination of all ownership or third-party obligations. Bounded supplementary inspection extends, not replaces, historical root notice inventory. Both CI jobs required.
+
+PR #84 merged b2dc24ee3a90e61eb6d0001db9b141f753192394; PR CI 47050808974 jobs 144061966812/144061966358 passed, main CI 47050951215 job 144062443981 passed 276/276. Owner source-license policy recorded; supplementary conventional notice scan found no additional files across 11 packages and no reported bound truncation. Exact public tree remains 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
