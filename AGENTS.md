@@ -1,5 +1,8 @@
 # Engineering operating contract
 
+## Execution history hardening (ADR-0101)
+ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change.
+
 ## Batch execution and native Codex Goals (ADR-0100)
 [Execution batch](docs/engineering/execution-batch.md): group compatible work, continue eligible independent work within current execution resources; do not stop only because one PR merged. Prefer owner-started Codex Goals for thread continuation. Preparatory state/history/supervisor are not live dispatch, authentication or spend authority. Preserve ENG-04/05 gates, both CI checks and all existing release restrictions.
 

@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Execution history hardening (ADR-0101)
+PR #104 merged 89d5b5196640b6b5f0433ab620cb968f68f784e7; both [PR CI](https://github.com/Rofikali/language-platform/actions/runs/47122436359) jobs passed, [main CI](https://github.com/Rofikali/language-platform/actions/runs/47122666227) 354/354, public tree unchanged. ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change.
+
 ## Current engineering checkpoint (ADR-0100)
 PR #103 merged 36e644bd3f8b68241b27e22e3aebf67c28c8e7f3; 343/343, both required jobs and [main CI](https://github.com/Rofikali/language-platform/actions/runs/47121416890) passed. Owner requested batch continuation. [Execution batch](docs/engineering/execution-batch.md) adds preparatory lifecycle/history, bounded worker, resource controls and native Codex Goal handoff. ENG-04 live acquisition still unverified; ENG-05 blocked, ENG-06 dependency gated. Verify both candidate checks and exact source; no actual dispatch or spend.
 

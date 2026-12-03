@@ -1,5 +1,8 @@
 # Engineering skills and reusable workflows
 
+## Execution history hardening (ADR-0101)
+ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change.
+
 ## Execution lifecycle and native Goal
 Read [execution batch](docs/engineering/execution-batch.md). Use the native Goal handoff only after current task reconciliation; no credential forwarding, automatic retries, spend or deployment. Treat unknown worker state as a blocker, not release authority.
 

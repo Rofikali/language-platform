@@ -9,3 +9,7 @@ ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main C
 
 ## Reconciled independent observation
 PR #98 merged 4cb5c2d8d5e5b8e6aa1f9dd27aa3e0d213c80d62 after 310/310 candidate tests and both required jobs passed. Its independent handoff evidence is now integrated and ENG-02 accepted in registry. Owner's selection excerpt was consistent with the pre-merge state; use latest main, not the historical excerpt. No Codex or live dispatch acceptance implied.
+
+
+## Execution history hardening (ADR-0101)
+ADR-0101: independently reviewed execution-history resource and schema hardening. Bound all directory entries (4096), selected records (32), reject nonregular matching entries, require exact record/limits fields and strict UTF-8. No automatic deletion or recovery. ENG-04 live CLI remains unverified; ENG-05 preparatory only; ENG-06 gated. No dispatcher, spend, release, schedule or dependency change. Directory ceiling includes unrelated records; stop and reconcile with owner before any retention action. CI exercises synthetic local directory/records only. Re-fetch main, active PR and exact CI on every resume.

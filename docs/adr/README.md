@@ -194,3 +194,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0099 Historical checkout replay and execution lease](0099-historical-evidence-execution-lease.md)
 
 - [0100 Execution batch and native Goals](0100-execution-batch-native-goals.md)
+
+- [0101 Execution history bounds and strict persisted evidence](0101-execution-history-bounds.md)
