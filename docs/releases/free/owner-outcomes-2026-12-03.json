@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "project": "Rofikali/language-platform",
+  "evidenceType": "OWNER_REPORTED_AGGREGATE_OUTCOME",
+  "priorEvidence": "owner-acceptance-2026-12-03.json",
+  "statement": "My completed acceptance test outcomes: All completed tests were satisfactory. Notice decision: pending. Additional observations: Not supplied. Record this evidence and proceed toward publication without assuming missing facts.",
+  "completedTestOutcome": "SATISFACTORY",
+  "noticeDecision": "PENDING",
+  "additionalObservations": null,
+  "observedRepositoryCommit": "4cd48722c31f1aada905806d038f567864fea808",
+  "observedPublicTreeSha256": "dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497",
+  "ownerTestedCommit": null,
+  "ownerTestedTreeSha256": null,
+  "individualTestCoverage": null,
+  "deviceDetails": null,
+  "providerSettings": null,
+  "deploymentAuthorization": "NOT_AUTHORIZED"
+}

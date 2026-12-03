@@ -170,3 +170,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0087 Proportionate owner-led Free release assessment](0087-owner-led-release-assessment.md)
 
 - [0088 Owner acceptance observations and remaining evidence](0088-owner-acceptance-observations.md)
+
+- [0089 Owner-reported satisfactory outcomes and notice decision](0089-owner-outcomes.md)

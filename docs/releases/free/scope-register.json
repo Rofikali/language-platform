@@ -43,17 +43,17 @@
     {
       "id": "language",
       "state": "PENDING",
-      "evidence": "Actual fluent owner or competent reviewer assesses palette, 16 built-in Roman mappings, six templates and UI, documents corrections and limitations. No manual observations yet; specialist escalation if competence or material uncertainty remains. Owner reports reviewing Assamese characters, dictionary and templates completed 2026-12-03; outcome, corrections and tested revision not supplied. See owner-acceptance-2026-12-03.md."
+      "evidence": "Owner reports all completed tests satisfactory (ADR-0089); the earlier activity included review of Assamese characters, dictionary and templates. No corrections reported; tested revision and detailed coverage not supplied. Preserve positive owner evidence, no routine retest; final exact-scope acceptance pending."
     },
     {
       "id": "devices",
       "state": "PENDING",
-      "evidence": "Actual owner or delegated reviewer records physical desktop/Android where available, IME, keyboard, assistive technology, real exports and offline D01–D12. Missing coverage remains NOT RUN; resolve material gaps or narrow claims with evidence, never emulate a PASS. Owner reports physical typing, TXT/DOCX/PDF export and offline testing completed 2026-12-03; actual observed outcomes, device/OS/browser, revision and accessibility coverage not supplied. No inferred PASS."
+      "evidence": "Owner reports completed typing, TXT/DOCX/PDF export and offline tests satisfactory (ADR-0089). Device/OS/browser, exact tested revision, native IME, assistive-technology and individual D01–D12 coverage not supplied. No repeat of completed checks absent material change; record uncovered combinations as unverified, do not claim platform-wide compatibility."
     },
     {
       "id": "privacy",
       "state": "PENDING",
-      "evidence": "Owner-led review: inherited 12-calendar-month support retention, monthly review and exceptions; account identity matched. Actual provider metadata/retention, support rehearsal, final notices and applicable legal duties remain to be resolved; targeted qualified advice where required or materially uncertain. Gmail Trash separate from ordinary correspondence retention. Owner reports Privacy, Terms and Support review completed 2026-12-03; final wording approval, exceptions and legal/provider conclusions not supplied."
+      "evidence": "Owner-led review and inherited 12-calendar-month ordinary support retention selected; Gmail Trash separate. Connected Gmail identity matched. Notice review completed but owner explicitly says notice decision pending (ADR-0089). Provider generic processing disclosures researched; actual account data categories/access/retention/locations, operational rehearsal, applicable legal determination and final wording pending."
     },
     {
       "id": "rights",
@@ -63,17 +63,17 @@
     {
       "id": "security",
       "state": "PENDING",
-      "evidence": "Owner-led source-bound review of threat model, CSP, permissions, cache/update, data and actual local runtime; CI evidence supports but does not itself accept the gate. Escalate material unresolved security risk or lack of competence; hosted checks staged after separately authorized exposure. Owner reports Cloudflare security/settings verification completed; no exact settings, account protection or source-risk acceptance supplied."
+      "evidence": "Owner reports completed testing satisfactory and provider security/settings review complete. Actual CI/source evidence available; account MFA/access/settings, residual risk acceptance and hosted behavior not supplied. Escalate material unresolved risks; do not infer source or account clearance."
     },
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Workers Free owner-reported active, no paid subscriptions or named Worker. Git-connected Workers Builds, final billing and provider logging/TLS/rollback review required. Stage hosted-only checks after exact-source owner authorization and before stable release; no claim of predeployment hosted PASS. Owner reports Cloudflare billing, security and provider settings verification completed 2026-12-03; setting values, actual Git configuration and logging/retention details not supplied."
+      "evidence": "Owner previously reported Workers Free active, no paid subscriptions, no named Worker, and completed billing/security/provider settings verification; latest aggregate completed tests satisfactory. Specific setting values and deployment configuration not supplied. Provider generic documentation confirms production branch builds and opt-in preview builds; exact approved Git configuration, logging/retention and staged actual hosting verification pending. No deployment authorization."
     },
     {
       "id": "support",
       "state": "PENDING",
-      "evidence": "Inherited operator/contact and retention policy selected; connected Gmail account matches contact (read-only). Actual project-specific label/routing/rehearsal, restricted private intake and final notice acceptance remain pending. Owner-led operation evidence required. Ordinary correspondence target: 12 calendar months after the last support interaction; monthly manual review. Owner reports reviewing support notice completed; no project-specific synthetic mail/rehearsal or retention execution result supplied."
+      "evidence": "Inherited operator/contact and retention policy selected, connected Gmail profile matches contact. Owner reviewed support wording, but decision explicitly pending. Ordinary correspondence target: 12 calendar months after last support interaction; monthly manual review and separate Gmail Trash lifecycle. Actual project-specific routing/rehearsal and restricted access pending."
     },
     {
       "id": "authorization",
