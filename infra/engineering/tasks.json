@@ -5,7 +5,7 @@
       "id": "ENG-02",
       "priority": 1,
       "authorized": true,
-      "status": "ready",
+      "status": "accepted",
       "dependsOn": []
     },
     {

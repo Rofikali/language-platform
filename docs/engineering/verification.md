@@ -34,3 +34,7 @@ Existing pnpm test discovers tests/engineering-task-state.test.js. Validate stri
 
 ## Context integrity (ADR-0094)
 Existing pnpm test checks original Git blob identity, bounded root size and critical routing links. Structural tests do not replace semantic governance review. Preserve both CI checks.
+
+
+## Subsequent independent observation (ADR-0095)
+ADR-0095 records independent ChatGPT Web handoff against PR #97 and exact main CI, stale checkpoint reconciliation and historical planner replay. ENG-02 acceptance is proposed by this change, effective only after both CI checks and exact revision review/merge; ENG-03 then requires semantic policy review. No dispatcher, release, deployment, spend or recurring schedule. [Evidence](independent-handoff-2026-12-03.md). Earlier checkpoints are historical. Re-fetch current main on every resume; replay does not authenticate GitHub or prove independent reasoning.
