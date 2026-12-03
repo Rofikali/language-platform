@@ -1,5 +1,8 @@
 # Owner acceptance observations — 2026-12-03
 
+## Owner satisfactory test outcomes (ADR-0089; 2026-12-03)
+Owner explicitly reports all completed tests satisfactory, notice decision pending, additional observations not supplied. [Outcome addendum and focused notice decisions](owner-outcomes-2026-12-03.md) supplements the historical ADR-0088 completion report without overwriting it. Accept the owner-reported aggregate result as actual evidence for the completed language, typing/export and offline activities; do not repeat them without a material change or defect. No inferred device/OS/browser, tested source, individual D01–D12 coverage, provider setting values, legal clearance or notice approval. Prior PR #91 both CI jobs 144258094850/144258095466 passed and merged 4cd48722c31f1aada905806d038f567864fea808; public tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497 unchanged. New provider-reference wording is proposed only; existing public draft and guard remain unchanged. All gate states retained pending sufficient final evidence; no deployment or paid services.
+
 Status: OWNER_REPORTED_ACTIVITY_COMPLETION / RELEASE NOT AUTHORIZED.
 
 ## Exact owner statement
@@ -29,7 +32,7 @@ All five activities are reported complete. Preserve the report as evidence; do n
 
 ## Consolidated remaining decisions (no repeated checklist)
 
-1. State whether the completed language/device/offline tests were satisfactory; report any corrections/failures, tested revision or page version, device/OS/browser and any omitted D01–D12 combinations. If unavailable, say so and restrict claims to actual coverage. Do not retest without reason.
+1. Superseded by ADR-0089: owner explicitly reports all completed tests satisfactory. Only tested identity, device/coverage and limitations remain unspecified; no retest without reason.
 2. State whether reviewed notice wording is accepted in principle; any correction and preferred notice language. Final text must accurately reflect actual provider/support operation before removing draft marker.
 3. Record actual Cloudflare findings (Free/no paid, MFA/access, previews, logging/retention/location, no analytics/ads) and any unverified items. Prior owner report of Workers Free active/no paid/no named Worker remains historical. Do not expose secrets, account IDs or screenshots containing them.
 4. Resolve targeted applicability of CERT-In and other material legal/rights issues; owner provenance already supplied, no need to repeat. Confirm support label/routing/rehearsal and incident process, not covered by the five activities. No mailbox changes or test emails authorized by this report.
