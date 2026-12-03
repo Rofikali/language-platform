@@ -1,0 +1,10 @@
+# ADR-0078 — Browser persistence privacy review
+
+Status: candidate; no deployment authorization.
+
+
+## Browser persistence privacy review (ADR-0078)
+PR #80 merged 9c073cf74093046162213d3a54d6e792a842db3d; PR CI 47046837146 jobs 144048578695 and 144048578368 succeeded; main CI 47046977846 job 144049057259 succeeded (264/264 tests), actual preflight without external approval refused and local Cloudflare HTTP/browser checks passed. Public tree unchanged: 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.
+Candidate extends real Chromium smoke on both loopback preview and actual local Cloudflare asset runtime. Observe zero localStorage/sessionStorage entries, IndexedDB database names and profile cookies at initial load, active document/custom dictionary, offline shell lifecycle and final reload. Compare every cached response digest with committed shell integrity manifest; exact cache namespace/inventory, canonical same-origin body-free requests, explicit document and dictionary nonpersistence after intentional synthetic reload, and clean undo/redo state. Use only synthetic inputs, isolated temporary browser profiles; no raw cookie, document, dictionary or storage values logged. This does not prove no browser/OS/extension/IME storage, HTTP disk-cache behavior, absence of transient writes between checkpoints, secure erasure, hosted provider practices, independent security approval or legal compliance. Existing network metadata checks cover page requests, not complete worker/OS traffic. No public byte, dependency, gate or configuration change. No deployment.
+
+Acceptance: actual Chromium tests on existing preview and frozen local Cloudflare runtime must show empty browser storage at bounded lifecycle checkpoints, exact shell asset digests, explicit reload dropping tab-only data and no cache namespace after removal. Retain existing functional, cache migration, page network, release guard and toolchain checks. No broader storage or privacy claims. Both existing CI jobs required.
