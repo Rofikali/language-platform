@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Engineering methodology pilot checkpoint
+Owner authorized sequential adoption across Language Platform, IMGENGINE Free, Design Platform and Messy-File-Cleaner. Pilot candidate stacked on bilingual notice PR #94 head 8c82f8ad835419cfba03a2dc60a34c4081250c04. [Acceptance and limits](docs/engineering/autonomous-methodology.md). Reconcile #94 first; do not merge pilot into its branch; retarget/rebase onto actual main after #94 resolution, verify exact candidate and both required CI jobs, then perform fresh-session handoff. No pilot acceptance, release authorization or automatic dispatch inferred. Continue independent eligible work only under existing serial policy.
+
+
 ## Bilingual notice policy approved in principle (ADR-0091; 2026-12-03)
 Owner expressly approved Privacy, Terms and Support policies in principle, including Assamese and English. [Decision and remaining facts](docs/releases/free/owner-notice-policy-2026-12-03.md) records the exact statement. PR #93 merged e29b751264fe09e3ef18db4383b6432ce35920bf, main CI 47110123421 passed. v27 candidate integrates consolidated English wording and AI-assisted Assamese equivalent in native same-page disclosures; no new public files or dependencies, no navigation away from unsaved text, draft marker and deployment refusal retained. Preserve v1/v2 and prior satisfactory owner tests as historical evidence. Repeat affected notice/asset/cache/CI checks only. Final native equivalence, operational provider/support facts, legal/rights/security disposition and exact source/manifest approval pending. No gate approved by policy alone; no deployment or account/mailbox change. Both CI checks required.
 
