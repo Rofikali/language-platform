@@ -36,3 +36,6 @@ ENG-02 accepted by merged PR #98. [Context semantic review](../adr/0096-context-
 
 ## ENG-04 checkout and reservation slice (ADR-0097)
 [Evidence/journal contract](event-evidence-journal.md) adds exact log binding and explicit durable local reservation. ENG-04 remains ready, ENG-05 blocked pending live acquisition/integration. No dispatch.
+
+## Integrated observation (ADR-0098)
+See [integrated event processing](integrated-event-processing.md) for explicit authenticated acquisition and dry-run/optional journal path. Mock verification is not live authentication; ENG-04 acceptance and ENG-05 dependencies unchanged. No new workflow or execution authority.

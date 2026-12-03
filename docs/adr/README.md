@@ -188,3 +188,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0096 Context acceptance and read-only GitHub event intake](0096-context-acceptance-and-event-intake.md)
 
 - [0097 Checkout proof and local event reservation](0097-checkout-evidence-journal.md)
+
+- [0098 Integrated event processing](0098-integrated-event-processing.md)
