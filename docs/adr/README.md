@@ -184,3 +184,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0094 Scoped agent context and handoff packet](0094-context-routing.md)
 
 - [0095 Independent session handoff](0095-independent-handoff.md)
+
+- [0096 Context acceptance and read-only GitHub event intake](0096-context-acceptance-and-event-intake.md)
