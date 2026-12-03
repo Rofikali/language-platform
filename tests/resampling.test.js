@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {resamplePcm} from '../public/audio-resample.js';import {readPcmWav,SOURCE_RATES} from '../public/audio-wav.js';import {analyzeAudio} from '../public/audio-analysis.js';
+import {resamplePcm} from '../research/audio-speech/audio-resample.js';import {readPcmWav,SOURCE_RATES} from '../research/audio-speech/audio-wav.js';import {analyzeAudio} from '../research/audio-speech/audio-analysis.js';
 const constant=(n,value)=>new Float32Array(n).fill(value);
 function wav(rate,frames,value=8192){const b=Buffer.alloc(44+frames*2);b.write('RIFF',0);b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(rate,24);b.writeUInt32LE(rate*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(frames*2,40);for(let i=0;i<frames;i++)b.writeInt16LE(value,44+2*i);return b;}
 test('16 kHz bypass preserves identity and values; rejects invalid PCM',()=>{const x=Float32Array.of(-1,0,.25,1);assert.equal(resamplePcm(x,16000),x);for(const v of [NaN,Infinity,1.1])assert.throws(()=>resamplePcm(Float32Array.of(v),16000));assert.throws(()=>resamplePcm(x,12345));assert.throws(()=>resamplePcm(new Float32Array(0),16000));});

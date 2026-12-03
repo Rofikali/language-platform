@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {analyzeAudio} from '../public/audio-analysis.js';
-import {readPcmWav,MAX_WAV_BYTES} from '../public/audio-wav.js';
+import {analyzeAudio} from '../research/audio-speech/audio-analysis.js';
+import {readPcmWav,MAX_WAV_BYTES} from '../research/audio-speech/audio-wav.js';
 import {greedyCtc,collapseCtc} from '../research/speech/ctc.mjs';
 import {score} from '../research/speech/metrics.mjs';
 // Independent integer PCM oracle; deterministic fixtures, no recordings.

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {localRecognition,startLocalRecognition} from '../public/speech.js';
+import {localRecognition,startLocalRecognition} from '../research/audio-speech/speech.js';
 class Recognition {
  static async available(options){assert.deepEqual(options,{langs:['as-IN'],processLocally:true});return 'available';}
  processLocally=false; starts=0;

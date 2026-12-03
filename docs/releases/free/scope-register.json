@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "proposed-static-editor-preview",
+  "scope": "owner-approved-writing-only-static-preview",
   "authorization": "NOT_AUTHORIZED",
   "included": [
     "manual Assamese/English editor",
@@ -14,12 +14,11 @@
     "browser print/Save PDF",
     "opt-in application shell cache"
   ],
-  "conditional": [
+  "conditional": [],
+  "excluded": [
     "browser-local speech experiment",
     "local WAV signal analysis",
-    "microphone signal analysis"
-  ],
-  "excluded": [
+    "microphone signal analysis",
     "ONNX model weights",
     "ONNX Runtime browser integration",
     "neural transliteration",
@@ -33,8 +32,8 @@
   "gates": [
     {
       "id": "scope",
-      "state": "PENDING",
-      "evidence": "Owner to approve whether conditional audio/speech experiments remain; remove/disable and retest any excluded reachable feature."
+      "state": "APPROVED",
+      "evidence": "Owner explicitly approved writing, dictionary, document exports and offline only on 2026-12-03; excludes speech, microphone and WAV while preserving research. Implementation and final source acceptance remain separate; no deployment authorization."
     },
     {
       "id": "source",
@@ -49,7 +48,7 @@
     {
       "id": "devices",
       "state": "PENDING",
-      "evidence": "Physical Android/desktop IME, keyboard and assistive technology; real exports and included audio feature permission tests."
+      "evidence": "Physical Android/desktop IME, keyboard and assistive technology; real exports and offline acceptance."
     },
     {
       "id": "privacy",

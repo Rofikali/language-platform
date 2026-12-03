@@ -11,10 +11,10 @@ try{
  clearTimeout(timeout);
  for(const path of Object.keys(HTTP_TYPES)){
   const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});
-  assert.equal(r.status,200,path);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.equal(r.headers.get('x-content-type-options'),'nosniff');const body=await r.text();assert.ok(body.length>0,path);
+  assert.equal(r.status,200,path);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.match(r.headers.get('permissions-policy'),/microphone=\(\)/);assert.ok(!r.headers.get('content-security-policy').includes('wasm-unsafe-eval'));assert.equal(r.headers.get('x-content-type-options'),'nosniff');const body=await r.text();assert.ok(body.length>0,path);
   assert.equal(r.headers.get('content-type'),HTTP_TYPES[path]);
  }
- for(const path of ['/favicon.ico','/missing','/research/wasm/audio-energy.mjs','/../AGENTS.md','/package.json','/_headers']){const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});assert.equal(r.status,404,path);await r.text();}
+ for(const path of ["/audio-analysis.js","/audio-controller.js","/audio-energy.js","/audio-resample.js","/audio-ui.js","/audio-wav.js","/audio-worker.js","/microphone-controller.js","/microphone-lock.js","/microphone-pcm.js","/microphone-worklet.js","/speech.js",'/research/audio-speech/audio-ui.js','/favicon.ico','/missing','/research/wasm/audio-energy.mjs','/../AGENTS.md','/package.json','/_headers']){const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});assert.equal(r.status,404,path);await r.text();}
  // Use node:http instead of fetch: URL normalization would conceal raw aliases.
  const raw=(path,method='GET',headers={},body)=>new Promise((resolve,reject)=>{
   const req=http.request(base,{path,method,headers,agent:false},res=>{let data='';res.setEncoding('utf8');res.on('data',chunk=>data+=chunk);res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:data}));res.on('error',reject);});

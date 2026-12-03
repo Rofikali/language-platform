@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createMicrophoneLock} from '../public/microphone-lock.js';import {pcm16Wav,captureFrames} from '../public/microphone-pcm.js';import {readPcmWav} from '../public/audio-wav.js';import {createMicrophoneController} from '../public/microphone-controller.js';
+import {createMicrophoneLock} from '../research/audio-speech/microphone-lock.js';import {pcm16Wav,captureFrames} from '../research/audio-speech/microphone-pcm.js';import {readPcmWav} from '../research/audio-speech/audio-wav.js';import {createMicrophoneController} from '../research/audio-speech/microphone-controller.js';
 const tick=()=>new Promise(r=>setImmediate(r));
 function fixture(){
  const lock=createMicrophoneLock(),states=[],data=[],timers=new Map();let id=0,resolve,reject;
