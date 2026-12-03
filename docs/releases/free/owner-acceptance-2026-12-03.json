@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "project": "Rofikali/language-platform",
+  "evidenceType": "OWNER_REPORTED_ACTIVITY_COMPLETION",
+  "observedRepositoryCommit": "299abf62932b8bacd255cf6d8b74b42ee85f242c",
+  "observedPublicTreeSha256": "dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497",
+  "ownerTestedCommit": null,
+  "ownerTestedTreeSha256": null,
+  "observations": [
+    {
+      "activity": "Review Assamese characters, dictionary and templates.",
+      "ownerReport": "Completed by owner",
+      "result": "NOT_SUPPLIED"
+    },
+    {
+      "activity": "Test typing, TXT, DOCX and PDF exports on your device.",
+      "ownerReport": "Completed by owner",
+      "result": "NOT_SUPPLIED"
+    },
+    {
+      "activity": "Test offline operation.",
+      "ownerReport": "Completed by owner",
+      "result": "NOT_SUPPLIED"
+    },
+    {
+      "activity": "Review the Privacy, Terms and Support notices.",
+      "ownerReport": "Completed by owner",
+      "result": "NOT_SUPPLIED"
+    },
+    {
+      "activity": "Verify Cloudflare billing, security and provider settings.",
+      "ownerReport": "Completed by owner",
+      "result": "NOT_SUPPLIED"
+    }
+  ],
+  "ownerInstruction": "Continue release preparation without assuming unverified results.",
+  "deploymentAuthorization": "NOT_AUTHORIZED"
+}

@@ -1,5 +1,8 @@
 # Current Free release policy — owner-led assessment
 
+## Owner acceptance observations (ADR-0088; 2026-12-03)
+Owner reports completion of all five checklist activities: Assamese palette/dictionary/templates, physical typing and TXT/DOCX/PDF exports, offline operation, notice review, and Cloudflare billing/security/provider settings verification. [Exact owner statement and remaining evidence](owner-acceptance-2026-12-03.md) records COMPLETED_BY_OWNER, not an inferred PASS, final notice approval, actual tested revision/device, provider setting values or legal clearance. Do not ask for the same activities again; request only missing results, limitations or decisions. PR #90 merged 299abf62932b8bacd255cf6d8b74b42ee85f242c; main CI 47106424295 job 144253334506 passed 287/287; unchanged v26 public tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497, 18 assets, 71,512 bytes. Official-source legal applicability note distinguishes phased DPDP commencement and CERT-In entity scope; no assumed exemption. All gate states and publication guard remain unchanged. No public asset, account, mailbox or paid service mutation. No deployment.
+
 Status: OWNER-APPROVED GOVERNANCE / RELEASE NOT AUTHORIZED. 2026-12-03.
 
 ## Owner decision (verbatim)
@@ -22,12 +25,12 @@ The approval replaces the blanket requirement for independent reviewers of every
 |---|---|---|
 | scope | Approved written-only inclusion/exclusions | APPROVED |
 | source | Final notice/public bytes, clean exact source, both PR checks and main CI, independently re-read manifest (a separate verification process, not a mandatory outside person) | PENDING; v26 candidate observed |
-| language | Fluent owner's actual review of palette, 16 Roman entries, six templates and Assamese labels, corrections or documented limitations | NOT RUN |
+| language | Fluent owner's actual review of palette, 16 Roman entries, six templates and Assamese labels, corrections or documented limitations | OWNER REPORTS COMPLETED; outcome and revision not supplied |
 | devices | Physical representative browser/OS/IME, keyboard, accessibility, actual TXT/DOCX/PDF outputs and offline checks per D01–D12; record unavailable combinations as NOT RUN, resolve material gaps or restrict supported claims explicitly | NOT RUN |
-| privacy | Accepted final notice wording, verified actual data flows including Gmail and provider metadata/access/retention/location, applicable legal determination and exceptions | PENDING |
+| privacy | Accepted final notice wording, verified actual data flows including Gmail and provider metadata/access/retention/location, applicable legal determination and exceptions | OWNER REPORTS NOTICE REVIEW COMPLETED; final wording and legal/provider facts pending |
 | rights | Exact public inventory provenance, applicable copyright/third-party notice and toolchain obligations; unresolved upstream version/notice evidence disposition | PENDING |
 | security | Owner-led exact-source threat-model and test assessment, credentials/MFA, failure/withdrawal, private reports, remediation of material findings | PENDING |
-| hosting | Dated Free billing/account and Git connection configuration evidence, previews disabled, provider privacy controls, documented first-publication withdrawal plan | PENDING |
+| hosting | Dated Free billing/account and Git connection configuration evidence, previews disabled, provider privacy controls, documented first-publication withdrawal plan | OWNER REPORTS SETTINGS VERIFIED; actual values and launch configuration pending |
 | support | Actual separate label and synthetic intake/reply/retention rehearsal, contact availability and restricted access, no raw private evidence | PENDING; contact match observed |
 | authorization | Explicit approval of final exact commit/tree, provider configuration and staged first-publication/withdrawal plan | NOT AUTHORIZED |
 
