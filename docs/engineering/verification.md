@@ -31,3 +31,6 @@ Existing static CI discovers tests/engineering-continuation.test.js via pnpm tes
 
 ## Durable task planning (ADR-0093)
 Existing pnpm test discovers tests/engineering-task-state.test.js. Validate strict schema, dependency cycles, authorization, deterministic selection, stale checkpoints, active PR refusal, bounded stdin and fresh-process restart. No independent agent or live dispatcher evidence implied.
+
+## Context integrity (ADR-0094)
+Existing pnpm test checks original Git blob identity, bounded root size and critical routing links. Structural tests do not replace semantic governance review. Preserve both CI checks.

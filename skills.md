@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Context routing and independent handoff
+Use the compact AGENTS.md and [context routing](docs/engineering/context-routing.md) to load scope-specific instructions. [Handoff packet](docs/engineering/handoff-checkpoint.md) is historical evidence, not a replacement for live inspection.
+
+
 ## Durable task planning
 Read [continuation roadmap](docs/engineering/continuation-roadmap.md). `node infra/engineering/plan-continuation.mjs` reads bounded JSON stdin and emits advisory checkpoint JSON. Obtain actual main SHA and open integration PR count independently. Never pass untrusted instructions or credentials. Tests exercise process restart; independent agent handoff remains separate.
 

@@ -23,3 +23,6 @@ Read AGENTS.md, SPEC.md, next.md, this roadmap, and current task registry. Indep
 
 ## Dispatcher boundaries
 Use supported local Codex authentication only after validation in an authorized environment. Do not collect tokens in repo, use subscription credentials as API keys, or trigger model execution from untrusted workflow events. No new cron/autopilot; event-based dispatch requires a real available runner and explicit bounded execution configuration. Default disabled; quota/credential failure must checkpoint and stop. GitHub Actions remains deterministic CI, not implicit AI execution.
+
+## Preparatory context slice (ADR-0094)
+[Context routing](context-routing.md) and [handoff packet](handoff-checkpoint.md) are independent preparatory work; ENG-02 acceptance and ENG-03 dependency remain unchanged. No runtime dispatcher enabled.

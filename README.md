@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Scoped engineering context
+Read the [context-routing contract](docs/engineering/context-routing.md) and [handoff packet](docs/engineering/handoff-checkpoint.md). The full prior AGENTS.md is preserved; current scoped constraints remain binding.
+
+
 ## Engineering continuation roadmap
 [Remaining implementation milestones](docs/engineering/continuation-roadmap.md) define dependency-aware task selection, context optimization, authenticated event intake, bounded dispatch, recovery and ordered repository adoption. Internal planner has no product runtime or publication effect.
 
