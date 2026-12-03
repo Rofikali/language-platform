@@ -68,7 +68,7 @@
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Confirm Free account, assets-only provider configuration, no billing or analytics, TLS/routing and rollback."
+      "evidence": "Owner prefers GitHub-connected Cloudflare hosting, no manual static upload. Proposed Workers Builds static-only Free configuration; verify actual account/billing, provider route/headers, disabled preview builds and exact-source approval guard before any deployment."
     },
     {
       "id": "support",

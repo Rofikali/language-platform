@@ -10,7 +10,8 @@ try{
  const base=await new Promise((resolve,reject)=>{let data='';timeout=setTimeout(()=>reject(Error('Preview startup timeout')),5000);child.once('error',reject);child.once('exit',code=>reject(Error('Preview exited: '+code)));child.stdout.on('data',chunk=>{data+=chunk;const m=/http:\/\/127\.0\.0\.1:\d+/.exec(data);if(m)resolve(m[0]);});});
  clearTimeout(timeout);
  for(const path of Object.keys(HTTP_TYPES)){
-  const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});
+  const r=await fetch(base+path,{signal:AbortSignal.timeout(5000),redirect:'manual'});
+  if(path==='/index.html'){assert.equal(r.status,307);assert.equal(r.headers.get('location'),'/');continue;}
   assert.equal(r.status,200,path);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.match(r.headers.get('permissions-policy'),/microphone=\(\)/);assert.ok(!r.headers.get('content-security-policy').includes('wasm-unsafe-eval'));assert.equal(r.headers.get('x-content-type-options'),'nosniff');const body=await r.text();assert.ok(body.length>0,path);
   assert.equal(r.headers.get('content-type'),HTTP_TYPES[path]);
  }

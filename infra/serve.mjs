@@ -12,6 +12,8 @@ const server=http.createServer(async(req,res)=>{
  const decision=admitPreviewRequest(req.method,req.url,req.headers);
  if(decision!==200){refuse(res,decision);return;}
  const path=req.url;
+ // Model the documented static host canonical HTML redirect; never precache this alias.
+ if(path==='/index.html'){res.writeHead(307,{...headers,Location:'/', 'Cache-Control':'no-store'});res.end();return;}
  try{const data=await readFile(new URL('../public'+(path==='/'?'/index.html':path),import.meta.url));res.writeHead(200,{...headers,'Content-Type':types[path]});res.end(data);}
  catch{res.writeHead(500,{...headers,'Content-Type':'text/plain;charset=utf-8','Cache-Control':'no-store'});res.end('Error');}
 });

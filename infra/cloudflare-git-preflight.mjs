@@ -1,0 +1,62 @@
+// Local-only guard for future Git-connected Cloudflare build. Does not upload or deploy.
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFile,readdir} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {PUBLIC_FILES} from '../public/static-assets.js';
+const sha=/^[a-f0-9]{40}$/,hash=/^[a-f0-9]{64}$/;
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const gateIds=['scope','source','language','devices','privacy','rights','security','hosting','support','authorization'];
+export const RELEASE_BRANCH='production/free';
+export function assertStaticConfiguration(config){
+ assert.deepEqual(Object.keys(config).sort(),['assets','compatibility_date','name','preview_urls','workers_dev'].sort(),'Unexpected Worker configuration');
+ assert.equal(config.name,'language-platform');
+ assert.match(config.compatibility_date,/^\d{4}-\d{2}-\d{2}$/);
+ assert.equal(config.preview_urls,false);
+ assert.equal(typeof config.workers_dev,'boolean');
+ assert.deepEqual(config.assets,{directory:'./public',html_handling:'auto-trailing-slash',not_found_handling:'none',run_worker_first:false},'Static assets only; no script, bindings or fallback');
+}
+export function assertApprovedBuild({register,config,commit,tree,env}){
+ assertStaticConfiguration(config);
+ assert.equal(register.schema,1);
+ assert.equal(register.scope,'owner-approved-writing-only-static-preview');
+ assert.equal(register.authorization,'AUTHORIZED','Publication blocked: release register is not authorized');
+ assert.deepEqual(register.gates.map(g=>g.id),gateIds);
+ for(const gate of register.gates){assert.equal(gate.state,'APPROVED','Publication blocked: '+gate.id);assert.ok(typeof gate.evidence==='string'&&gate.evidence.trim().length>20);}
+ assert.equal(config.workers_dev,true,'Publication endpoint requires reviewed enablement');
+ assert.equal(env.WORKERS_CI_BRANCH,RELEASE_BRANCH,'Wrong production branch');
+ assert.ok(sha.test(commit)&&hash.test(tree),'Invalid source/tree identity');
+ assert.equal(env.WORKERS_CI_COMMIT_SHA,commit,'Provider source does not match checkout');
+ assert.equal(env.LP_APPROVED_COMMIT,commit,'No matching exact-source owner approval');
+ assert.equal(env.LP_APPROVED_TREE_SHA256,tree,'No matching exact-asset owner approval');
+}
+export async function verifyCheckout(){
+ const git=(args,options={})=>execFileSync('git',args,{maxBuffer:26*1024*1024,...options});
+ const commit=git(['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ assert.equal(git(['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim(),'','Clean checkout required');
+ const entries=await readdir('public',{withFileTypes:true});
+ assert.ok(entries.every(e=>e.isFile()&&!e.isSymbolicLink()),'Regular flat public assets only');
+ assert.deepEqual(entries.map(e=>e.name).sort(),[...PUBLIC_FILES].sort(),'Unexpected actual public asset, including ignored files');
+ const rows=git(['ls-tree','-r','-z',commit,'--','public/'],{encoding:'utf8'}).split('\0').filter(Boolean);
+ const byPath=new Map();
+ for(const row of rows){
+  const m=/^100644 blob ([a-f0-9]{40})\tpublic\/([a-zA-Z0-9_.-]+)$/.exec(row);
+  assert.ok(m&&PUBLIC_FILES.includes(m[2])&&!byPath.has(m[2]),'Unexpected committed public file');
+  const bytes=git(['cat-file','blob',m[1]]);
+  assert.ok(bytes.length<=25*1024*1024,'Oversized file');
+  assert.deepEqual(await readFile('public/'+m[2]),bytes,'Checkout bytes differ: '+m[2]);
+  byPath.set(m[2],{path:m[2],bytes:bytes.length,sha256:digest(bytes)});
+ }
+ assert.deepEqual([...byPath.keys()].sort(),[...PUBLIC_FILES].sort());
+ return {commit,tree:digest(JSON.stringify(PUBLIC_FILES.map(p=>byPath.get(p))))};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ try{
+  const register=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
+  const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
+  const {commit,tree}=await verifyCheckout();
+  assertApprovedBuild({register,config,commit,tree,env:process.env});
+  console.log('Exact-source build guard passed; no deployment performed.');
+ }catch(e){console.error('Cloudflare build blocked: '+e.message);process.exitCode=1;}
+}

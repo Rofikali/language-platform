@@ -134,3 +134,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0069 Exact historical writing-scope migration](0069-writing-scope-migration.md)
 
 - [0070 Writing accessibility and local acceptance](0070-writing-accessibility.md)
+
+- [0071 Cloudflare Git-connected readiness](0071-cloudflare-git-readiness.md)
