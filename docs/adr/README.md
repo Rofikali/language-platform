@@ -178,3 +178,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0091 Bilingual notice policy and integration](0091-bilingual-notices.md)
 
 - [0092 Autonomous engineering methodology pilot](0092-harness-methodology-pilot.md)
+
+- [0093 Durable continuation foundation](0093-durable-continuation.md)

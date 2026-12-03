@@ -1,0 +1,25 @@
+# Remaining autonomous engineering implementation
+
+Owner authorized adding the remaining components on 2026-12-03. Adoption order remains Language Platform → IMGENGINE Free → Design Platform → Messy-File-Cleaner. This roadmap is engineering scope approval, not release/spend/credential/schedule authorization. Keep one active integration milestone and both required CI jobs.
+
+| ID | Deliverable | Acceptance evidence |
+|---|---|---|
+| ENG-02 | Durable task registry, dependency selection and portable checkpoint | Strict bounded validation, restart and stale-state refusal tests; real fresh ChatGPT/Codex handoff separately recorded |
+| ENG-03 | Context optimization | Inventory active rules versus historical records; compact entry point, preserve all active restrictions and historical bytes/links; verify no governance regression |
+| ENG-04 | Authenticated event intake | Validate GitHub identity, repository, run attempt, head/base/candidate and required job evidence; reject stale and duplicate observations; no execution from untrusted PR content |
+| ENG-05 | Bounded local dispatcher | Durable exclusive execution lease, crash recovery, finite attempts/time, cancellation, explicit quota/spend controls; supported Codex login and local workspace verification before enabling actual agent invocation |
+| ENG-06 | End-to-end execution | One approved bounded objective across independent sessions, real CI failure/repair/review/merge and resume; measure manual interventions; no release or paid service |
+| ENG-07 | IMGENGINE Free adoption | Adapt only validated methodology, preserve static product boundary and existing CI, reconcile active PRs |
+| ENG-08 | Design Platform adoption | Adapt Nuxt/Vue and Rust/WASM scope, visual verification and existing dependencies |
+| ENG-09 | Messy-File-Cleaner adoption | Preserve native C, read-only/destructive boundaries, 13 required checks and exact benchmark evidence |
+| ENG-10 | Multi-repository coordination | Enforce ordered adoption, per-repo scope, independent workspaces and fair resource bounds; no cross-repo credentials or product imports |
+| ENG-11 | Operational observability | Verified task/CI outcomes, retry counts, manual intervention count and quota/cost evidence; no fabricated metrics |
+
+## Current implementation slice
+A pure registry and checkpoint reader plus a bounded, read-only local CLI form the deterministic planning portion of ENG-02. The CLI receives a JSON snapshot over stdin and writes advice to stdout. It does not authenticate GitHub, create leases, persist files, spawn AI, merge or deploy. Registry entries are explicit owner-approved task IDs, not PR instructions. Checkpoints bind an observed main SHA and selected task; caller must obtain independent current SHA and reconcile before acting. Persist the returned checkpoint only through an authorized review/handoff. New-process tests simulate restart, not independent AI reasoning. Real fresh-session handoff and authenticated dispatch are still required. No paid API or schedule is enabled.
+
+## Fresh-session procedure
+Read AGENTS.md, SPEC.md, next.md, this roadmap, and current task registry. Independently fetch current main/open PRs/CI and record exact evidence. Evaluate the saved checkpoint against current main; stale checkpoints require reconciliation, not replay. Report the selected task and actual constraints before coding. Compare result to the originating checkpoint; independent session evidence must identify the agent/environment and observed revision. Do not claim independent verification from a synthetic subprocess test.
+
+## Dispatcher boundaries
+Use supported local Codex authentication only after validation in an authorized environment. Do not collect tokens in repo, use subscription credentials as API keys, or trigger model execution from untrusted workflow events. No new cron/autopilot; event-based dispatch requires a real available runner and explicit bounded execution configuration. Default disabled; quota/credential failure must checkpoint and stop. GitHub Actions remains deterministic CI, not implicit AI execution.

@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "ENG-02",
+      "priority": 1,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": []
+    },
+    {
+      "id": "ENG-03",
+      "priority": 2,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-02"
+      ]
+    },
+    {
+      "id": "ENG-04",
+      "priority": 3,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-03"
+      ]
+    },
+    {
+      "id": "ENG-05",
+      "priority": 4,
+      "authorized": true,
+      "status": "blocked",
+      "dependsOn": [
+        "ENG-04"
+      ]
+    },
+    {
+      "id": "ENG-06",
+      "priority": 5,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-05"
+      ]
+    },
+    {
+      "id": "ENG-07",
+      "priority": 6,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-06"
+      ]
+    },
+    {
+      "id": "ENG-08",
+      "priority": 7,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-07"
+      ]
+    },
+    {
+      "id": "ENG-09",
+      "priority": 8,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-08"
+      ]
+    },
+    {
+      "id": "ENG-10",
+      "priority": 9,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-09"
+      ]
+    },
+    {
+      "id": "ENG-11",
+      "priority": 10,
+      "authorized": true,
+      "status": "ready",
+      "dependsOn": [
+        "ENG-06"
+      ]
+    }
+  ]
+}

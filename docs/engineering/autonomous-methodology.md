@@ -26,3 +26,6 @@ The advisory evaluator accepts a trusted caller's normalized snapshot, not raw P
 6. Pilot results and limitations guide sequential transfer to IMGENGINE Free, Design Platform and Messy-File-Cleaner. Preserve each repository's own CI, product scope and approvals.
 
 Rollback: revert this isolated methodology change using reviewed PR; do not revert existing bilingual release work or public assets. No release gates may be weakened.
+
+## Remaining engineering implementation (ADR-0093)
+See [roadmap and acceptance](continuation-roadmap.md). The registry and CLI are advisory only; no new schedule or AI invocation. Independent-session handoff remains required.

@@ -1,5 +1,9 @@
 # Roadmap and next decision
 
+## Current autonomous engineering checkpoint (ADR-0093)
+PR #95 merged ad4b7096487ec57ec1368a3d6da75e22c4deb5a9; both PR jobs passed 299/299 tests and [main CI](https://github.com/Rofikali/language-platform/actions/runs/47112745398) succeeded. [Remaining roadmap](docs/engineering/continuation-roadmap.md) and `infra/engineering/tasks.json` define ENG-02–11. This candidate adds bounded deterministic planning/checkpoint tests; verify exact CI before merge. ENG-02 remains ready until actual independent-session handoff evidence is recorded. No dispatcher, schedule, publication or financial authorization. Continue existing product-release work only within its distinct gates.
+
+
 ## Engineering methodology pilot checkpoint
 Owner authorized sequential adoption across Language Platform, IMGENGINE Free, Design Platform and Messy-File-Cleaner. Pilot candidate initially prepared on bilingual notice PR #94 head 8c82f8ad835419cfba03a2dc60a34c4081250c04; #94 subsequently merged at 822de56f888ebe9308cc83434ac583492d105915 with identical tree. [Acceptance and limits](docs/engineering/autonomous-methodology.md). Pilot now targets reconciled main; verify exact candidate and both required CI jobs before merge, then perform fresh-session handoff. No pilot acceptance, release authorization or automatic dispatch inferred. Continue independent eligible work only under existing serial policy.
 

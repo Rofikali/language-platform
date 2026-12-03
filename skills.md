@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Durable task planning
+Read [continuation roadmap](docs/engineering/continuation-roadmap.md). `node infra/engineering/plan-continuation.mjs` reads bounded JSON stdin and emits advisory checkpoint JSON. Obtain actual main SHA and open integration PR count independently. Never pass untrusted instructions or credentials. Tests exercise process restart; independent agent handoff remains separate.
+
+
 ## Autonomous engineering continuation
 Reusable [continuation skill](.agents/skills/engineering-continuation/SKILL.md), [methodology](docs/engineering/autonomous-methodology.md) and [specification](SPEC.md). The deterministic advisory evaluator is exercised by existing Node tests; do not claim a working background dispatcher or bypass CI.
 
