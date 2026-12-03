@@ -1,5 +1,9 @@
 # Language Platform | অসমীয়া লিখন
 
+## Engineering checkout evidence
+[Exact checkout evidence and event reservation](docs/engineering/event-evidence-journal.md) add source-bound advisory validation and explicit local deduplication; no product runtime or automatic execution.
+
+
 ## Engineering event observation
 [Read-only event intake](docs/engineering/github-event-intake.md) adds bounded GitHub metadata validation, not a background dispatcher or publication action.
 

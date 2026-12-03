@@ -1,5 +1,9 @@
 # Engineering skills and reusable workflows
 
+## Exact source and reservation procedure
+Read [event evidence contract](docs/engineering/event-evidence-journal.md). Never treat untrusted logs, metadata alone or a reservation as authorization. Partial records fail closed; do not delete automatically.
+
+
 ## GitHub event observation
 Read [event intake contract](docs/engineering/github-event-intake.md). Only explicit authorized local observation; no credentials in repository or prompts. Exact checkout evidence and durable deduplication are separate gates.
 
