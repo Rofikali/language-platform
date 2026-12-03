@@ -126,3 +126,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0065 Unsaved-work warning and explicit acknowledgement](0065-unsaved-work.md)
 
 - [0066 Page network evidence](0066-page-network-evidence.md)
+
+- [0067 Canonical local preview HTTP admission](0067-preview-http-admission.md)

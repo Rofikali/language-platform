@@ -1,5 +1,5 @@
 # ADR-0066 — Page network evidence
-Status: candidate for CI and review; no release authorization.
+Status: merged and CI verified; no release authorization.
 
 ## Hypothesis
 The existing external-origin-only smoke can miss same-origin query or request-body transmission. Strict request metadata classification should detect these regressions in observed page HTTP(S) events without retaining payloads or URLs.
@@ -13,4 +13,4 @@ Unit cases cover all registered paths, unlisted and external paths, query/fragme
 ## Limits and rollback
 Page-target CDP observations do not prove worker, service worker, browser/OS, DNS, WebSocket or physical-device privacy. Runtime source review and separate hosted and physical network verification remain required. Revert only this test/docs change if incompatible, with a reviewed reason; never silently weaken a failing assertion. No deployment, model distribution or spend.
 
-Initial PR #68 run 47033488778: exact baseline passed, candidate unit suite 244/244 passed, Chromium page observation failed with one unlisted-path classification. Hypothesis: conventional browser favicon probe because the HTML has no explicit icon link. Same-PR candidate correction distinguishes only exact canonical body-free GET /favicon.ico, independently tests HTTP 404 and all rejection conditions, and reports the observed probe count. No general allowlist expansion or bypass; unknown requests still fail. Final CI and observed probe count pending.
+Initial PR #68 run 47033488778: exact baseline passed, candidate unit suite 244/244 passed, Chromium page observation failed with one unlisted-path classification. Hypothesis: conventional browser favicon probe because the HTML has no explicit icon link. Same-PR candidate correction distinguishes only exact canonical body-free GET /favicon.ico, independently tests HTTP 404 and all rejection conditions, and reports the observed probe count. No general allowlist expansion or bypass; unknown requests still fail. PR #68 merged 7dd6907e25b3943ace968a18afb02a7dd13e2927; final CI 47033692951 candidate 144004515083 passed 245/245, exact baseline 144004515534 passed. Chromium observed 50 canonical static GETs and one conventional favicon probe, no other classified HTTP violation. HTTP smoke confirmed the favicon is denied (404). Main push CI 47033806164 static-checks succeeded; baseline intentionally skipped on push. Cache v23 unchanged. No public assets or release authorization changed.

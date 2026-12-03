@@ -2,7 +2,7 @@
 
 Status: NOT_AUTHORIZED. Proposed critical path, not evidence of release acceptance. Model/runtime artifacts remain excluded. Owner must explicitly choose whether to retain or remove WAV, microphone and local speech experiments; recommendation: first release prioritizes writing without unverified speech claims.
 
-## Verified GitHub baseline (2026-12-03)
+## Historical GitHub baseline (2026-12-03)
 Main: `30b5064b3e9e4028653cd2204f66d3f13b9f4f83`. [Main push CI](https://github.com/Rofikali/language-platform/actions/runs/46863115237) passed. PR-base job intentionally skipped on push. Recent evidence reconciled directly from PR metadata, job conclusions and candidate logs:
 
 | ADR | PR | Merge SHA | PR run | Candidate / baseline jobs (success) | Tests | Cache |
@@ -32,3 +32,6 @@ Main: `30b5064b3e9e4028653cd2204f66d3f13b9f4f83`. [Main push CI](https://github.
 | Authorization | Explicit owner go/no-go for exact candidate and provider; noindex until public launch approval, smoke and rollback evidence | Owner |
 
 For each observation record gate, source SHA, date, reviewer/device/browser, synthetic fixture, expected/actual result (PASS/FAIL/NOT RUN), evidence reference, limitations and remediation. No private text/audio in public logs or issues. Do not use evaluation labels to train and test the same dictionary. Automated tests are not physical-device, linguistic, legal or hosting signoff. See [evidence matrix](evidence-matrix.md) and [release runbook](../../operations/release.md). No automatic upload.
+
+## Subsequent verified integration
+PR #68 merged 7dd6907e25b3943ace968a18afb02a7dd13e2927; final CI 47033692951 candidate 144004515083 passed 245/245, exact baseline 144004515534 passed. Chromium observed 50 canonical static GETs and one conventional favicon probe, no other classified HTTP violation. HTTP smoke confirmed the favicon is denied (404). Main push CI 47033806164 static-checks succeeded; baseline intentionally skipped on push. Cache v23 unchanged. No public assets or release authorization changed.
