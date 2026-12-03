@@ -20,3 +20,6 @@ input:not([type=file]){border-radius:7px;background:inherit;color:inherit}
 button:hover:not(:disabled){background:var(--control-hover);color:var(--control-hover-text)}
 button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 @media(forced-colors:active){button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight;outline-offset:2px}}
+
+/* Native same-page notice disclosures keep document state intact. */
+#release-notices details{border:1px solid var(--control-border);border-radius:7px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}#release-notices summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}#release-notices summary:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}@media(forced-colors:active){#release-notices summary:focus-visible{outline-color:Highlight}}
