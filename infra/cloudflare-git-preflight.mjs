@@ -17,14 +17,29 @@ export function assertStaticConfiguration(config){
  assert.equal(typeof config.workers_dev,'boolean');
  assert.deepEqual(config.assets,{directory:'./public',html_handling:'auto-trailing-slash',not_found_handling:'none',run_worker_first:false},'Static assets only; no script, bindings or fallback');
 }
-export function assertApprovedBuild({register,config,commit,tree,env}){
+export function assertReleaseState(register,config){
  assertStaticConfiguration(config);
  assert.equal(register.schema,1);
  assert.equal(register.scope,'owner-approved-writing-only-static-preview');
- assert.equal(register.authorization,'AUTHORIZED','Publication blocked: release register is not authorized');
+ assert.ok(['NOT_AUTHORIZED','AUTHORIZED'].includes(register.authorization),'Invalid release authorization state');
+ assert.ok(Array.isArray(register.gates),'Missing release gates');
  assert.deepEqual(register.gates.map(g=>g.id),gateIds);
- for(const gate of register.gates){assert.equal(gate.state,'APPROVED','Publication blocked: '+gate.id);assert.ok(typeof gate.evidence==='string'&&gate.evidence.trim().length>20);}
- assert.equal(config.workers_dev,true,'Publication endpoint requires reviewed enablement');
+ for(const gate of register.gates){
+  assert.ok(['PENDING','APPROVED'].includes(gate.state),'Invalid gate state: '+gate.id);
+  assert.ok(typeof gate.evidence==='string'&&gate.evidence.trim().length>20,'Missing gate evidence: '+gate.id);
+ }
+ assert.equal(register.gates[0].state,'APPROVED','Scope must remain approved');
+ if(register.authorization==='NOT_AUTHORIZED'){
+  assert.equal(register.gates.at(-1).state,'PENDING','Authorization gate must remain pending');
+  assert.equal(config.workers_dev,false,'Unapproved endpoint must remain disabled');
+ }else{
+  for(const gate of register.gates)assert.equal(gate.state,'APPROVED','Publication blocked: '+gate.id);
+  assert.equal(config.workers_dev,true,'Publication endpoint requires reviewed enablement');
+ }
+}
+export function assertApprovedBuild({register,config,commit,tree,env}){
+ assertReleaseState(register,config);
+ assert.equal(register.authorization,'AUTHORIZED','Publication blocked: release register is not authorized');
  assert.equal(env.WORKERS_CI_BRANCH,RELEASE_BRANCH,'Wrong production branch');
  assert.ok(sha.test(commit)&&hash.test(tree),'Invalid source/tree identity');
  assert.equal(env.WORKERS_CI_COMMIT_SHA,commit,'Provider source does not match checkout');

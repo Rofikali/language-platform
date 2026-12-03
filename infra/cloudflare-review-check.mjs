@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {assertStaticConfiguration,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
+import {assertReleaseState,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
 import {PUBLIC_FILES} from '../public/static-assets.js';
 import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
 import {inventoryInstalledToolchain} from './cloudflare-license-inventory.mjs';
@@ -13,12 +13,13 @@ const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
 const {commit,tree}=await verifyCheckout();
 const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
-assertStaticConfiguration(config);assert.equal(config.workers_dev,false);
+const register=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
+assertReleaseState(register,config);
 const blocked=spawnSync(process.execPath,['infra/cloudflare-git-preflight.mjs'],{
- env:{PATH:process.env.PATH,WORKERS_CI_BRANCH:RELEASE_BRANCH,WORKERS_CI_COMMIT_SHA:commit,LP_APPROVED_COMMIT:commit,LP_APPROVED_TREE_SHA256:tree},encoding:'utf8',timeout:30000
+ env:{PATH:process.env.PATH,WORKERS_CI_BRANCH:RELEASE_BRANCH,WORKERS_CI_COMMIT_SHA:commit,LP_APPROVED_COMMIT:'',LP_APPROVED_TREE_SHA256:''},encoding:'utf8',timeout:30000
 });
-assert.ifError(blocked.error);assert.equal(blocked.status,1);assert.match(blocked.stderr,/Publication blocked: release register is not authorized/);
-console.log('Actual build preflight PASS: exact checkout and matching synthetic identity still refuse unauthorized publication.');
+assert.ifError(blocked.error);assert.equal(blocked.status,1);assert.match(blocked.stderr,register.authorization==='NOT_AUTHORIZED'?/Publication blocked: release register is not authorized/:/No matching exact-source owner approval/);
+console.log('Actual build preflight PASS: exact checkout without external approval refuses publication.');
 const root=await mkdtemp(join(tmpdir(),'lp-wrangler-review-'));
 try{
  const tool=join(root,'infra/cloudflare-toolchain'),home=join(root,'home');
