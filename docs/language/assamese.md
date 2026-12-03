@@ -27,3 +27,8 @@ PR #59 merged b5eb7ff5086287b4088d33f542d38f8451df4a37; CI 46857116238 candidate
 
 ## Portable custom dictionary (ADR-0060)
 PR #60 merged d667947d7073d62b799723a7a9129f17107c466b; CI 46857557697 both jobs passed, candidate 143377944545 passed 220/220. Candidate adds explicit UTF-8 dictionary draft import and active custom snapshot export in the Free static editor. Existing parser limits and mapping semantics unchanged; imported file must validate before replacing draft; Apply is separate; previous active dictionary unchanged on import, bad file or stale read. Export excludes draft/built-ins, no automatic persistence, upload, model runtime or new dependencies. Shell v19->v20 with regenerated integrity manifest; offline actual Chromium File/Blob roundtrip and existing cache migration required. Experimental linguistic quality, physical-device evidence and release authorization remain pending. No user terminal work or deployment.
+
+
+## Static acceptance packet
+PR #69 merged 66158f11566e977abb5e047d40666d9477a30b7f; PR CI 47034759151 candidate job 144008057944 passed 249/249, exact base job 144008058444 passed; raw HTTP refusal/recovery and Chromium 50 static GETs plus one denied favicon probe passed; cache v23 unchanged. Main push CI 47034868726 static-checks job 144008423800 succeeded. No public assets or runtime hosting change.
+See [static acceptance packet](../releases/free/static-acceptance-packet.md) for source-bound native-language, physical-device, rights and owner decision worksheets. Reviewer decisions remain pending; no deployment, spend or release authorization. Refresh affected evidence on asset or scope change.

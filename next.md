@@ -139,3 +139,8 @@ Initial PR #68 run 47033488778: exact baseline passed, candidate unit suite 244/
 
 ## Canonical local preview HTTP admission (ADR-0067)
 The development-only loopback server now proposes exact raw origin-form allowlist matching, GET only, no request body framing (except explicit Content-Length: 0), no query, fragment, aliases, absolute targets or normalization. Reject unsupported method with 405 and Allow: GET, framed body with 400, unknown/noncanonical route with 404, expectation requests with 417 without sending 100 Continue. Rejected requests close the connection and use fixed no-store text, no user target/body echo. Unit and real HTTP smoke exercise negative requests, exact registry success, refusal followed by recovery. No public assets, production CDN configuration, dependency or cache version change. This is a local verification boundary, not proof that a hosting provider applies the same policy. See ADR-0067; no release or spending authorization.
+
+
+## Static acceptance packet
+PR #69 merged 66158f11566e977abb5e047d40666d9477a30b7f; PR CI 47034759151 candidate job 144008057944 passed 249/249, exact base job 144008058444 passed; raw HTTP refusal/recovery and Chromium 50 static GETs plus one denied favicon probe passed; cache v23 unchanged. Main push CI 47034868726 static-checks job 144008423800 succeeded. No public assets or runtime hosting change.
+See [static acceptance packet](docs/releases/free/static-acceptance-packet.md) for source-bound native-language, physical-device, rights and owner decision worksheets. Reviewer decisions remain pending; no deployment, spend or release authorization. Refresh affected evidence on asset or scope change.
