@@ -1,0 +1,3 @@
+# ADR-0088 — Owner acceptance observations and targeted remaining evidence
+
+Status: owner reports five activities complete; release not authorized. Preserve exact statement and machine-readable distinction between completion and outcome in [owner acceptance](../releases/free/owner-acceptance-2026-12-03.md). Bind observed repository identity separately from unprovided owner-tested identity. Record latest actual CI and scoped official-source legal/cost triage; do not infer PASS, exemption or final notice approval. No duplicate checklist; request only missing observations or decisions. All gates and guard retained. No public bytes or account change. Both CI checks required.
