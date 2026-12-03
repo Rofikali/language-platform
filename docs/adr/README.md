@@ -142,3 +142,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0073 Owner account confirmation and deployment toolchain](0073-cloudflare-account-toolchain.md)
 
 - [0074 Actual local Cloudflare asset-runtime review](0074-cloudflare-local-runtime.md)
+
+- [0075 Source-bound current release acceptance](0075-current-release-acceptance.md)

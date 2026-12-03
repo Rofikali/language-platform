@@ -1,10 +1,12 @@
 # Draft terms and support — NOT APPROVED FOR PUBLICATION
 
+> **Current release review (v25):** use [the current acceptance packet](current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
+
 Proposed for the Free static prototype only. No effective date, verified operator identity or approved contact yet. Independent review and explicit owner approval required.
 
 ## Proposed terms
 
-The tool provides free browser-based writing and document utilities. It is a prototype, not an approved Assamese keyboard standard, professional translation service, official form generator or translation service. Speech recognition, microphone and WAV analysis are excluded from the approved first release. Review and correct outputs before relying on them. Generic writing templates are starting points and are not legal advice. File exports and print layouts depend on browser, fonts and document readers; retain copies and check the result.
+The tool provides free browser-based writing and document utilities. It is a prototype, not an approved Assamese keyboard standard, professional translation service or official form generator. Speech recognition, microphone and WAV analysis are excluded from the approved first release. Review and correct outputs before relying on them. Generic writing templates are starting points and are not legal advice. File exports and print layouts depend on browser, fonts and document readers; retain copies and check the result.
 
 You control the text and files you choose to process and should have authority to use them. Do not use the tool to violate others' rights or applicable law. The application does not require an account or claim ownership of your documents. Source-code licensing and redistribution rights are a separate matter; no third-party or project source license is granted by these draft terms.
 

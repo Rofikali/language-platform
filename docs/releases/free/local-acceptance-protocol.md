@@ -1,10 +1,12 @@
 # Writing-only release — local acceptance protocol
 
+> **Current release review (v25):** use [the current acceptance packet](current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
+
 Status: NOT AUTHORIZED FOR PUBLICATION. Owner has approved scope, not release. This is a procedure for independent reviewer observations; no results pre-filled. Use synthetic fixtures only.
 
 ## 1. Exact local source and review candidate
 
-On a Linux review machine or authorized local development environment with Git, Node 22, pinned pnpm 10.32.0 and Chrome available, use a new checkout, not a working directory containing private files. Record source SHA and browser/OS versions. The reference public tree is the current writing-only v24 inventory in [observed-candidate-0068.json](observed-candidate-0068.json). New source revisions require their own exact manifest; same public tree digest can support unchanged-asset comparisons but does not itself approve a new release.
+On a Linux review machine or authorized local development environment with Git, Node 22, pinned pnpm 10.32.0 and Chrome available, use a new checkout, not a working directory containing private files. Record source SHA and browser/OS versions. The current observed writing-only v25 inventory is [observed-candidate-0074.json](observed-candidate-0074.json). New source revisions require their own exact manifest; same public tree digest can support unchanged-asset comparisons but does not itself approve a new release.
 
 ```sh
 git clone https://github.com/Rofikali/language-platform.git lp-review
