@@ -1,6 +1,6 @@
 # ADR-0077 — Release gate transition validation
 
-Status: candidate; no deployment authorization.
+Status: merged and CI verified; no deployment authorization.
 
 
 ## Release gate transition validation (ADR-0077)
@@ -8,3 +8,5 @@ PR #79 merged fd08638103e102b93fc753b2821851a457928c1b; PR CI 47046120417 jobs 1
 Prior tests hard-coded the current PENDING states; a legitimate partial gate approval would fail CI, and the review CLI assumed workers_dev must always be false. Validate gate schema, approved scope, exact ordered gate IDs and allowed states; allow independently evidenced partial approvals while NOT_AUTHORIZED and endpoint disabled. Authorization requires every gate approved, endpoint enabled, exact provider branch/commit and externally supplied owner-approved commit/tree digest. CI always invokes the real preflight without approval variables and requires refusal even if a future committed register is fully approved; retain current matching synthetic IDs refusal for unapproved register in pure tests. No live deploy command added, no gate or endpoint changed, no owner authorization inferred. Any future authorization state change requires reviewed PR and separate explicit exact-source owner authorization. Retain old provenance declarations and draft notices as historical records; independent legal/rights review remains mandatory. Hosted-only checks need separate owner-approved sequencing rather than circular claims of predeployment hosted evidence.
 
 Verify synthetic partial and fully approved register states, malformed/reordered/unknown gates, endpoint mismatch and missing external approval. Existing historical declarations retain their original states; tests must not force the current register to remain forever pending. Preserve explicit independent acceptance and production branch/exact hash guard. Both existing CI jobs required. Do not change actual register or config in this PR.
+
+PR #80 merged 9c073cf74093046162213d3a54d6e792a842db3d; PR CI 47046837146 jobs 144048578695 and 144048578368 succeeded; main CI 47046977846 job 144049057259 succeeded (264/264 tests), actual preflight without external approval refused and local Cloudflare HTTP/browser checks passed. Public tree unchanged: 31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555.

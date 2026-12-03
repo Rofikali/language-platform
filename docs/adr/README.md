@@ -148,3 +148,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0076 Owner provenance and deployment-toolchain license intake](0076-owner-provenance.md)
 
 - [0077 Release gate transition validation](0077-release-gate-transitions.md)
+
+- [0078 Browser persistence privacy review](0078-browser-persistence.md)

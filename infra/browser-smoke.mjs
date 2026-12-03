@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import {SHELL,CACHE_NAME} from '../public/offline-policy.js';
+import {SHELL_SHA256} from '../public/shell-integrity.js';
 import {classifyPageRequest} from './page-network-evidence.mjs';
 const chrome=process.env.CHROME_BIN||'google-chrome';
 console.log(execFileSync(chrome,['--version'],{encoding:'utf8'}).trim());
@@ -34,7 +35,35 @@ try{
  const exceptions=[];const requestCounts=new Map();
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text);else if(m.method==='Network.requestWillBeSent'){const kind=classifyPageRequest(m.params.request,origin);requestCounts.set(kind,(requestCounts.get(kind)||0)+1);}});
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.navigate',{url:origin+'/'});
+ async function assertPersistence(phase,cacheEnabled){
+  // Fresh isolated browser profile; record counts only, not actual user/cookie values.
+  const observed=await evaluate(`(async()=>{
+   const dbs=await indexedDB.databases(),names=(await caches.keys()).sort();
+   return {local:localStorage.length,session:sessionStorage.length,dbs:dbs.length,visibleCookies:document.cookie.length===0,cacheNames:names};
+  })()`);
+  assert.deepEqual(observed,{local:0,session:0,dbs:0,visibleCookies:true,cacheNames:cacheEnabled?[CACHE_NAME]:[]},phase+' application persistence');
+  const cookies=await send('Storage.getCookies');assert.ok(Array.isArray(cookies.cookies));
+  assert.equal(cookies.cookies.length,0,phase+' profile cookies (including HttpOnly)');
+  if(cacheEnabled){
+   const hashes=await evaluate(`(async()=>{
+    const c=await caches.open(${JSON.stringify(CACHE_NAME)}),result=[];
+    for(const req of await c.keys()){
+     const u=new URL(req.url),response=await c.match(req);
+     if(u.origin!==location.origin||u.search||u.hash||req.method!=='GET'||req.body!==null||!response||response.status!==200)throw Error('Unexpected cache entry metadata');
+     const bytes=await response.arrayBuffer();
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+     result.push([u.pathname,hash]);
+    }
+    return result.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+   })()`);
+   const expected=Object.entries(SHELL_SHA256).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+   assert.deepEqual(hashes,expected,phase+' exact cached bytes');
+  }
+  console.log('Browser persistence PASS: '+phase+'; storage/database/cookie counts zero; '+(cacheEnabled?'exact shell cache bytes':'no application cache')+'.');
+ }
+
  await until(()=>evaluate("!!document.querySelector('#keyboard button')"),'keyboard startup');
+ await assertPersistence('initial online load',false);
  assert.equal(await evaluate("document.querySelector('#language').value"),'as-IN');
  // A real redirect would be rejected by integrity precache; only canonical root is cached.
  assert.equal(await evaluate("fetch('/index.html',{redirect:'error'}).then(()=>false,()=>true)"),true,'canonical HTML alias actually redirects');
@@ -169,16 +198,22 @@ try{
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='';e.dispatchEvent(new Event('input'));e.focus()})()");
  await send('Input.insertText',{text:'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া'});
  assert.equal(await evaluate("document.querySelector('#editor').value"),'PRIVATE_SYNTHETIC_FIXTURE_76A অসমীয়া');
+ // Active custom dictionary canary plus document, before any offline cache exists.
+ assert.deepEqual(await evaluate("(()=>{const d=document.querySelector('#custom-lexicon'),r=document.querySelector('#roman');d.value='privacysynthetic=ঘৰ';document.querySelector('#apply-dictionary').click();r.value='privacysynthetic';r.dispatchEvent(new Event('input'));return {candidate:document.querySelector('#candidate').textContent,entries:document.querySelector('#dictionary-status').textContent}})()"),{candidate:'ঘৰ',entries:'1 custom entries active · 0 built-in keys overridden.'});
+ await assertPersistence('active online document and dictionary',false);
  await evaluate("document.querySelector('#enable-offline').click()");
  await until(()=>evaluate("!!navigator.serviceWorker.controller"),'offline worker activation');
  const cached=await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");return (await c.keys()).map(r=>new URL(r.url).pathname).sort()})()");
  assert.deepEqual(cached,[...SHELL].sort());
+ await assertPersistence('offline shell installed with active synthetic data',true);
  assert.equal(await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");for(const r of await c.keys())if((await (await c.match(r)).text()).includes('PRIVATE_SYNTHETIC_FIXTURE_76A'))return false;return true})()"),true,'document not in cached assets');
  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  // Explicit acknowledgement before the intentional synthetic offline reload.
  assert.equal(await evaluate("(()=>{const old=window.confirm;try{window.confirm=()=>true;document.querySelector('#acknowledge-saved').click();return document.querySelector('#acknowledge-saved').disabled;}finally{window.confirm=old}})()"),true);
  await send('Page.reload',{ignoreCache:false});
  await until(()=>evaluate("!navigator.onLine&&!!document.querySelector('#keyboard button')&&document.querySelector('#editor').value===''"),'offline reload');
+ assert.deepEqual(await evaluate("(()=>{const r=document.querySelector('#roman');r.value='privacysynthetic';r.dispatchEvent(new Event('input'));return {draft:document.querySelector('#custom-lexicon').value,status:document.querySelector('#dictionary-status').textContent,undo:document.querySelector('#undo').disabled,redo:document.querySelector('#redo').disabled,insert:document.querySelector('#use-candidate').disabled}})()"),{draft:'',status:'0 custom entries active · 0 built-in keys overridden.',undo:true,redo:true,insert:true});
+ await assertPersistence('offline reload resets tab data',true);
  assert.equal(await evaluate("(()=>{document.querySelector('#keyboard button').click();return document.querySelector('#editor').value})()"),'অ');
  // Offline document literal search and explicit replacement confirmation.
  assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('#editor');e.value='😀ৰৱ ৰৱ রৱ';e.dispatchEvent(new Event('input'));e.setSelectionRange(0,0);document.querySelector('#search-term').value='ৰৱ';document.querySelector('#find-next').click();return [e.selectionStart,e.selectionEnd]})()"),[2,4]);
@@ -257,6 +292,7 @@ try{
  }
  assert.equal(await evaluate("(async()=>{const c=await caches.open("+JSON.stringify(CACHE_NAME)+");for(const r of await c.keys())if((await (await c.match(r)).text()).includes('PDF_SYNTHETIC_31A'))return false;return true})()"),true,'print fixture not in cached assets');
  await evaluate("(()=>{const e=document.querySelector('#editor');e.value='ৰৱ';e.dispatchEvent(new Event('input'));delete window.lpPdfEvents;})()");
+ await assertPersistence('offline editing dictionary and exports',true);
  const axOffline=await assertAccessibleWriting();
  console.log('Accessibility tree offline PASS: '+JSON.stringify(axOffline)+'. Not screen-reader or physical-device certification.');
  // Writing scope remains excluded after the offline reload.
@@ -264,6 +300,12 @@ try{
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
  await evaluate("window.confirm=()=>true;document.querySelector('#disable-offline').click()");
  await until(()=>evaluate("(async()=>!(await navigator.serviceWorker.getRegistration('/'))&&!(await caches.keys()).includes("+JSON.stringify(CACHE_NAME)+"))()"),'cache removal');
+ await assertPersistence('offline cache removed',false);
+ await evaluate("(()=>{const e=document.querySelector('#editor');e.value='PRIVATE_SYNTHETIC_FINAL';e.dispatchEvent(new Event('input'));document.querySelector('#acknowledge-saved').click()})()");
+ await send('Page.reload',{ignoreCache:true});
+ await until(()=>evaluate("!!document.querySelector('#keyboard button')&&document.querySelector('#editor').value===''"),'online reload after removal');
+ assert.deepEqual(await evaluate("({draft:document.querySelector('#custom-lexicon').value,status:document.querySelector('#dictionary-status').textContent,undo:document.querySelector('#undo').disabled,redo:document.querySelector('#redo').disabled})"),{draft:'',status:'0 custom entries active · 0 built-in keys overridden.',undo:true,redo:true});
+ await assertPersistence('final online reload',false);
  assert.deepEqual(exceptions,[],'page JS errors');assert.ok(requestCounts.get('static-get')>0,'no observed HTTP static requests');assert.deepEqual([...requestCounts].filter(([kind])=>kind!=='static-get'&&kind!=='non-http'&&kind!=='favicon-probe'),[],'unexpected page HTTP request metadata');
  console.log('Page network evidence: static GETs='+requestCounts.get('static-get')+', conventional favicon probes='+(requestCounts.get('favicon-probe')||0)+'; all other HTTP metadata refused by assertion.');
  console.log('Browser smoke passed: Assamese/English typing, explicit dictionary suggestions, UTF-16 edits, UTF-8 import, undo/redo, unsaved-work guard, offline literal search, custom dictionary, Unicode inspection, templates, DOCX roundtrip, PDF generation, offline shell/removal, canonical page network evidence, excluded speech/audio controls absent. No physical device or linguistic signoff.');
