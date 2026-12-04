@@ -40,13 +40,15 @@ test('session blocker skips only a genuinely independent eligible task',()=>{
  assert.equal(planSession(r,obs,a.checkpoint,s).checkpoint.taskId,'C');
 });
 test('session planner stops at genuine owner blocker without bypassing dependencies',()=>{
- const r=JSON.parse(readFileSync(new URL('../infra/engineering/tasks.json',import.meta.url),'utf8'));
+ const r=reg(t('ENG-02',1,[],'accepted'),t('ENG-03',2,['ENG-02'],'accepted'),t('ENG-04',3,['ENG-03'],'accepted'),t('ENG-05',4,['ENG-04']),t('ENG-06',5,['ENG-05']),t('ENG-11',10,['ENG-06']));
  const selected=plan(r,obs).checkpoint;assert.equal(selected.taskId,'ENG-05');
  const s=session({taskId:'ENG-05',reason:'owner-environment'});
  const a=planSession(r,obs,selected,s);
  assert.equal(a.action,'hold');assert.equal(a.reason,'eligible-tasks-blocked');assert.equal(a.checkpoint,null);assert.deepEqual(a.session,s);
  assert.equal(buildGoalHandoff(r,obs,selected,s).action,'hold');
- const local=invoke(JSON.stringify({observation:obs,checkpoint:selected,session:s}));assert.equal(local.status,0,local.stderr);assert.deepEqual(JSON.parse(local.stdout),a);
+ const live=JSON.parse(readFileSync(new URL('../infra/engineering/tasks.json',import.meta.url),'utf8'));
+ const cp=plan(live,obs).checkpoint,report=cp?session({taskId:cp.taskId,reason:'owner-environment'}):session();
+ const local=invoke(JSON.stringify({observation:obs,checkpoint:cp,session:report}));assert.equal(local.status,0,local.stderr);assert.deepEqual(JSON.parse(local.stdout),planSession(live,obs,cp,report));
 });
 test('stale blockers and active PRs never silently authorize a new task',()=>{
  const r=reg(t('A',1),t('B',2)),s=session({taskId:'A',reason:'security'});
