@@ -75,3 +75,13 @@ test('invalid journal path returns fixed refusal and never grants advisory succe
  const {t}=fixture(),d=await mkdtemp(join(tmpdir(),'lp-refused-'));
  try{await chmod(d,0o755);const out=await runEventCli(['99','123','1','--reserve',d],'synthetic-token',{makeTransport:()=>t});assert.equal(out.exitCode,2);assert.deepEqual(out.result,{action:'reconcile',reason:'journal-unavailable'});await assert.rejects(()=>readFile(join(d,'run-123-attempt-1.json')),{code:'ENOENT'});}finally{await rm(d,{recursive:true,force:true});}
 });
+
+test('freshness recheck accepts reversed API job order but rejects changed job identity',async()=>{
+ let {t,state}=fixture();let calls=0;const read=t.read;
+ t.read=async path=>{if(path.includes('/jobs?')&&++calls===3)state.jobs.reverse();return read(path);};
+ assert.equal((await processEvent(t,req)).action,'review');
+ ({t,state}=fixture());calls=0;const again=t.read;
+ t.read=async path=>{if(path.includes('/jobs?')&&++calls===3)state.jobs[0].id=99;return again(path);};
+ assert.deepEqual(await processEvent(t,req),{action:'reconcile',reason:'evidence-became-stale'});
+});
+
