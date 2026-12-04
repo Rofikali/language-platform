@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "REVIEW_ONLY_PUBLIC_RIGHTS_DELTA",
+  "baselineManifest": "observed-candidate-0074.json",
+  "currentManifest": "observed-candidate-0114.json",
+  "baselinePublicTreeSha256": "31cb685003535930d34a2c3a97123e23779101630ff1a37d541b2c4fed66e555",
+  "currentPublicTreeSha256": "3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070",
+  "unchangedCount": 14,
+  "changed": [
+    {
+      "path": "index.html",
+      "review": "Bilingual operator and notice disclosures; AI-assisted text, native equivalence and operational/legal facts pending."
+    },
+    {
+      "path": "offline-policy.js",
+      "review": "Cache name generation v25 to v27 only."
+    },
+    {
+      "path": "shell-integrity.js",
+      "review": "Generation and hashes for changed committed application shell bytes only."
+    },
+    {
+      "path": "style.css",
+      "review": "Native disclosure layout, minimum target height and focus styles only."
+    }
+  ],
+  "newAssets": [],
+  "removedAssets": [],
+  "ownerProvenancePreviouslyReceived": true,
+  "sourceLicensePreviouslySelected": true,
+  "thirdPartyBrowserRuntimeDependencyAdded": false,
+  "rightsClearance": "PENDING",
+  "authorization": "REVIEW_ONLY_NOT_DEPLOYABLE"
+}

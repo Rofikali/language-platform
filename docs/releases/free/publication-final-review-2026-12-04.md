@@ -1,5 +1,8 @@
 # Language Platform Free — focused publication handoff
 
+## Shared operational evidence reuse (ADR-0112; 2026-12-04)
+Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
+
 Status REVIEW ONLY / NOT AUTHORIZED / NOT DEPLOYED. Owner requests fastest responsible publication; Codex is unavailable and not a product-release dependency. Suspend further harness work; no new features or repeated unrelated tests. Retain the approved Assamese-first writing-only scope, Free infrastructure and all release gates.
 
 ## Verified technical baseline
