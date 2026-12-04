@@ -202,3 +202,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0103 Fail-closed live event CLI diagnostics](0103-live-acceptance-diagnostics.md)
 
 - [0104 Canonical event observations and acceptance hold](0104-canonical-event-observations.md)
+
+- [0105 ENG-04 live acceptance](0105-eng04-live-acceptance.md)

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "date": "2026-12-04",
+  "source": "OWNER_REPORTED_CODESPACES_TRANSCRIPT",
+  "environment": {
+    "kind": "GitHub Codespaces",
+    "node": "v24.22.2",
+    "declaredNodeRange": ">=22",
+    "ciNode": "22",
+    "checkout": "b470a00e650797a4073223eaa54e2feaf481d259"
+  },
+  "observation": {
+    "version": 1,
+    "repository": "Rofikali/language-platform",
+    "key": "47294850926:1",
+    "prNumber": 108,
+    "runId": 47294850926,
+    "attempt": 1,
+    "head": "b470a00e650797a4073223eaa54e2feaf481d259",
+    "base": "7ebcbb75d05993ebc0f5ce1b7861f6833dca3fc7",
+    "candidate": "13f49fc4ae6db0a11addf27229503b549cfbceb3",
+    "candidateJob": 144911804796,
+    "baseJob": 144911805141,
+    "conclusions": {
+      "static-checks": "success",
+      "verify-merged-source": "success"
+    }
+  },
+  "results": [
+    {
+      "test": "dry-run",
+      "action": "review",
+      "reason": "exact-checkout-evidence-advisory-only",
+      "exitCode": 0
+    },
+    {
+      "test": "reserve",
+      "action": "review",
+      "reason": "event-reserved-advisory-only",
+      "exitCode": 0
+    },
+    {
+      "test": "duplicate",
+      "action": "reconcile",
+      "reason": "event-already-reserved",
+      "exitCode": 2
+    }
+  ],
+  "priorNegative": {
+    "prNumber": 107,
+    "action": "reconcile",
+    "reason": "pr-identity-or-state",
+    "exitCode": 2
+  },
+  "independentReconciliation": {
+    "prStateBeforeMerge": "open",
+    "requiredJobsPassed": 2,
+    "candidateTestsPassed": 366,
+    "reviewThreads": 0,
+    "tree": "bd0e8ef028c7099d63b6a479665222ec4bea4fad",
+    "mergedMain": "ce2629264ecc053e39cb740fa461122916cb32a7",
+    "commentId": 7405782344,
+    "mainRun": 47296504294,
+    "mainConclusion": "success"
+  },
+  "limitations": [
+    "Owner-reported terminal output independently reconciled with GitHub, not direct terminal inspection.",
+    "Live Node 24, pinned CI Node 22; not broad compatibility certification.",
+    "No agent invocation, provider quota enforcement or release authorization."
+  ]
+}
