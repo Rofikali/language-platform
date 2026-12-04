@@ -44,3 +44,26 @@ export function planContinuation(registry, observation, checkpoint = null) {
   if (!task) return {action:'hold',reason:'no-eligible-task',checkpoint:null};
   return {action:'review-task',reason:'eligible-advisory-only',checkpoint:{version:1,main:observation.main,taskId:task.id}};
 }
+
+// Trusted session observations are explicit and revision-bound. They do not change the registry.
+const blockerReasons=['owner-environment','owner-authorization','security','quota-exhausted','quota-unknown','execution-limit','external-evidence'];
+export function planSessionContinuation(registry,observation,checkpoint,session){
+ const baseline=planContinuation(registry,observation,checkpoint);
+ if(!only(session,['version','main','blockers'])||session.version!==1||!sha(session.main)||!Array.isArray(session.blockers)||session.blockers.length>128)throw Error('invalid-session-blockers');
+ const tasks=validateRegistry(registry);
+ const seen=new Set();
+ const eligible=[...tasks.values()].filter(t=>t.authorized&&t.status==='ready'&&t.dependsOn.every(d=>tasks.get(d).status==='accepted'))
+  .sort((a,b)=>a.priority-b.priority||(a.id<b.id?-1:a.id>b.id?1:0));
+ for(const b of session.blockers){
+  if(!only(b,['taskId','reason'])||!id(b.taskId)||!tasks.has(b.taskId)||seen.has(b.taskId)||!blockerReasons.includes(b.reason))throw Error('invalid-session-blocker');
+  seen.add(b.taskId);
+ }
+ if(session.main!==observation.main)return {action:'reconcile',reason:'stale-session-blockers',checkpoint:null};
+ if(session.blockers.some(b=>!eligible.some(t=>t.id===b.taskId)))return {action:'reconcile',reason:'session-blocker-task-not-eligible',checkpoint:null};
+ const evidence={version:1,main:observation.main,blockers:[...session.blockers].sort((a,b)=>a.taskId<b.taskId?-1:a.taskId>b.taskId?1:0).map(b=>({...b}))};
+ if(baseline.action!=='review-task'||!seen.has(baseline.checkpoint.taskId))return {...baseline,session:evidence};
+ // Only independently eligible registry tasks may be selected. Never promote a dependency.
+ const next=eligible.find(t=>!seen.has(t.id));
+ if(!next)return {action:'hold',reason:'eligible-tasks-blocked',checkpoint:null,session:evidence};
+ return {action:'review-task',reason:'independent-task-after-blocker',checkpoint:{version:1,main:observation.main,taskId:next.id},session:evidence};
+}

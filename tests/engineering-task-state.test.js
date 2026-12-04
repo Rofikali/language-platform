@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
-import {validateRegistry,planContinuation as plan} from '../infra/engineering/task-state.mjs';
+import {validateRegistry,planContinuation as plan,planSessionContinuation as planSession} from '../infra/engineering/task-state.mjs';
 const t=(id,priority,dependsOn=[],status='ready',authorized=true)=>({id,priority,dependsOn,status,authorized});
 const reg=(...tasks)=>({version:1,tasks});
 const obs={main:'a'.repeat(40),openIntegrationPRs:0};
@@ -28,4 +28,34 @@ test('recorded handoff refuses stale checkpoint and selects reconciled task',()=
  assert.equal(plan(accepted,e.observation).checkpoint.taskId,'ENG-03');
  const current=JSON.parse(readFileSync(new URL('../infra/engineering/tasks.json',import.meta.url),'utf8'));
  assert.equal(validateRegistry(current).get('ENG-02').status,'accepted');
+});
+
+import {buildGoalHandoff} from '../infra/engineering/codex-goal-handoff.mjs';
+
+const session=(...blockers)=>({version:1,main:obs.main,blockers});
+test('session blocker skips only a genuinely independent eligible task',()=>{
+ const r=reg(t('A',1),t('B',2,['A']),t('C',3)),s=session({taskId:'A',reason:'owner-environment'});
+ const a=planSession(r,obs,plan(r,obs).checkpoint,s);
+ assert.equal(a.reason,'independent-task-after-blocker');assert.equal(a.checkpoint.taskId,'C');assert.deepEqual(a.session,s);assert.equal(r.tasks[0].status,'ready');
+ assert.equal(planSession(r,obs,a.checkpoint,s).checkpoint.taskId,'C');
+});
+test('session planner stops at genuine owner blocker without bypassing dependencies',()=>{
+ const r=JSON.parse(readFileSync(new URL('../infra/engineering/tasks.json',import.meta.url),'utf8'));
+ const selected=plan(r,obs).checkpoint;assert.equal(selected.taskId,'ENG-05');
+ const s=session({taskId:'ENG-05',reason:'owner-environment'});
+ const a=planSession(r,obs,selected,s);
+ assert.equal(a.action,'hold');assert.equal(a.reason,'eligible-tasks-blocked');assert.equal(a.checkpoint,null);assert.deepEqual(a.session,s);
+ assert.equal(buildGoalHandoff(r,obs,selected,s).action,'hold');
+ const local=invoke(JSON.stringify({observation:obs,checkpoint:selected,session:s}));assert.equal(local.status,0,local.stderr);assert.deepEqual(JSON.parse(local.stdout),a);
+});
+test('stale blockers and active PRs never silently authorize a new task',()=>{
+ const r=reg(t('A',1),t('B',2)),s=session({taskId:'A',reason:'security'});
+ assert.equal(planSession(r,{...obs,main:'b'.repeat(40)},null,s).reason,'stale-session-blockers');
+ assert.equal(planSession(r,{...obs,openIntegrationPRs:1},null,s).reason,'active-integration-pr');
+ assert.equal(planSession(r,obs,{version:1,main:'b'.repeat(40),taskId:'A'},s).reason,'stale-checkpoint');
+ r.tasks[0].status='accepted';assert.equal(planSession(r,obs,null,s).reason,'session-blocker-task-not-eligible');
+});
+test('session planner rejects arbitrary reason strings, unknown and duplicate task IDs',()=>{
+ const r=reg(t('A',1),t('B',2));
+ for(const s of [session({taskId:'A',reason:'arbitrary command'}),session({taskId:'Z',reason:'security'}),session({taskId:'A',reason:'security'},{taskId:'A',reason:'quota-unknown'}),{...session(),command:'run'}])assert.throws(()=>planSession(r,obs,null,s));
 });
