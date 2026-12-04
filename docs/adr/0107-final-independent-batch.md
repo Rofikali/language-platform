@@ -1,0 +1,3 @@
+# ADR-0107 — Complete the remaining independent foundation in one batch
+
+Owner requests combined implementation without repeated prompts. PR #110 merged 22eadf886656d3436c53436c6df2703dc9615e0e, main CI 47300723155 success. Add bounded historical GitHub collection, distinct workspace path checks, explicit quota refusal and immutable reported operational receipts. [Contract](../engineering/final-independent-batch.md). No automatic dispatch, actual isolation or provider-verified metrics claim. ENG-05 live Codex evidence deferred, ENG-06–11 dependencies unchanged. No workflow, product, dependency, credential, release or financial change. Design security audit remains blocked. Scoped reviewed rollback; retain local evidence.

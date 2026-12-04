@@ -1,7 +1,7 @@
 # Engineering operating contract
 
-## Current engineering checkpoint (ADR-0106)
-#109 merged 100ecc2b2d0d19f28fc4a1c69ff869283c1f2b36; main CI 47297209575 passed. ENG-04 accepted (ADR-0105). Owner deferred Codex testing; ENG-05 unaccepted. [ENG-06–11 preparation](docs/engineering/eng06-11-preparation.md): advisory evidence, portfolio planning and reported metrics; no dependency bypass, dispatch, spend, schedule or release. Earlier holds historical.
+## Current engineering checkpoint (ADR-0107)
+#110 merged 22eadf886656d3436c53436c6df2703dc9615e0e; main CI 47300723155 passed. ENG-04 accepted, ENG-05 live Codex deferred. [Combined foundation](docs/engineering/final-independent-batch.md): historical evidence, workspace separation, quota refusal and reported receipts. No acceptance bypass, actual dispatch, spend, schedule or release. Earlier checkpoints historical.
 
 ## ENG-04 live acceptance diagnostics (ADR-0103)
 ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority.
