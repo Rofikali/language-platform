@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## ENG-04 live acceptance diagnostics (ADR-0103)
+PR #106 merged 87dfc5c5f5b9a1e71bc78c323a4990f12b1d6d42; both PR jobs passed, [main CI](https://github.com/Rofikali/language-platform/actions/runs/47125014504) 360/360, public tree unchanged. ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority.
+
 ## Operator recovery inspection (ADR-0102)
 PR #105 merged d242519882d8b78f83792d1a74d6c781eb6976bd; [CI 47123953499](https://github.com/Rofikali/language-platform/actions/runs/47123953499) candidate 356/356, base 354/354; same public tree. Main push 47124289873 observed pending at preparation. ADR-0102: read-only operator recovery inspection reconciles active lease, exact persisted history, current trusted Git observation and advisory wall-clock expiry. All outcomes require reconciliation; no PID takeover, signal, mutation, release, auto-retry, dispatch or acceptance. ENG-04 live CLI remains outstanding; ENG-05 blocked, ENG-06 gated.
 

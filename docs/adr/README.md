@@ -198,3 +198,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0101 Execution history bounds and strict persisted evidence](0101-execution-history-bounds.md)
 
 - [0102 Read-only interrupted-execution inspection](0102-recovery-inspection.md)
+
+- [0103 Fail-closed live event CLI diagnostics](0103-live-acceptance-diagnostics.md)
