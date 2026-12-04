@@ -38,7 +38,7 @@
     {
       "id": "source",
       "state": "PENDING",
-      "evidence": "v27 bilingual draft candidate: exact new manifest and both CI checks required. Owner policy approval in principle is not final notice or exact source approval; v26 historical."
+      "evidence": "Observed v27 review-only manifest at PR #114 merged main b4eb06e6569236fce99cfaf0a65910344c15319e, CI 47306055643 393/393 and both PR jobs passed; 18 assets 87389 bytes, tree 3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070. Exact historical blob recheck added; final non-draft bytes and approved final source remain pending."
     },
     {
       "id": "language",
@@ -63,17 +63,17 @@
     {
       "id": "security",
       "state": "PENDING",
-      "evidence": "Owner reports completed testing satisfactory and provider security/settings review complete. Actual CI/source evidence available; account MFA/access/settings, residual risk acceptance and hosted behavior not supplied. Escalate material unresolved risks; do not infer source or account clearance."
+      "evidence": "Exact main 47306055643 393/393, 134 deployment dependencies with zero known audit advisories, local Cloudflare byte/headers/MIME/denied paths and browser offline checks passed. Actual account MFA/access, applicable logging and residual risk disposition, and hosted checks outstanding. No implied clearance."
     },
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Owner previously reported Workers Free active, no paid subscriptions, no named Worker, and completed billing/security/provider settings verification; latest aggregate completed tests satisfactory. Specific setting values and deployment configuration not supplied. Provider generic documentation confirms production branch builds and opt-in preview builds; exact approved Git configuration, logging/retention and staged actual hosting verification pending. No deployment authorization."
+      "evidence": "Owner previously confirmed Free, no paid subscriptions and no named Worker, and satisfactory completed settings review; actual current account settings/usage, Git connection and hosted checks not supplied. Explicit optional Workers observability disabled in review configuration, not account change or legal logging disposition. Recheck Free build/observability limits, access, retention and approved first-publication sequence. No deployment."
     },
     {
       "id": "support",
       "state": "PENDING",
-      "evidence": "Owner approved support policy in principle including bilingual notice; connected Gmail profile matches inherited contact. Ordinary correspondence target 12 calendar months after last interaction; monthly review, Gmail Trash separate. Actual project routing/rehearsal, restricted access and final operational wording pending."
+      "evidence": "Owner selected bilingual support policy in principle and 12 calendar months after last interaction; Gmail contact matched by read-only profile on 2026-12-04. No matching Language Platform support labels found among four queried names; other naming not excluded. Project-specific routing and synthetic intake/retention rehearsal not run, restricted access and final operational commitments pending. No mailbox change."
     },
     {
       "id": "authorization",

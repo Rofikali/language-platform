@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Free publication priority (ADR-0111)
+ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. [Current release handoff](docs/releases/free/publication-final-review-2026-12-04.md).
+
 ## Explicit session continuation (ADR-0110)
 PR #113 merged 04dd4b516afa64c6f664859d388aa9eaed23cf25; both PR checks passed 389/389 candidate and 385/385 base; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47305249715) passed. ADR-0110: explicit revision-bound session blocker reports allow the advisory planner to skip only genuinely independent eligible tasks or hold with a precise reason. No registry promotion, dependency bypass, inferred execution authority, persistent automation or automatic retries. Reconcile fresh Git state and owner/environment evidence; no new spend, schedule, credentials or deployment.
 

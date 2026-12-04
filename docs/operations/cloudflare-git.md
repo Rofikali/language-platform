@@ -1,5 +1,8 @@
 # Cloudflare Free through GitHub — gated release plan
 
+## Free publication priority (ADR-0111)
+ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. See [current release handoff](../releases/free/publication-final-review-2026-12-04.md).
+
 ## Owner satisfactory test outcomes (ADR-0089; 2026-12-03)
 Owner explicitly reports all completed tests satisfactory, notice decision pending, additional observations not supplied. [Outcome addendum and focused notice decisions](../releases/free/owner-outcomes-2026-12-03.md) supplements the historical ADR-0088 completion report without overwriting it. Accept the owner-reported aggregate result as actual evidence for the completed language, typing/export and offline activities; do not repeat them without a material change or defect. No inferred device/OS/browser, tested source, individual D01–D12 coverage, provider setting values, legal clearance or notice approval. Prior PR #91 both CI jobs 144258094850/144258095466 passed and merged 4cd48722c31f1aada905806d038f567864fea808; public tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497 unchanged. New provider-reference wording is proposed only; existing public draft and guard remain unchanged. All gate states retained pending sufficient final evidence; no deployment or paid services.
 
