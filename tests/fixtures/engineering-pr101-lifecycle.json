@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "source": "connector-observed-historical-excerpts",
+  "request": {
+    "prNumber": 101,
+    "failed": {
+      "runId": 47119095796,
+      "attempt": 1,
+      "candidate": "7cbd901b9915909c88a95cb8ee2f91e9ad4e243c"
+    },
+    "repaired": {
+      "runId": 47119467931,
+      "attempt": 1,
+      "candidate": "e10cb0c36ffbdeffad2eba7c920219f1ad755bfd"
+    },
+    "push": {
+      "runId": 47119722945,
+      "attempt": 1
+    }
+  },
+  "responses": {
+    "/pulls/101": {
+      "number": 101,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "commits": 2,
+      "base": {
+        "ref": "main",
+        "sha": "6392c37432470b8c236a069dead243d6450abe78",
+        "repo": {
+          "id": 1479106607,
+          "full_name": "Rofikali/language-platform"
+        }
+      },
+      "head": {
+        "ref": "engineering/checkout-proof-hardening",
+        "sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e",
+        "repo": {
+          "id": 1479106607,
+          "full_name": "Rofikali/language-platform"
+        }
+      },
+      "merge_commit_sha": "68f0515cf475d94d978f3b90887b78a604a10da0"
+    },
+    "/pulls/101/commits?per_page=100": [
+      {
+        "sha": "9bb8824f6907901578053ced6ad7aa0d84c820f4"
+      },
+      {
+        "sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e"
+      }
+    ],
+    "/git/ref/heads/main": {
+      "object": {
+        "sha": "619947fade9eec07e7ca953a9f397eba4bebaf05"
+      }
+    },
+    "/git/commits/7cbd901b9915909c88a95cb8ee2f91e9ad4e243c": {
+      "sha": "7cbd901b9915909c88a95cb8ee2f91e9ad4e243c",
+      "tree": {
+        "sha": "ab8588b3a3ab65cabec71f8ac1eddc358849cbfe"
+      },
+      "parents": [
+        {
+          "sha": "6392c37432470b8c236a069dead243d6450abe78"
+        },
+        {
+          "sha": "9bb8824f6907901578053ced6ad7aa0d84c820f4"
+        }
+      ]
+    },
+    "/git/commits/e10cb0c36ffbdeffad2eba7c920219f1ad755bfd": {
+      "sha": "e10cb0c36ffbdeffad2eba7c920219f1ad755bfd",
+      "tree": {
+        "sha": "d06f1db095e707a93e3112ece0853ffc7342f70d"
+      },
+      "parents": [
+        {
+          "sha": "6392c37432470b8c236a069dead243d6450abe78"
+        },
+        {
+          "sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e"
+        }
+      ]
+    },
+    "/git/commits/68f0515cf475d94d978f3b90887b78a604a10da0": {
+      "sha": "68f0515cf475d94d978f3b90887b78a604a10da0",
+      "tree": {
+        "sha": "d06f1db095e707a93e3112ece0853ffc7342f70d"
+      },
+      "parents": [
+        {
+          "sha": "6392c37432470b8c236a069dead243d6450abe78"
+        },
+        {
+          "sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e"
+        }
+      ]
+    },
+    "/actions/runs/47119095796": {
+      "id": 47119095796,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "workflow_id": 436797715,
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "9bb8824f6907901578053ced6ad7aa0d84c820f4",
+      "head_branch": "engineering/checkout-proof-hardening",
+      "status": "completed",
+      "conclusion": "failure",
+      "repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "head_repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "pull_requests": []
+    },
+    "/actions/runs/47119095796/attempts/1/jobs?per_page=100": {
+      "total_count": 2,
+      "jobs": [
+        {
+          "name": "static-checks",
+          "id": 144297980229,
+          "run_id": 47119095796,
+          "run_attempt": 1,
+          "head_sha": "9bb8824f6907901578053ced6ad7aa0d84c820f4",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:45:46Z",
+              "completed_at": "2026-12-03T13:45:51Z"
+            },
+            {
+              "name": "Assert event source revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:45:51Z",
+              "completed_at": "2026-12-03T13:45:52Z"
+            }
+          ]
+        },
+        {
+          "name": "verify-merged-source",
+          "id": 144297981077,
+          "run_id": 47119095796,
+          "run_attempt": 1,
+          "head_sha": "9bb8824f6907901578053ced6ad7aa0d84c820f4",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:45:45Z",
+              "completed_at": "2026-12-03T13:45:50Z"
+            },
+            {
+              "name": "Assert exact PR base source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:45:50Z",
+              "completed_at": "2026-12-03T13:45:50Z"
+            }
+          ]
+        }
+      ]
+    },
+    "/actions/runs/47119467931": {
+      "id": 47119467931,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "workflow_id": 436797715,
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e",
+      "head_branch": "engineering/checkout-proof-hardening",
+      "status": "completed",
+      "conclusion": "success",
+      "repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "head_repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "pull_requests": []
+    },
+    "/actions/runs/47119467931/attempts/1/jobs?per_page=100": {
+      "total_count": 2,
+      "jobs": [
+        {
+          "name": "static-checks",
+          "id": 144299287272,
+          "run_id": 47119467931,
+          "run_attempt": 1,
+          "head_sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:47:48Z",
+              "completed_at": "2026-12-03T13:47:52Z"
+            },
+            {
+              "name": "Assert event source revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:47:52Z",
+              "completed_at": "2026-12-03T13:47:52Z"
+            }
+          ]
+        },
+        {
+          "name": "verify-merged-source",
+          "id": 144299288298,
+          "run_id": 47119467931,
+          "run_attempt": 1,
+          "head_sha": "a6e1a2cd4a7f59c38fe8d24ac5bce2a8816f7a8e",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:47:47Z",
+              "completed_at": "2026-12-03T13:47:48Z"
+            },
+            {
+              "name": "Assert exact PR base source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:47:48Z",
+              "completed_at": "2026-12-03T13:47:48Z"
+            }
+          ]
+        }
+      ]
+    },
+    "/actions/runs/47119722945": {
+      "id": 47119722945,
+      "run_attempt": 1,
+      "event": "push",
+      "workflow_id": 436797715,
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "68f0515cf475d94d978f3b90887b78a604a10da0",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "head_repository": {
+        "id": 1479106607,
+        "full_name": "Rofikali/language-platform"
+      },
+      "pull_requests": []
+    },
+    "/actions/runs/47119722945/attempts/1/jobs?per_page=100": {
+      "total_count": 2,
+      "jobs": [
+        {
+          "name": "static-checks",
+          "id": 144300188265,
+          "run_id": 47119722945,
+          "run_attempt": 1,
+          "head_sha": "68f0515cf475d94d978f3b90887b78a604a10da0",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-03T13:49:14Z",
+              "completed_at": "2026-12-03T13:49:18Z"
+            },
+            {
+              "name": "Assert event source revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-03T13:49:18Z",
+              "completed_at": "2026-12-03T13:49:19Z"
+            }
+          ]
+        },
+        {
+          "name": "verify-merged-source",
+          "id": 144300190891,
+          "run_id": 47119722945,
+          "run_attempt": 1,
+          "head_sha": "68f0515cf475d94d978f3b90887b78a604a10da0",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    }
+  },
+  "workflowBlobs": {
+    "7cbd901b9915909c88a95cb8ee2f91e9ad4e243c": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d",
+    "e10cb0c36ffbdeffad2eba7c920219f1ad755bfd": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d",
+    "68f0515cf475d94d978f3b90887b78a604a10da0": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d",
+    "6392c37432470b8c236a069dead243d6450abe78": "87a4d42d0203f0c2ec5d9bdab7e8fce88b01585d"
+  },
+  "assertionLogs": {
+    "144297980229": "2026-12-03T13:45:51.7699308Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\n2026-12-03T13:45:51.7699844Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\u001b[0m\n2026-12-03T13:45:52.5187384Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:45:52.5187728Z env:\n2026-12-03T13:45:52.5187989Z   EXPECTED_SHA: 7cbd901b9915909c88a95cb8ee2f91e9ad4e243c\n2026-12-03T13:45:52.5188500Z ##[endgroup]\n2026-12-03T13:45:52.5262313Z 7cbd901b9915909c88a95cb8ee2f91e9ad4e243c",
+    "144297981077": "2026-12-03T13:45:50.1454944Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\n2026-12-03T13:45:50.1455960Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\u001b[0m\n2026-12-03T13:45:50.6405383Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:45:50.6405713Z env:\n2026-12-03T13:45:50.6406251Z   EXPECTED_SHA: 6392c37432470b8c236a069dead243d6450abe78\n2026-12-03T13:45:50.6406576Z ##[endgroup]\n2026-12-03T13:45:50.6504312Z 6392c37432470b8c236a069dead243d6450abe78",
+    "144299287272": "2026-12-03T13:47:52.5630182Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\n2026-12-03T13:47:52.5630764Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\u001b[0m\n2026-12-03T13:47:52.9782947Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:47:52.9783278Z env:\n2026-12-03T13:47:52.9783630Z   EXPECTED_SHA: e10cb0c36ffbdeffad2eba7c920219f1ad755bfd\n2026-12-03T13:47:52.9783977Z ##[endgroup]\n2026-12-03T13:47:52.9879299Z e10cb0c36ffbdeffad2eba7c920219f1ad755bfd",
+    "144299288298": "2026-12-03T13:47:48.9524370Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\n2026-12-03T13:47:48.9527457Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD && test -z \"$(git status --porcelain)\"\u001b[0m\n2026-12-03T13:47:48.9578103Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:47:48.9579223Z env:\n2026-12-03T13:47:48.9580404Z   EXPECTED_SHA: 6392c37432470b8c236a069dead243d6450abe78\n2026-12-03T13:47:48.9581745Z ##[endgroup]\n2026-12-03T13:47:48.9716057Z 6392c37432470b8c236a069dead243d6450abe78",
+    "144300188265": "2026-12-03T13:49:18.9321456Z ##[group]Run test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\n2026-12-03T13:49:18.9322013Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\" && git rev-parse HEAD\u001b[0m\n2026-12-03T13:49:19.5348917Z shell: /usr/bin/bash -e {0}\n2026-12-03T13:49:19.5349418Z env:\n2026-12-03T13:49:19.5349708Z   EXPECTED_SHA: 68f0515cf475d94d978f3b90887b78a604a10da0\n2026-12-03T13:49:19.5350123Z ##[endgroup]\n2026-12-03T13:49:19.5444221Z 68f0515cf475d94d978f3b90887b78a604a10da0"
+  }
+}

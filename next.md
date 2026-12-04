@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Historical lifecycle replay and CLI (ADR-0109)
+PR #112 merged 619947fade9eec07e7ca953a9f397eba4bebaf05; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47303695380) passed 385/385, public tree unchanged. ADR-0109: explicit read-only historical lifecycle CLI and PR #101 connector-observed assertion replay; exact failed/repaired/merged/push identities and pinned workflows. Replay is offline evidence, not live transport or independent Codex trial. ENG-05 remains deferred, ENG-06/11 dependency gates unchanged. No dispatch, new credentials, spend, deployment or schedule.
+
 ## Historical evidence compatibility (ADR-0108)
 PR #111 merged 892b7ddb44a2e69fea00f84957e14a9f88c94853; both [PR CI](https://github.com/Rofikali/language-platform/actions/runs/47301746854) checks passed, [main CI](https://github.com/Rofikali/language-platform/actions/runs/47301910112) 381/381. ENG-04 accepted; ENG-05 live Codex deferred. ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.
 
