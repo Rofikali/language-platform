@@ -69,3 +69,7 @@ Owner deferred Codex verification; ENG-05 still unaccepted. [ENG-06–11 prepara
 
 ## Combined independent foundation (ADR-0107)
 See [final independent batch](final-independent-batch.md). Historical GitHub evidence, workspace path separation, quota refusal and operational receipt preparation are advisory and synthetic-tested only. ENG-05 live acceptance and subsequent dependency gates remain; no dispatcher, spend, release or schedule.
+
+
+## Historical evidence compatibility (ADR-0108)
+ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.

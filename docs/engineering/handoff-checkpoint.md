@@ -27,3 +27,7 @@ ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, 
 
 ## Independent preparation (ADR-0106)
 Owner deferred Codex verification; ENG-05 still unaccepted. [ENG-06–11 preparation](eng06-11-preparation.md) adds advisory objective evidence validation, ordered portfolio planning and explicit unknown metrics. No acceptance promotion or dispatcher; historical portfolio observations require live reconciliation.
+
+
+## Historical evidence compatibility (ADR-0108)
+ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.

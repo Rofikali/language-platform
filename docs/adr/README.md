@@ -208,3 +208,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0106 Deferred Codex and portfolio preparation](0106-deferred-codex-portfolio-preparation.md)
 
 - [0107 Final independent batch](0107-final-independent-batch.md)
+
+- [0108 Historical evidence compatibility and duplicate run refusal](0108-historical-evidence-compatibility.md)

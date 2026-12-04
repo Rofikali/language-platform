@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Historical evidence compatibility (ADR-0108)
+ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.
+
 ## Current engineering checkpoint (ADR-0107)
 #110 merged 22eadf886656d3436c53436c6df2703dc9615e0e; main CI 47300723155 passed. ENG-04 accepted, ENG-05 live Codex deferred. [Combined foundation](docs/engineering/final-independent-batch.md): historical evidence, workspace separation, quota refusal and reported receipts. No acceptance bypass, actual dispatch, spend, schedule or release. Earlier checkpoints historical.
 

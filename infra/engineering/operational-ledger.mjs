@@ -10,6 +10,7 @@ async function privateDir(path){
  if(await realpath(d)!==d||!s.isDirectory()||s.uid!==process.getuid()||(s.mode&0o777)!==0o700)throw Error('ledger-directory-refused');return d;
 }
 const name=n=>'objective-pr-'+n+'.json';
+const runKeys=p=>[p.failed?.runId,p.repaired?.runId,p.merge?.pushRunId];
 async function records(d){
  const list=[];let count=0;
  for await(const e of await opendir(d)){
@@ -26,7 +27,15 @@ export async function appendObjectiveReceipt(directory,registry,packet){
  const d=await privateDir(directory),existing=await records(d);
  if(existing.length>=COUNT)throw Error('ledger-capacity');
  // Single cooperating writer required; O_EXCL prevents duplicate PR reservation.
- for(const p of existing){if(assessObjectiveEvidence(registry,p).action!=='review-evidence'||p.source==='synthetic')throw Error('ledger-record-invalid');if(p.prNumber===packet.prNumber||p.objectiveId===packet.objectiveId)return {action:'reconcile',reason:'objective-already-recorded'};}
+ const ids=new Set(),prs=new Set(),runs=new Set();
+ for(const p of existing){
+  if(assessObjectiveEvidence(registry,p).action!=='review-evidence'||p.source==='synthetic')throw Error('ledger-record-invalid');
+  const keys=runKeys(p);
+  if(ids.has(p.objectiveId)||prs.has(p.prNumber)||keys.some(k=>runs.has(k)))throw Error('ledger-reconciliation-required');
+  ids.add(p.objectiveId);prs.add(p.prNumber);keys.forEach(k=>runs.add(k));
+ }
+ if(prs.has(packet.prNumber)||ids.has(packet.objectiveId))return {action:'reconcile',reason:'objective-already-recorded'};
+ if(runKeys(packet).some(k=>runs.has(k)))return {action:'reconcile',reason:'objective-run-already-recorded'};
  const bytes=JSON.stringify(packet)+'\n';if(Buffer.byteLength(bytes)>MAX)throw Error('ledger-record-too-large');
  let h;try{h=await open(join(d,name(packet.prNumber)),constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);}catch(e){if(e.code==='EEXIST')return {action:'reconcile',reason:'objective-already-recorded'};throw e;}
  try{await h.writeFile(bytes,'utf8');await h.sync();}finally{await h.close();}
@@ -38,7 +47,7 @@ export async function summarizeObjectiveReceipts(directory,registry){
  let interventions=0,spend=0,quota=0,unknownSpend=0,unknownQuota=0;
  for(const p of list){
   const a=assessObjectiveEvidence(registry,p);
-  const keys=[p.failed?.runId,p.repaired?.runId,p.merge?.pushRunId];
+  const keys=runKeys(p);
   if(a.action!=='review-evidence'||p.source==='synthetic'||ids.has(p.objectiveId)||prs.has(p.prNumber)||keys.some(k=>runs.has(k)))throw Error('ledger-reconciliation-required');
   ids.add(p.objectiveId);prs.add(p.prNumber);keys.forEach(k=>runs.add(k));const q=p.measurements;interventions+=q.manualInterventions;
   if(q.additionalSpendPaise===null)unknownSpend++;else spend+=q.additionalSpendPaise;
