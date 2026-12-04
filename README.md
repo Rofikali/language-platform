@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Shared Free publication evidence (ADR-0112)
+ADR-0112: owner directs reuse of IMGENGINE Free completed evidence. Pin shared account/operator/Gmail observations and explicit limitations; do not repeat completed shared exercises, import IMGENGINE assets, hosting method or release authority. Language Platform rights delta 14/18 unchanged, four notice/cache/style changes. See [shared evidence](docs/releases/free/shared-operator-evidence-2026-12-04.md). All release gates and draft/endpoint refusal remain; Codex not needed.
+
 ## Free publication priority (ADR-0111)
 ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. [Current release handoff](docs/releases/free/publication-final-review-2026-12-04.md).
 

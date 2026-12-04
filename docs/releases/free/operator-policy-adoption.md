@@ -1,5 +1,8 @@
 # Language Platform Free — inherited operator and launch policy
 
+## Shared operational evidence reuse (ADR-0112; 2026-12-04)
+Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
+
 ## Owner acceptance observations (ADR-0088; 2026-12-03)
 Owner reports completion of all five checklist activities: Assamese palette/dictionary/templates, physical typing and TXT/DOCX/PDF exports, offline operation, notice review, and Cloudflare billing/security/provider settings verification. [Exact owner statement and remaining evidence](owner-acceptance-2026-12-03.md) records COMPLETED_BY_OWNER, not an inferred PASS, final notice approval, actual tested revision/device, provider setting values or legal clearance. Do not ask for the same activities again; request only missing results, limitations or decisions. PR #90 merged 299abf62932b8bacd255cf6d8b74b42ee85f242c; main CI 47106424295 job 144253334506 passed 287/287; unchanged v26 public tree dc94d904d4955eb69add653a6854a7cd5e5bd24df756dafb6f99ce9ccb08a497, 18 assets, 71,512 bytes. Official-source legal applicability note distinguishes phased DPDP commencement and CERT-In entity scope; no assumed exemption. All gate states and publication guard remain unchanged. No public asset, account, mailbox or paid service mutation. No deployment.
 

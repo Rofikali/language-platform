@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "kind": "SHARED_OPERATIONAL_EVIDENCE_REVIEW_ONLY",
+  "source": {
+    "repository": "Rofikali/imgengine",
+    "commit": "560bd66c77d1f06d994331eb671b4ee85d6ac2d5",
+    "files": [
+      {
+        "path": "docs/releases/free/v1.0.0/evidence-matrix.md",
+        "blob": "b15710d545da269d3cdb4d4ac69f2772b0d91c61"
+      },
+      {
+        "path": "docs/releases/free/v1.0.0/owner-compliance-register.md",
+        "blob": "e639783758bfc20a3018cab13fff948a64af5011"
+      },
+      {
+        "path": "docs/releases/free/v1.0.0/operator-review.md",
+        "blob": "0063d792fee90c07eb4e9db36d83c2654977d340"
+      },
+      {
+        "path": "docs/releases/free/v1.0.0/F5_LIVE_RECON_2026-11-28.md",
+        "blob": "359d7a1cd133f41ae60cd403cec90e5bcc0059e1"
+      },
+      {
+        "path": "docs/releases/free/v1.0.0/release-manifest.json",
+        "blob": "0b992cbaa53ad8cd01bc6d1088efd79db92d8ac1"
+      }
+    ]
+  },
+  "target": {
+    "repository": "Rofikali/language-platform",
+    "observedMain": "66dcc655ccf49ad8261a6d82bfff923dade94d52",
+    "publicTreeSha256": "3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070",
+    "sourceAuthorization": "NOT_AUTHORIZED"
+  },
+  "ownerDirection": "Reuse IMGENGINE Free completed evidence rather than repeat shared tasks; prepare Language Platform for release.",
+  "account": {
+    "observedDate": "2026-11-23",
+    "source": "OWNER_REPORTED_HISTORICAL_ACCOUNT_REVIEW",
+    "workersFree": true,
+    "paidSubscriptionsListed": false,
+    "paymentMethodListed": false,
+    "userMfaEnabled": true,
+    "accountWideMfaEnforced": false,
+    "memberCount": 1,
+    "role": "Super Administrator",
+    "auditLogsAccessible": true,
+    "configuredRumSites": 0,
+    "billableUsagePeriod": null,
+    "billableCharges": null,
+    "latestAccountStateVerified": false
+  },
+  "mailbox": {
+    "sharedProfileMatch": true,
+    "profileObservationDate": "2026-12-04",
+    "classificationScenarios": 9,
+    "offlineAssertionsPassed": 10,
+    "liveRehearsal": "PARTIAL",
+    "ownerReportedBasicOperationsAndHoldExclusion": true,
+    "caseG": {
+      "tabletopLastContact": "2025-12-02",
+      "dueDate": "2026-12-02",
+      "reminderDeliveryLocated": true,
+      "trashObservedOn": "2026-12-04",
+      "trashTransitionTime": null,
+      "dueDateOperatorReview": null,
+      "permanentDeletion": null
+    },
+    "languagePlatformRoutingVerified": false,
+    "mailboxAccessRestrictionsVerified": false,
+    "mailboxMutation": false
+  },
+  "legal": {
+    "sourceCertInDisposition": "UNRESOLVED",
+    "sourceNoticeApproval": "DRAFT",
+    "sourceReleaseManifestPubliclyReleased": false,
+    "sourceFormalPublicationAuthorization": "NOT_ESTABLISHED",
+    "targetLegalClearance": false
+  },
+  "boundaries": {
+    "reuseSharedFactsOnly": true,
+    "copyProductAssets": false,
+    "copyHostingMethod": false,
+    "copyReleaseApproval": false,
+    "copyPrivateMailOrAccountIds": false,
+    "gatePromotion": false,
+    "deploy": false,
+    "additionalSpend": false
+  }
+}

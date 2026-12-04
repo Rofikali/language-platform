@@ -1,5 +1,8 @@
 # Language Platform Free — independent release evidence
 
+## Shared operational evidence reuse (ADR-0112; 2026-12-04)
+Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
+
 ## Free publication priority (ADR-0111)
 ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. See [current release handoff](publication-final-review-2026-12-04.md).
 
