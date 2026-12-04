@@ -1,0 +1,3 @@
+# ADR-0106 — Continue independent preparation without accepting untested Codex execution
+
+Owner deferred Codex testing. PR #109 merged 100ecc2b2d0d19f28fc4a1c69ff869283c1f2b36; main CI 47297209575 passed. Record Codespaces preflight and continue preparatory ENG-06/07–10/11 work, retaining dependency gates. [Contract](../engineering/eng06-11-preparation.md) and dated portfolio observation distinguish real merged rules from formal acceptance. Pure evidence and coordination code is advisory; no model launch, actual quota enforcement, scheduler, new credential, spend, publication or product changes. Synthetic tests do not establish authentication, isolation or autonomous end-to-end completion. No registry state changes.

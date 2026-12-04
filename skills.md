@@ -1,7 +1,7 @@
 # Engineering skills and reusable workflows
 
-## ENG-04 live acceptance (ADR-0105)
-PR #108 owner live Codespaces results 0/0/2 independently reconciled; merged ce2629264ecc053e39cb740fa461122916cb32a7, main CI 47296504294 passed. ENG-04 accepted on integration; ENG-05 ready for bounded preparation only. See ADR-0105 and [operator preflight](docs/engineering/eng05-operator-preflight.md). No agent dispatch, spend, schedule or deployment. Earlier holds are historical.
+## Current engineering checkpoint (ADR-0106)
+#109 merged 100ecc2b2d0d19f28fc4a1c69ff869283c1f2b36; main CI 47297209575 passed. ENG-04 accepted (ADR-0105). Owner deferred Codex testing; ENG-05 unaccepted. [ENG-06–11 preparation](docs/engineering/eng06-11-preparation.md): advisory evidence, portfolio planning and reported metrics; no dependency bypass, dispatch, spend, schedule or release. Earlier holds historical.
 
 ## ENG-04 live acceptance diagnostics (ADR-0103)
 ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority.
