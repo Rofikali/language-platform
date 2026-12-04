@@ -22,7 +22,8 @@ function fixture(){
  for(const id of [10,11,12]){
   const h=id===10?head1:id===11?head2:main,conclusion=id===10?'failure':'success';
   runs[id]={id,run_attempt:1,event:id===12?'push':'pull_request',workflow_id:436797715,path:'.github/workflows/ci.yml',repository:repo,head_repository:repo,head_sha:h,head_branch:id===12?'main':'engineering/test',status:'completed',conclusion,pull_requests:[]};
-  jobs[id]=(id===12?names.slice(0,1):names).map((name,i)=>{
+  jobs[id]=names.map((name,i)=>{
+   if(id===12&&i===1)return {name,id:id*10+i,run_id:id,run_attempt:1,head_sha:h,status:'completed',conclusion:'skipped',steps:[]};
    const expected=i?base:id===10?candidate1:id===11?candidate2:main;
    const command='test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" && git rev-parse HEAD'+(i?' && test -z "$(git status --porcelain)"':'');
    const j={name,id:id*10+i,run_id:id,run_attempt:1,head_sha:h,status:'completed',conclusion:i?'success':conclusion,steps:[{number:2,name:'Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683',status:'completed',conclusion:'success'},{number:3,name:i?'Assert exact PR base source':'Assert event source revision',status:'completed',conclusion:'success',started_at:'2026-12-04T12:00:00Z',completed_at:'2026-12-04T12:00:01Z'}]};
@@ -83,4 +84,25 @@ test('unaccepted dependency, synthetic packet and malformed persisted evidence f
  p.source='synthetic';assert.equal((await append(d,registry(),p)).action,'hold');p.source='owner-reported';
  await writeFile(join(d,'objective-pr-123.json'),'partial',{mode:0o600});
  await assert.rejects(()=>append(d,registry(),p));await assert.rejects(()=>summarize(d,registry()));
+}));
+
+test('historical push job set matches observed static success plus PR-only skipped job',async()=>{
+ const {transport,state}=fixture();state.jobs[12].reverse();
+ const out=await collect(transport,req);assert.equal(out.action,'review-historical-evidence');assert.equal(out.record.merge.pushJob,120);
+});
+test('historical push refuses missing, extra, executed or misbound PR-only job',async()=>{
+ for(const mutate of [s=>s.jobs[12].pop(),s=>s.jobs[12].push({...s.jobs[12][1],id:999,name:'unexpected'}),s=>s.jobs[12][1].conclusion='success',s=>s.jobs[12][1].steps=[{number:1}],s=>s.jobs[12][1].run_attempt=2,s=>s.jobs[12][1].head_sha=head2,s=>s.jobs[12][1].id=120,s=>s.jobs[12][0].conclusion='skipped']){
+  const {transport,state}=fixture();mutate(state);assert.equal((await collect(transport,req)).action,'reconcile');
+ }
+});
+test('PR verification cannot skip required base job',async()=>{
+ const {transport,state}=fixture();state.jobs[11][1].conclusion='skipped';state.jobs[11][1].steps=[];
+ assert.equal((await collect(transport,req)).action,'reconcile');
+});
+
+test('ledger refuses reused historical run before writing another objective',async()=>inDir(async d=>{
+ const r=registry(),p=packet();assert.equal((await append(d,r,p)).action,'recorded-for-review');
+ const second={...packet(),objectiveId:'objective-2',prNumber:124};second.merge.prNumber=124;
+ assert.equal((await append(d,r,second)).reason,'objective-run-already-recorded');
+ assert.equal((await summarize(d,r)).objectives,1);
 }));

@@ -31,3 +31,7 @@ ADR-0105: read docs/engineering/eng04-live-evidence-2026-12-04.md and eng05-oper
 ADR-0106: when Codex verification is deferred, read docs/engineering/eng06-11-preparation.md and continue independent preparation only. Do not bypass dependencies or treat structural evidence as authenticated acceptance.
 
 ADR-0107: read docs/engineering/final-independent-batch.md for combined independent preparation; no actual dispatcher or dependency bypass.
+
+
+## Historical evidence compatibility (ADR-0108)
+ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.
