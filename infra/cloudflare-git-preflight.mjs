@@ -11,10 +11,11 @@ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const gateIds=['scope','source','language','devices','privacy','rights','security','hosting','support','authorization'];
 export const RELEASE_BRANCH='production/free';
 export function assertStaticConfiguration(config){
- assert.deepEqual(Object.keys(config).sort(),['assets','compatibility_date','name','preview_urls','workers_dev'].sort(),'Unexpected Worker configuration');
+ assert.deepEqual(Object.keys(config).sort(),['assets','compatibility_date','name','observability','preview_urls','workers_dev'].sort(),'Unexpected Worker configuration');
  assert.equal(config.name,'language-platform');
  assert.match(config.compatibility_date,/^\d{4}-\d{2}-\d{2}$/);
  assert.equal(config.preview_urls,false);
+ assert.deepEqual(config.observability,{enabled:false},'Optional Workers observability must remain explicitly disabled in this review configuration');
  assert.equal(typeof config.workers_dev,'boolean');
  assert.deepEqual(config.assets,{directory:'./public',html_handling:'auto-trailing-slash',not_found_handling:'none',run_worker_first:false},'Static assets only; no script, bindings or fallback');
 }

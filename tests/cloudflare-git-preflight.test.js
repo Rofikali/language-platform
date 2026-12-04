@@ -35,3 +35,11 @@ test('approved committed gate state is insufficient without external approval',(
  const x=fixture();delete x.env.LP_APPROVED_COMMIT;delete x.env.LP_APPROVED_TREE_SHA256;
  assert.throws(()=>assertApprovedBuild(x),/No matching exact-source owner approval/);
 });
+
+test('static release explicitly disables optional Workers observability; no implicit defaults or exports',()=>{
+ assert.deepEqual(config.observability,{enabled:false});
+ for(const c of [{...config,observability:{enabled:true}},{...config,observability:{enabled:false,logs:{enabled:true}}},{...config,observability:{enabled:false,traces:{enabled:true}}},{...config,observability:{}},{...config,observability:null}]){
+  assert.throws(()=>assertStaticConfiguration(c));
+ }
+ const missing={...config};delete missing.observability;assert.throws(()=>assertStaticConfiguration(missing));
+});

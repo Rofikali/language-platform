@@ -214,3 +214,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0109 Historical lifecycle replay and explicit CLI](0109-historical-lifecycle-replay.md)
 
 - [0110 Revision-bound session blockers](0110-session-continuation-blockers.md)
+
+- [0111 Free publication priority and explicit optional telemetry](0111-free-publication-priority.md)

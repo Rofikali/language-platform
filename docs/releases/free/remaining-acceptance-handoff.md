@@ -1,5 +1,8 @@
 # Remaining acceptance handoff — writing-only Free v26
 
+## Free publication priority (ADR-0111)
+ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. See [current release handoff](publication-final-review-2026-12-04.md).
+
 ## Bilingual notice policy approved in principle (ADR-0091; 2026-12-03)
 Owner expressly approved Privacy, Terms and Support policies in principle, including Assamese and English. [Decision and remaining facts](owner-notice-policy-2026-12-03.md) records the exact statement. PR #93 merged e29b751264fe09e3ef18db4383b6432ce35920bf, main CI 47110123421 passed. v27 candidate integrates consolidated English wording and AI-assisted Assamese equivalent in native same-page disclosures; no new public files or dependencies, no navigation away from unsaved text, draft marker and deployment refusal retained. Preserve v1/v2 and prior satisfactory owner tests as historical evidence. Repeat affected notice/asset/cache/CI checks only. Final native equivalence, operational provider/support facts, legal/rights/security disposition and exact source/manifest approval pending. No gate approved by policy alone; no deployment or account/mailbox change. Both CI checks required.
 

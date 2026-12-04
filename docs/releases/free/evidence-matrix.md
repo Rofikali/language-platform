@@ -1,5 +1,8 @@
 # Language Platform Free — independent release evidence
 
+## Free publication priority (ADR-0111)
+ADR-0111: prioritize Language Platform Free publication independently of deferred ENG-05 Codex testing. Exact current review-only evidence and focused owner handoff; explicitly disable optional Workers observability in the review configuration and guard against default/extra telemetry. Not a statutory logging decision or account change. All ten release gates, draft refusal, disabled public endpoint and separate exact authorization retained. See [current release handoff](publication-final-review-2026-12-04.md).
+
 > **Current release review (v25):** use [the current acceptance packet](current-acceptance-v25.md) for the latest exact observed asset inventory, actual local Cloudflare verification, native review and owner evidence intake. Older v23/v24 candidate counts and statuses below are historical. Review-only, not deployment authorization.
 
 ## Current owner-approved writing-only scope (ADR-0068; 2026-12-03)
