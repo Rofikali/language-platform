@@ -62,3 +62,12 @@ export function verifyCheckoutEvidence(observation,proof){
    head:o.head,base:o.base,candidate:o.candidate,
    candidateJob:o.jobs[CAND].id,baseJob:o.jobs[BASE].id,conclusions}};
 }
+
+// Push verification is deliberately separate from PR candidate/base proof.
+export function verifyMainCheckoutEvidence(main,workflowBlob,metadata,log){
+ if(!sha(main)||workflowBlob!==WORKFLOW_BLOB||!metadata||metadata.name!==CAND||metadata.head_sha!==main||metadata.status!=='completed'||metadata.conclusion!=='success'||!Array.isArray(metadata.steps)||metadata.steps.length>128||metadata.steps.some(s=>!s||typeof s!=='object'))return false;
+ const prior=metadata.steps.filter(s=>s.number===2),steps=metadata.steps.filter(s=>s.number===3);
+ return prior.length===1&&prior[0].name==='Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683'&&prior[0].status==='completed'&&prior[0].conclusion==='success'
+ &&steps.length===1&&steps[0].name==='Assert event source revision'&&steps[0].status==='completed'&&steps[0].conclusion==='success'&&checkout(log,steps[0],main,prefix);
+}
+

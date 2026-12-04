@@ -29,3 +29,5 @@ Owner's actual Codespaces run against #107 returned `pr-identity-or-state`, exit
 ADR-0105: read docs/engineering/eng04-live-evidence-2026-12-04.md and eng05-operator-preflight.md; accepted ENG-04 is not dispatch authority.
 
 ADR-0106: when Codex verification is deferred, read docs/engineering/eng06-11-preparation.md and continue independent preparation only. Do not bypass dependencies or treat structural evidence as authenticated acceptance.
+
+ADR-0107: read docs/engineering/final-independent-batch.md for combined independent preparation; no actual dispatcher or dependency bypass.

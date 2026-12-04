@@ -1,7 +1,7 @@
 // Authenticated read-only transport for an existing, explicitly supplied token.
 const API='https://api.github.com';
 const LIMIT=2*1024*1024;
-const allowed=/^\/repos\/Rofikali\/language-platform\/(?:pulls\/[1-9]\d*|git\/ref\/heads\/main|git\/commits\/[0-9a-f]{40}|actions\/runs\/[1-9]\d*(?:\/attempts\/[1-9]\d*\/jobs\?per_page=100)?)$/;
+const allowed=/^\/repos\/Rofikali\/language-platform\/(?:pulls\/[1-9]\d*(?:\/commits\?per_page=100)?|git\/ref\/heads\/main|git\/commits\/[0-9a-f]{40}|actions\/runs\/[1-9]\d*(?:\/attempts\/[1-9]\d*\/jobs\?per_page=100)?)$/;
 export function createGithubReader(token,{fetchImpl=fetch}={}){
  if(typeof token!=='string'||token.length<8||token.length>4096||/[\s\x00-\x1f\x7f]/.test(token))throw Error('credential-unavailable');
  return async path=>{

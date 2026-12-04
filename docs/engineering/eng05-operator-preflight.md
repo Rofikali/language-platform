@@ -6,3 +6,6 @@ Before actual bounded execution require approved isolated workspace/sandbox, exa
 
 ## Independent preparation (ADR-0106)
 Owner deferred Codex verification; ENG-05 still unaccepted. [ENG-06–11 preparation](eng06-11-preparation.md) adds advisory objective evidence validation, ordered portfolio planning and explicit unknown metrics. No acceptance promotion or dispatcher; historical portfolio observations require live reconciliation.
+
+## Combined independent foundation (ADR-0107)
+See [final independent batch](final-independent-batch.md). Historical GitHub evidence, workspace path separation, quota refusal and operational receipt preparation are advisory and synthetic-tested only. ENG-05 live acceptance and subsequent dependency gates remain; no dispatcher, spend, release or schedule.

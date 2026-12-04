@@ -11,3 +11,6 @@ ENG-11: per-objective reported failed/repaired runs, merge, manual intervention 
 [Dated portfolio observation](portfolio-observation-2026-12-04.json): IMGENGINE #165 merged with all three returned workflows success; four dormant non-Free/infra PRs excluded from the active Free lane. Design #182 open, CI success but dependency audit failure; three dependency PRs remain separate, no security exception. Messy-File-Cleaner #463 merged with four required workflow families success. None of those observations alone promotes ENG-07/08/09 acceptance. Re-fetch live main/open PRs/CI before use. No changes to the other repositories in this batch.
 
 No deployment, spend, credentials, schedules, product changes, dependencies or workflow modification. Keep current registry dependencies. Both required CI jobs mandatory. Rollback by reviewed scoped revert; preserve historical evidence.
+
+## Combined independent foundation (ADR-0107)
+See [final independent batch](final-independent-batch.md). Historical GitHub evidence, workspace path separation, quota refusal and operational receipt preparation are advisory and synthetic-tested only. ENG-05 live acceptance and subsequent dependency gates remain; no dispatcher, spend, release or schedule.
