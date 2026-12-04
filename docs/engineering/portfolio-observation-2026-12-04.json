@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "source": "CONNECTOR_OBSERVED_DATED_SNAPSHOT",
+  "observations": [
+    {
+      "repo": "Rofikali/language-platform",
+      "main": "100ecc2b2d0d19f28fc4a1c69ff869283c1f2b36",
+      "openIntegrationPRs": [],
+      "blocker": "owner-environment",
+      "adoption": "pilot-preparation"
+    },
+    {
+      "repo": "Rofikali/imgengine",
+      "main": "2d50b20375b0656fed5cc681acdff7b93dbb789d",
+      "openIntegrationPRs": [],
+      "blocker": "none",
+      "adoption": "rules-merged"
+    },
+    {
+      "repo": "Rofikali/design-platform",
+      "main": "5ff1cd427a0d9126d5f9e0c1c6c51d07d1d5795e",
+      "openIntegrationPRs": [
+        182
+      ],
+      "blocker": "security",
+      "adoption": "candidate"
+    },
+    {
+      "repo": "Rofikali/Messy-File-Cleaner",
+      "main": "e36c2bf0eee74988f7696a21341391ba8992fdc4",
+      "openIntegrationPRs": [],
+      "blocker": "none",
+      "adoption": "rules-merged"
+    }
+  ],
+  "excludedOpenPRs": {
+    "Rofikali/imgengine": [
+      95,
+      69,
+      63,
+      27
+    ],
+    "Rofikali/design-platform": [
+      179,
+      180,
+      181
+    ]
+  },
+  "evidence": [
+    {
+      "repo": "Rofikali/imgengine",
+      "pr": 165,
+      "state": "merged",
+      "runs": [
+        47124387427,
+        47124387432,
+        47124387457
+      ],
+      "conclusions": [
+        "success",
+        "success",
+        "success"
+      ]
+    },
+    {
+      "repo": "Rofikali/design-platform",
+      "pr": 182,
+      "state": "open",
+      "runs": [
+        47124793029,
+        47124793036
+      ],
+      "conclusions": [
+        "success",
+        "failure"
+      ]
+    },
+    {
+      "repo": "Rofikali/Messy-File-Cleaner",
+      "pr": 463,
+      "state": "merged",
+      "runs": [
+        47125111332,
+        47125111443,
+        47125111378,
+        47125111392
+      ],
+      "conclusions": [
+        "success",
+        "success",
+        "success",
+        "success"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dated snapshot, not live authority or adoption acceptance.",
+    "Excluded PRs are separately tracked, not declared safe to merge.",
+    "No actual Codex execution or portfolio dispatch verified."
+  ]
+}

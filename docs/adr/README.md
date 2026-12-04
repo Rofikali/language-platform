@@ -204,3 +204,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0104 Canonical event observations and acceptance hold](0104-canonical-event-observations.md)
 
 - [0105 ENG-04 live acceptance](0105-eng04-live-acceptance.md)
+
+- [0106 Deferred Codex and portfolio preparation](0106-deferred-codex-portfolio-preparation.md)

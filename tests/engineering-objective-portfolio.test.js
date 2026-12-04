@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assessObjectiveEvidence as assess} from '../infra/engineering/objective-evidence.mjs';
+import {planPortfolio as plan} from '../infra/engineering/portfolio-planning.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const registry=()=>read('infra/engineering/tasks.json');
+const accepted=()=>{const r=registry();for(const t of r.tasks)if(t.priority<=4)t.status='accepted';else t.status='ready';return r;};
+const s=c=>c.repeat(40);
+const ci=(id,h,c,tree,conclusion)=>({runId:id,attempt:1,head:s(h),base:s('a'),candidate:s(c),candidateTree:s(tree),jobs:{'static-checks':{id:id*10,conclusion},'verify-merged-source':{id:id*10+1,conclusion:'success'}}});
+function packet(){return {version:1,repository:'Rofikali/language-platform',objectiveId:'synthetic-objective',source:'synthetic',prNumber:123,initialSession:'session-a',resumeSession:'session-b',failed:ci(10,'b','c','d','failure'),repaired:ci(11,'e','f','1','success'),merge:{prNumber:123,head:s('e'),base:s('a'),candidate:s('f'),main:s('2'),tree:s('1'),reviewThreads:0,pushRunId:12,pushConclusion:'success'},resume:{main:s('2'),session:'session-b',checkpointTaskId:'ENG-06',openIntegrationPRs:0},measurements:{manualInterventions:2,additionalSpendPaise:null,quotaUnits:null}};}
+test('ENG-06 evidence gate does not bypass unaccepted ENG-05',()=>{const r=accepted();r.tasks.find(t=>t.id==='ENG-05').status='ready';assert.deepEqual(assess(r,packet()),{action:'hold',reason:'eng05-not-accepted'});});
+test('consistent synthetic lifecycle only requests evidence review; unknown measurements stay unknown',()=>{const out=assess(accepted(),packet());assert.equal(out.action,'review-evidence');assert.equal(out.summary.source,'synthetic');assert.equal(out.summary.reportedAdditionalSpendPaise,null);assert.equal(out.summary.reportedQuotaUnits,null);assert.equal(out.summary.reportedManualInterventions,2);});
+test('reject same session, stale base, reused jobs, mismatched tree, unfinished review and stale resume',()=>{for(const mutate of [p=>p.resumeSession=p.initialSession,p=>p.repaired.base=s('3'),p=>p.repaired.jobs['static-checks'].id=p.failed.jobs['static-checks'].id,p=>p.merge.tree=s('3'),p=>p.merge.reviewThreads=1,p=>p.resume.main=s('3'),p=>p.merge.pushConclusion='failure',p=>p.measurements.additionalSpendPaise=1,p=>p.measurements.manualInterventions=-1]){const p=packet();mutate(p);assert.equal(assess(accepted(),p).action,'reconcile');}});
+const snapshot=()=>read('docs/engineering/portfolio-observation-2026-12-04.json').observations;
+test('actual dated portfolio snapshot reports security and owner-environment blockers without acceptance',()=>{const p=plan(accepted(),snapshot());assert.equal(p.next,null);assert.deepEqual(p.lanes.map(x=>x.state),['blocked-observed','dependency-gated','blocked-observed','dependency-gated']);assert.equal(p.limits.automaticDispatch,false);});
+test('strict ordered lane review requires preceding acceptance and no active integration PR',()=>{const r=accepted(),o=snapshot();o[0].blocker='none';assert.equal(plan(r,o).next,'Rofikali/language-platform');r.tasks.find(x=>x.id==='ENG-06').status='accepted';assert.equal(plan(r,o).next,'Rofikali/imgengine');o[1].openIntegrationPRs=[165];assert.equal(plan(r,o).next,null);assert.equal(plan(r,o).lanes[1].state,'reconcile-open-pr');});
+test('reject foreign, duplicate, malformed or command-bearing observations',()=>{for(const mutate of [o=>o[0].repo='other/repo',o=>o[1].repo=o[0].repo,o=>o[0].main='bad',o=>o[0].openIntegrationPRs=[1,1],o=>o[0].command='run']){const o=snapshot();mutate(o);assert.throws(()=>plan(accepted(),o));}});

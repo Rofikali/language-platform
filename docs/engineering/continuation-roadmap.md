@@ -63,3 +63,6 @@ Owner's actual Codespaces run against #107 returned `pr-identity-or-state`, exit
 
 ## Current accepted evidence (ADR-0105)
 [Live ENG-04 evidence](eng04-live-evidence-2026-12-04.md) supersedes pending #108 hold. ENG-04 accepted on integration; ENG-05 ready for preparation, [operator preflight](eng05-operator-preflight.md) next. Earlier checkpoints historical. No actual dispatch, quota enforcement, deployment, schedule or spending.
+
+## Independent preparation (ADR-0106)
+Owner deferred Codex verification; ENG-05 still unaccepted. [ENG-06–11 preparation](eng06-11-preparation.md) adds advisory objective evidence validation, ordered portfolio planning and explicit unknown metrics. No acceptance promotion or dispatcher; historical portfolio observations require live reconciliation.
