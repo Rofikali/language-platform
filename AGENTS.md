@@ -1,10 +1,7 @@
 # Engineering operating contract
 
-## Historical evidence compatibility (ADR-0108)
-ADR-0108: historical collector now matches actual pinned push workflow job set (static-checks success and verify-merged-source skipped with zero steps), validates both identities but evaluates checkout only for executed static job; PRs still require both executed jobs. Receipt admission refuses duplicate run IDs before persisting a new objective. Independent preparatory compatibility fix; no acceptance promotion, live Codex, spend, schedule or release.
-
-## Current engineering checkpoint (ADR-0107)
-#110 merged 22eadf886656d3436c53436c6df2703dc9615e0e; main CI 47300723155 passed. ENG-04 accepted, ENG-05 live Codex deferred. [Combined foundation](docs/engineering/final-independent-batch.md): historical evidence, workspace separation, quota refusal and reported receipts. No acceptance bypass, actual dispatch, spend, schedule or release. Earlier checkpoints historical.
+## Current engineering checkpoint (ADR-0107–0109)
+Read [combined foundation](docs/engineering/final-independent-batch.md) and [historical replay](docs/engineering/historical-lifecycle-replay.md). ENG-04 accepted; ENG-05 live Codex deferred. Both PR checks mandatory; push-only expected skip and duplicate run refusal retained. Historical checkpoints do not grant dispatch, acceptance, spend, schedule or release. Continue eligible independent work within actual session limits; no arbitrary PR cap.
 
 ## ENG-04 live acceptance diagnostics (ADR-0103)
 ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority.
