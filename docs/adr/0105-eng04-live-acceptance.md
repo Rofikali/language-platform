@@ -1,0 +1,3 @@
+# ADR-0105 — Accept actual event processing
+
+Owner supplied live Codespaces exit 0/0/2 from open PR #108; independently reconciled exact PR/run/attempt/job/commit identities. [Evidence](../engineering/eng04-live-evidence-2026-12-04.md), merged ce2629264ecc053e39cb740fa461122916cb32a7, postmerge CI succeeded. Node v24.22.2 meets package >=22; CI stays Node 22. Accept ENG-04, make ENG-05 ready for bounded preparation, not agent execution. ADR-0104 hold satisfied. [Operator preflight](../engineering/eng05-operator-preflight.md). No product, workflow, credential, spending, release or schedule change. If evidence invalidated, reconcile via reviewed registry correction.

@@ -21,3 +21,6 @@ ADR-0102: read-only operator recovery inspection reconciles active lease, exact 
 
 ## Live acceptance diagnostics (ADR-0103)
 ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority. See [live acceptance runbook](eng04-live-acceptance.md).
+
+## Current accepted evidence (ADR-0105)
+[Live ENG-04 evidence](eng04-live-evidence-2026-12-04.md) supersedes pending #108 hold. ENG-04 accepted on integration; ENG-05 ready for preparation, [operator preflight](eng05-operator-preflight.md) next. Earlier checkpoints historical. No actual dispatch, quota enforcement, deployment, schedule or spending.

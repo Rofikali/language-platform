@@ -20,3 +20,6 @@ ADR-0101: independently reviewed execution-history resource and schema hardening
 
 ## Operator recovery inspection (ADR-0102)
 ADR-0102: read-only operator recovery inspection reconciles active lease, exact persisted history, current trusted Git observation and advisory wall-clock expiry. All outcomes require reconciliation; no PID takeover, signal, mutation, release, auto-retry, dispatch or acceptance. ENG-04 live CLI remains outstanding; ENG-05 blocked, ENG-06 gated. See [recovery contract](recovery-inspection.md).
+
+## Current accepted evidence (ADR-0105)
+[Live ENG-04 evidence](eng04-live-evidence-2026-12-04.md) supersedes pending #108 hold. ENG-04 accepted on integration; ENG-05 ready for preparation, [operator preflight](eng05-operator-preflight.md) next. Earlier checkpoints historical. No actual dispatch, quota enforcement, deployment, schedule or spending.
