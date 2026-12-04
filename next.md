@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Explicit session continuation (ADR-0110)
+PR #113 merged 04dd4b516afa64c6f664859d388aa9eaed23cf25; both PR checks passed 389/389 candidate and 385/385 base; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47305249715) passed. ADR-0110: explicit revision-bound session blocker reports allow the advisory planner to skip only genuinely independent eligible tasks or hold with a precise reason. No registry promotion, dependency bypass, inferred execution authority, persistent automation or automatic retries. Reconcile fresh Git state and owner/environment evidence; no new spend, schedule, credentials or deployment.
+
 ## Historical lifecycle replay and CLI (ADR-0109)
 PR #112 merged 619947fade9eec07e7ca953a9f397eba4bebaf05; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47303695380) passed 385/385, public tree unchanged. ADR-0109: explicit read-only historical lifecycle CLI and PR #101 connector-observed assertion replay; exact failed/repaired/merged/push identities and pinned workflows. Replay is offline evidence, not live transport or independent Codex trial. ENG-05 remains deferred, ENG-06/11 dependency gates unchanged. No dispatch, new credentials, spend, deployment or schedule.
 

@@ -212,3 +212,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0108 Historical evidence compatibility and duplicate run refusal](0108-historical-evidence-compatibility.md)
 
 - [0109 Historical lifecycle replay and explicit CLI](0109-historical-lifecycle-replay.md)
+
+- [0110 Revision-bound session blockers](0110-session-continuation-blockers.md)

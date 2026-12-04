@@ -87,3 +87,7 @@ ADR-0108: historical collector now matches actual pinned push workflow job set (
 
 ## Historical lifecycle replay and CLI (ADR-0109)
 ADR-0109: explicit read-only historical lifecycle CLI and PR #101 connector-observed assertion replay; exact failed/repaired/merged/push identities and pinned workflows. Replay is offline evidence, not live transport or independent Codex trial. ENG-05 remains deferred, ENG-06/11 dependency gates unchanged. No dispatch, new credentials, spend, deployment or schedule. See [replay contract](historical-lifecycle-replay.md).
+
+
+## Explicit session continuation (ADR-0110)
+ADR-0110: explicit revision-bound session blocker reports allow the advisory planner to skip only genuinely independent eligible tasks or hold with a precise reason. No registry promotion, dependency bypass, inferred execution authority, persistent automation or automatic retries. Reconcile fresh Git state and owner/environment evidence; no new spend, schedule, credentials or deployment. See [session contract](session-continuation.md).

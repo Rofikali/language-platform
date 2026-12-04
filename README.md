@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Explicit session continuation (ADR-0110)
+ADR-0110: explicit revision-bound session blocker reports allow the advisory planner to skip only genuinely independent eligible tasks or hold with a precise reason. No registry promotion, dependency bypass, inferred execution authority, persistent automation or automatic retries. Reconcile fresh Git state and owner/environment evidence; no new spend, schedule, credentials or deployment.
+
 ## Historical lifecycle replay and CLI (ADR-0109)
 ADR-0109: explicit read-only historical lifecycle CLI and PR #101 connector-observed assertion replay; exact failed/repaired/merged/push identities and pinned workflows. Replay is offline evidence, not live transport or independent Codex trial. ENG-05 remains deferred, ENG-06/11 dependency gates unchanged. No dispatch, new credentials, spend, deployment or schedule.
 
