@@ -67,3 +67,6 @@ ADR-0102: read-only operator recovery inspection reconciles active lease, exact 
 
 ## Live acceptance diagnostics (ADR-0103)
 ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority. See [live acceptance runbook](eng04-live-acceptance.md).
+
+## ENG-04 canonical observations and live acceptance hold (ADR-0104)
+Owner's actual Codespaces run against #107 returned `pr-identity-or-state`, exit 2; #107 independently confirmed merged at 7ebcbb75d05993ebc0f5ce1b7861f6833dca3fc7. This is observed metadata refusal, not successful log acquisition. Canonical required job order and normalized PR association prevent order-only false stale refusal; malformed nested identities still fail closed. **HOLD MERGE** for this substantive candidate: all agents must retain the open exact-CI-passing PR until owner live dry-run, private journal reservation and duplicate refusal are recorded, or owner explicitly cancels the acceptance attempt. No automatic dispatch, credential changes, spend, release or workflow changes. ENG-04 remains ready, ENG-05 blocked.

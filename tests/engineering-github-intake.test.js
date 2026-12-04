@@ -23,3 +23,20 @@ test('reject missing or duplicate jobs and mismatched job attempt',async()=>{for
 test('duplicate key refuses before transport and changed live state refuses',async()=>{assert.equal((await collect(()=>{throw Error('unexpected')},{...req,seen:['123:2']})).reason,'duplicate-observation');const {read,data}=fixture();let n=0;assert.equal((await collect(async p=>{if(p.includes('/pulls/')&&++n===2)data.p.head.sha=base;return read(p);},req)).reason,'observation-changed');});
 test('transport uses fixed HTTPS GET with no redirects and refuses arbitrary endpoint',async()=>{let calls=0;const read=createGithubReader('synthetic-token',{fetchImpl:async(url,opts)=>{calls++;assert.equal(url,'https://api.github.com/repos/Rofikali/language-platform/pulls/97');assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer synthetic-token');return new Response('{"ok":true}');}});assert.deepEqual(await read('/repos/Rofikali/language-platform/pulls/97'),{ok:true});await assert.rejects(()=>read('/user'));await assert.rejects(()=>read('https://example.com/'));assert.equal(calls,1);});
 test('transport rejects missing credentials, failed response and oversized body',async()=>{assert.throws(()=>createGithubReader(''));const denied=createGithubReader('synthetic-token',{fetchImpl:async()=>new Response('denied',{status:401})});await assert.rejects(()=>denied('/repos/Rofikali/language-platform/pulls/97'),/github-read-refused/);const large=createGithubReader('synthetic-token',{fetchImpl:async()=>new Response('x'.repeat(2*1024*1024+1))});await assert.rejects(()=>large('/repos/Rofikali/language-platform/pulls/97'),/response-too-large/);});
+
+test('required job ordering and unrelated PR metadata do not change normalized observations',async()=>{
+ const {read,data}=fixture();
+ data.r.pull_requests=[{number:97,url:'first'}];
+ const first=await collect(read,req);
+ data.jobs.reverse();data.r.pull_requests=[{number:97,url:'second'}];
+ const second=await collect(read,req);
+ assert.deepEqual(first.observation,second.observation);
+ assert.equal(JSON.stringify(first.observation),JSON.stringify(second.observation));
+ assert.deepEqual(Object.keys(second.observation.jobs),['static-checks','verify-merged-source']);
+});
+test('null and malformed nested metadata refuse with bounded identity reasons',async()=>{
+ for(const [change,reason] of [[d=>d.r.pull_requests=[null],'run-identity-or-attempt'],[d=>d.r.pull_requests=[{number:'97'}],'run-identity-or-attempt'],[d=>d.commit.parents[0]=null,'candidate-parent-mismatch'],[d=>d.jobs[0]=null,'job-identity-or-state']]){
+  const {read,data}=fixture();change(data);assert.deepEqual(await collect(read,req),{action:'reconcile',reason});
+ }
+});
+
