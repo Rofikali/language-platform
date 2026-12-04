@@ -6,3 +6,7 @@ Explicit dry-run: `node infra/engineering/process-event-cli.mjs PR_NUMBER RUN_ID
 
 ## Historical replay and preparatory lease (ADR-0099)
 See [lease contract](execution-lease.md). Actual connector assertion excerpts replayed as historical evidence; local signed-storage authentication remains unverified. Lease tests cover exclusive reservation, process exit, expiry refusal, private directory and stale owner. ENG-04 ready; ENG-05 blocked; no agent invocation.
+
+
+## Live acceptance diagnostics (ADR-0103)
+ADR-0103: ENG-04 live acceptance diagnostics: fixed stage-only refusal reasons, explicit CLI exit 0 only for verified review/repair record, 2 for wait/reconcile, 1 for invalid invocation or setup. No credentials, signed URLs, raw logs or exception details in output. Acceptance still requires actual owner-environment dry-run against a completed open PR; no dispatch or merge authority. See [live acceptance runbook](eng04-live-acceptance.md).

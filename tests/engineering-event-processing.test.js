@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {runEventCli} from '../infra/engineering/event-cli-result.mjs';
 import {mkdtemp,chmod,rm,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -50,3 +51,27 @@ test('integrated dry observation verifies both jobs and does not reserve',async(
 test('changed main after log acquisition refuses stale proof',async()=>{const {t,state}=fixture();const read=t.jobLog;t.jobLog=async id=>{const l=await read(id);state.main.object.sha=head;return l;};assert.equal((await processEvent(t,req)).reason,'evidence-became-stale');});
 test('wrong attempt metadata and unpinned workflow refuse',async()=>{let {t,state}=fixture();const read=t.workflowBlob;t.workflowBlob=async ref=>{state.jobs[0].run_attempt=2;return read(ref);};assert.equal((await processEvent(t,req)).action,'reconcile');({t}=fixture());t.workflowBlob=async()=>head;assert.equal((await processEvent(t,req)).action,'reconcile');});
 test('explicit journal integrates deduplication and stores no logs',async()=>{const dir=await mkdtemp(join(tmpdir(),'lp-process-'));try{await chmod(dir,0o700);const {t}=fixture();assert.equal((await processEvent(t,req,{journalDirectory:dir})).reason,'event-reserved-advisory-only');assert.equal((await processEvent(t,req,{journalDirectory:dir})).reason,'event-already-reserved');const saved=JSON.parse(await readFile(join(dir,'run-123-attempt-1.json'),'utf8'));assert.equal(saved.candidate,candidate);assert.equal(Object.hasOwn(saved,'logs'),false);}finally{await rm(dir,{recursive:true,force:true});}});
+
+test('acquisition errors return fixed safe stage codes and do not reflect exception text',async()=>{
+ const secret='synthetic-secret https://example.com/?sig=private';
+ for(const [method,reason] of [['read','metadata-unavailable'],['workflowBlob','workflow-unavailable'],['jobLog','job-log-unavailable']]){
+  const {t}=fixture();t[method]=async()=>{throw Error(secret);};
+  const out=await processEvent(t,req);assert.deepEqual(out,{action:'reconcile',reason});assert.equal(JSON.stringify(out).includes(secret),false);
+ }
+ const {t}=fixture();const read=t.read;let reads=0;
+ t.read=async path=>{if(++reads>9)throw Error(secret);return read(path);};
+ const out=await processEvent(t,req);assert.equal(out.action,'reconcile');assert.equal(JSON.stringify(out).includes(secret),false);
+});
+test('CLI exit codes distinguish proof, refusal, malformed arguments and setup without leaking secrets',async()=>{
+ const args=['99','123','1'];const {t,state}=fixture(),run=(a=args)=>runEventCli(a,'synthetic-token',{makeTransport:()=>t});
+ let out=await run();assert.equal(out.exitCode,0);assert.equal(out.result.action,'review');assert.equal(out.result.record.candidate,candidate);
+ state.run.status='in_progress';out=await run();assert.equal(out.exitCode,2);assert.equal(out.result.action,'wait');
+ state.run.status='completed';t.jobLog=async()=>{throw Error('synthetic-secret');};out=await run();assert.equal(out.exitCode,2);assert.deepEqual(out.result,{action:'reconcile',reason:'job-log-unavailable'});
+ assert.equal((await run(['99','123','0'])).exitCode,1);
+ assert.equal((await run(['9007199254740992','123','1'])).result.reason,'invalid-identifiers');
+ out=await runEventCli(args,'synthetic-token',{makeTransport:()=>{throw Error('synthetic-secret');}});assert.deepEqual(out,{exitCode:1,result:{action:'reconcile',reason:'credential-setup-refused'}});
+});
+test('invalid journal path returns fixed refusal and never grants advisory success',async()=>{
+ const {t}=fixture(),d=await mkdtemp(join(tmpdir(),'lp-refused-'));
+ try{await chmod(d,0o755);const out=await runEventCli(['99','123','1','--reserve',d],'synthetic-token',{makeTransport:()=>t});assert.equal(out.exitCode,2);assert.deepEqual(out.result,{action:'reconcile',reason:'journal-unavailable'});await assert.rejects(()=>readFile(join(d,'run-123-attempt-1.json')),{code:'ENOENT'});}finally{await rm(d,{recursive:true,force:true});}
+});
