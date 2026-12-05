@@ -224,3 +224,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0114 Current shared Cloudflare account observations](0114-current-cloudflare-account-evidence.md)
 
 - [0115 Cloudflare follow-up evidence](0115-cloudflare-followup-evidence.md)
+
+- [0116 Billing evidence collection completion](0116-billing-evidence-completion.md)

@@ -22,7 +22,21 @@
     "visibleProductResult": "No data",
     "accountWideNumericCharges": null,
     "exactBillingPeriod": null,
-    "otherProductUsageVerified": false
+    "otherProductUsageVerified": false,
+    "finalDashboardObservation": {
+      "receivedDate": "2026-12-05",
+      "source": "OWNER_SUPPLIED_FIFTH_DASHBOARD_SCREENSHOT",
+      "view": "Current Month",
+      "aggregation": "Month to date",
+      "downloadResult": "No data available for download",
+      "visibleProduct": "Spectrum",
+      "visibleProductResult": "No data.",
+      "numericCharges": null,
+      "exactBillingPeriod": null,
+      "allProductSectionsIndependentlyInspected": false,
+      "evidenceCollection": "COMPLETE_WITH_LIMITATIONS",
+      "repeatSameCheckRequired": false
+    }
   },
   "inventory": {
     "workerCount": 1,
