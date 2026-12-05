@@ -1,5 +1,8 @@
 # Language Platform Free — independent release evidence
 
+## Current account observations (ADR-0114; 2026-12-05)
+ADR-0114: owner supplies fresh Cloudflare dashboard screenshots and read-only account report. Record sanitized dated sub-observations, no numeric zero-charge or zero-HTTP-traffic claim; effective logging, actual retention and legal assessment remain open. Do not repeat supplied checks or expose private account details. No gate promotion or deployment. [Current evidence and focused remaining checks](cloudflare-account-evidence-2026-12-05.md). This supersedes stale account-observation requests, not historical records or mandatory acceptance.
+
 ## Shared operational evidence reuse (ADR-0112; 2026-12-04)
 Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
 

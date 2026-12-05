@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "ACCOUNT_REVIEW_EVIDENCE_NOT_DEPLOYMENT_AUTHORIZATION",
+  "receivedDate": "2026-12-05",
+  "sources": {
+    "billing": "OWNER_SUPPLIED_FOUR_DASHBOARD_SCREENSHOTS",
+    "inventoryAccessObservability": "OWNER_SUPPLIED_READ_ONLY_ACCOUNT_REPORT",
+    "independentLiveAccountAccess": false
+  },
+  "billing": {
+    "workersFreeActive": true,
+    "paidSubscriptionsListed": false,
+    "paymentMethodOnFile": false,
+    "invoicesDisplayed": 0,
+    "invoiceFilter": "All",
+    "workersSpendTier": "Free tier",
+    "durableObjectsSpendTier": "Free tier",
+    "spendHistory": "No activity yet",
+    "billableUsageView": "Current Month",
+    "aggregation": "Daily",
+    "visibleProduct": "Spectrum",
+    "visibleProductResult": "No data",
+    "accountWideNumericCharges": null,
+    "exactBillingPeriod": null,
+    "otherProductUsageVerified": false
+  },
+  "inventory": {
+    "workerCount": 1,
+    "pagesCount": 0,
+    "languagePlatformWorkerPresent": false,
+    "existingWorkerCreated": "2026-11-26",
+    "fetchHandlerReported": true,
+    "customRoutes": 0,
+    "customDomains": 0,
+    "workersDevOnlyReported": true,
+    "bindingsVerified": false,
+    "gitIntegrationVerified": false,
+    "invocationWindowDays": 7,
+    "invocationDatasetRows": 0,
+    "allHttpTrafficVerified": false
+  },
+  "access": {
+    "memberCount": 1,
+    "role": "Super Administrator - All Privileges",
+    "accepted": true,
+    "userMfaEnabled": true,
+    "pendingInvitations": 0,
+    "accountWideMfaEnforcement": null,
+    "tokenScopesVerified": false
+  },
+  "observability": {
+    "windowDays": 7,
+    "recordedEvents": 0,
+    "configuredLogTraceDestinations": 0,
+    "explicitWorkerObservabilityBlock": false,
+    "logpushEnabled": false,
+    "tailConsumers": 0,
+    "plan": "Free",
+    "status": "normal",
+    "sampleRate": 1,
+    "dailyCapBytes": 500000000,
+    "actualRetentionDays": null,
+    "actualStorageLocation": null,
+    "effectiveWorkerLoggingVerified": false
+  },
+  "limitations": {
+    "noNumericalZeroChargeClaim": true,
+    "noZeroWebsiteTrafficClaim": true,
+    "providerDefaultsNotEffectiveSettings": true,
+    "legalClearance": false,
+    "publicationAuthority": false,
+    "accountMutation": false,
+    "privateIdentifiersRetained": false
+  }
+}

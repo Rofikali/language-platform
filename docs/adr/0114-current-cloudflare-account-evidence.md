@@ -1,0 +1,3 @@
+# ADR-0114 — Current shared Cloudflare account observations
+
+Record owner-supplied four billing dashboard screenshots and account report received 2026-12-05. Reuse observed Free plan, no listed paid subscriptions/payment method/invoices, spend tier/history, current inventory and individual MFA/member count. Spectrum no data is not aggregate monetary evidence; seven-day invocation results are not proof of no static traffic. Preserve unverified effective logging, actual retention/location and legal obligations. No private identifiers or raw screenshots retained. No public asset, guard, gate state, credential, account, mailbox or deployment change. [Evidence and remaining checks](../releases/free/cloudflare-account-evidence-2026-12-05.md).
