@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Updated account evidence (ADR-0114)
+ADR-0114: owner supplies fresh Cloudflare dashboard screenshots and read-only account report. Record sanitized dated sub-observations, no numeric zero-charge or zero-HTTP-traffic claim; effective logging, actual retention and legal assessment remain open. Do not repeat supplied checks or expose private account details. No gate promotion or deployment. [Evidence](docs/releases/free/cloudflare-account-evidence-2026-12-05.md).
+
 ## Publication readiness report (ADR-0113)
 PR #116 merged af119da375dffa6642b262db0c20e0fb6008b362; [main CI](https://github.com/Rofikali/language-platform/actions/runs/47326273761) passed 397/397. ADR-0113: adapt IMGENGINE's retained preflight evidence to a read-only exact-source readiness report before the existing publication refusal. No new gate, no imported Pages/archive authority, no CI workflow change. Current IMGENGINE legal, billing and shared mailbox limitations remain unresolved; do not repeat completed shared checks. [Report contract](docs/releases/free/readiness-report.md).
 
