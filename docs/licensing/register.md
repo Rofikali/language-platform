@@ -1,5 +1,8 @@
 # Rights and provenance
 
+## Focused final publication assessment (ADR-0117)
+ADR-0117: final focused release assessment: exact public inventory/source inspection, verified no bindings and frozen audit; distinguish browser asset distribution from build-only tooling. CERT-In FAQ Q7/Q25 differentiates personal citizens and covered professional/commercial entities; Q35/Q37 clarify location and activity-specific records. No presumed exemption, legal clearance or new release gate. No repeat billing or Codex work. [Assessment and narrow remaining actions](../releases/free/focused-final-assessment-2026-12-05.md).
+
 ## Shared operational evidence reuse (ADR-0112; 2026-12-04)
 Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](../releases/free/shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
 
