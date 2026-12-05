@@ -38,7 +38,7 @@
     {
       "id": "source",
       "state": "PENDING",
-      "evidence": "Observed v27 review-only manifest at PR #114 merged main b4eb06e6569236fce99cfaf0a65910344c15319e, CI 47306055643 393/393 and both PR jobs passed; 18 assets 87389 bytes, tree 3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070. Exact historical blob recheck added; final non-draft bytes and approved final source remain pending. PR #115 integrated; exact main 47309983627 395/395, both PR jobs passed, unchanged v27 public tree. Final non-draft source still pending."
+      "evidence": "Observed v27 review-only manifest at PR #114 merged main b4eb06e6569236fce99cfaf0a65910344c15319e, CI 47306055643 393/393 and both PR jobs passed; 18 assets 87389 bytes, tree 3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070. Exact historical blob recheck added; final non-draft bytes and approved final source remain pending. PR #115 integrated; exact main 47309983627 395/395, both PR jobs passed, unchanged v27 public tree. Final non-draft source still pending. PR #116 merged; exact main 47326273761 passed 397/397, public tree unchanged. Read-only readiness report lists all current pending gates without authorizing deployment."
     },
     {
       "id": "language",
@@ -68,7 +68,7 @@
     {
       "id": "hosting",
       "state": "PENDING",
-      "evidence": "Owner previously confirmed Free, no paid subscriptions and no named Worker, and satisfactory completed settings review; actual current account settings/usage, Git connection and hosted checks not supplied. Explicit optional Workers observability disabled in review configuration, not account change or legal logging disposition. Recheck Free build/observability limits, access, retention and approved first-publication sequence. No deployment. Reuse IMGENGINE's dated 23 Nov account snapshot: Workers Free, no listed paid subscriptions/payment method, zero configured RUM sites. These are historical account facts, not current target settings; no actual billing amounts recovered. IMGENGINE Pages plan/reachable Workers endpoint not target evidence. Preserve Language Platform Git-connected Workers design."
+      "evidence": "Owner previously confirmed Free, no paid subscriptions and no named Worker, and satisfactory completed settings review; actual current account settings/usage, Git connection and hosted checks not supplied. Explicit optional Workers observability disabled in review configuration, not account change or legal logging disposition. Recheck Free build/observability limits, access, retention and approved first-publication sequence. No deployment. Reuse IMGENGINE's dated 23 Nov account snapshot: Workers Free, no listed paid subscriptions/payment method, zero configured RUM sites. These are historical account facts, not current target settings; no actual billing amounts recovered. IMGENGINE Pages plan/reachable Workers endpoint not target evidence. Preserve Language Platform Git-connected Workers design. Prior owner billing view described Current Month / Daily on 2026-11-23; monetary values not established. Dec 5 IMGENGINE records still identify missing actual Billable Usage amounts. Do not request old period/view again; current actual amounts required."
     },
     {
       "id": "support",

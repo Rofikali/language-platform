@@ -1,5 +1,8 @@
 # Language Platform Free — focused publication handoff
 
+## Read-only readiness report (ADR-0113; 2026-12-05)
+ADR-0113: adapt IMGENGINE's retained preflight evidence to a read-only exact-source readiness report before the existing publication refusal. No new gate, no imported Pages/archive authority, no CI workflow change. Current IMGENGINE legal, billing and shared mailbox limitations remain unresolved; do not repeat completed shared checks. [Report and consolidated remaining actions](readiness-report.md).
+
 ## Shared operational evidence reuse (ADR-0112; 2026-12-04)
 Owner directs reuse of completed IMGENGINE Free work. [Current evidence and shortest remaining path](shared-operator-evidence-2026-12-04.md) supersede duplicate generic rehearsal requests, not actual pending decisions. Historical shared account and mailbox observations reused; no product-specific authority, legal clearance, final notice acceptance or live target deployment inferred. Rights delta isolates four changed assets. No gate promotion or deployment.
 

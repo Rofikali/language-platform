@@ -10,6 +10,7 @@ import {createHash} from 'node:crypto';
 import {PUBLIC_FILES} from '../public/static-assets.js';
 const guard=fileURLToPath(new URL('../infra/cloudflare-git-preflight.mjs',import.meta.url));
 const build=fileURLToPath(new URL('../infra/cloudflare-build-prepare.mjs',import.meta.url));
+const readiness=fileURLToPath(new URL('../infra/release-readiness.mjs',import.meta.url));
 const cfg=JSON.parse(await readFile('wrangler.jsonc','utf8'));
 const reg=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -55,4 +56,17 @@ test('actual Git guard rejects a symlinked public ancestor',()=>fixture(async({r
 test('actual build preparation refuses stale ignored dependencies before package manager work',()=>fixture(async({root,git,refuses})=>{
  await mkdir(join(root,'infra/cloudflare-toolchain/node_modules'));assert.equal(git(['status','--porcelain']),'');
  refuses(/Pristine deployment toolchain required/,[build]);
+}));
+
+test('read-only report uses exact checkout but never accepts external approval variables as authority',()=>fixture(async({run,git,root})=>{
+ const r=run([readiness]);assert.equal(r.status,0,r.stderr);
+ const packet=JSON.parse(r.stdout);assert.equal(packet.sourceCommit,git(['rev-parse','HEAD']));
+ assert.equal(packet.registerAuthorization,'AUTHORIZED');assert.equal(packet.deploymentAuthority,'NONE');
+ assert.equal(packet.externalApproval,'NOT_EVALUATED');assert.equal(packet.providerAccountAndHostedChecks,'NOT_EVALUATED');
+ assert.deepEqual(packet.pendingGates,[]);assert.deepEqual(packet.blockers,[]);
+ assert.equal(git(['status','--porcelain']),'');
+ git(['update-index','--assume-unchanged','wrangler.jsonc']);
+ await writeFile(join(root,'wrangler.jsonc'),JSON.stringify({...cfg,workers_dev:false}));
+ const bad=run([readiness]);assert.equal(bad.status,1);assert.equal(bad.stdout,'');
+ assert.equal(JSON.parse(bad.stderr).status,'SOURCE_OR_CONFIGURATION_REFUSED');
 }));

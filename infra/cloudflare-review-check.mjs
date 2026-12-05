@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {assertReleaseState,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
+import {readReleaseCheckout,verifyCheckout,RELEASE_BRANCH} from './cloudflare-git-preflight.mjs';
+import {summarizeReleaseReadiness} from './release-readiness.mjs';
 import {PUBLIC_FILES} from '../public/static-assets.js';
 import {verifyLocalCloudflare} from './cloudflare-local-smoke.mjs';
 import {inventoryInstalledToolchain} from './cloudflare-license-inventory.mjs';
@@ -13,10 +14,11 @@ import {assertZeroAuditResult} from './cloudflare-build-prepare.mjs';
 import {collectRegistryNoticeLeads} from './cloudflare-registry-notice-leads.mjs';
 const version='4.169.1';
 const registry='--registry=https://registry.npmjs.org';
-const {commit,tree}=await verifyCheckout();
-const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
-const register=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
-assertReleaseState(register,config);
+const checkout=await readReleaseCheckout();
+const {identity:{commit,tree},register}=checkout;
+// Retain every pending gate before the expected guarded refusal.
+const readiness=summarizeReleaseReadiness({...checkout,html:await readFile('public/index.html','utf8')});
+console.log('LP_RELEASE_READINESS '+JSON.stringify(readiness));
 const blocked=spawnSync(process.execPath,['infra/cloudflare-git-preflight.mjs'],{
  env:{PATH:process.env.PATH,WORKERS_CI_BRANCH:RELEASE_BRANCH,WORKERS_CI_COMMIT_SHA:commit,LP_APPROVED_COMMIT:'',LP_APPROVED_TREE_SHA256:''},encoding:'utf8',timeout:30000
 });

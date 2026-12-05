@@ -1,5 +1,8 @@
 # Engineering skills and reusable workflows
 
+## Publication readiness report (ADR-0113)
+ADR-0113: adapt IMGENGINE's retained preflight evidence to a read-only exact-source readiness report before the existing publication refusal. No new gate, no imported Pages/archive authority, no CI workflow change. Current IMGENGINE legal, billing and shared mailbox limitations remain unresolved; do not repeat completed shared checks. [Report contract](docs/releases/free/readiness-report.md).
+
 ## Shared Free publication evidence (ADR-0112)
 ADR-0112: owner directs reuse of IMGENGINE Free completed evidence. Pin shared account/operator/Gmail observations and explicit limitations; do not repeat completed shared exercises, import IMGENGINE assets, hosting method or release authority. Language Platform rights delta 14/18 unchanged, four notice/cache/style changes. See [shared evidence](docs/releases/free/shared-operator-evidence-2026-12-04.md). All release gates and draft/endpoint refusal remain; Codex not needed.
 

@@ -1,5 +1,8 @@
 # Shared operator evidence — IMGENGINE Free to Language Platform Free
 
+## Read-only readiness report (ADR-0113; 2026-12-05)
+ADR-0113: adapt IMGENGINE's retained preflight evidence to a read-only exact-source readiness report before the existing publication refusal. No new gate, no imported Pages/archive authority, no CI workflow change. Current IMGENGINE legal, billing and shared mailbox limitations remain unresolved; do not repeat completed shared checks. [Report and consolidated remaining actions](readiness-report.md).
+
 Owner directs copying/collecting completed IMGENGINE Free preparation rather than duplicating it. Read source at exact IMGENGINE main `560bd66c77d1f06d994331eb671b4ee85d6ac2d5` and Language Platform main `66dcc655ccf49ad8261a6d82bfff923dade94d52`. [Machine-readable review-only record](shared-operator-evidence-2026-12-04.json) retains source paths and blob identities, no account ID, mail content, message IDs, credentials or private billing values. The source repository has not been modified. PR #115's main CI 47309983627 passed 395/395, audit 134 dependencies zero known advisories, 17 local Cloudflare GETs match 86,944 response bytes, public tree unchanged.
 
 ## Transferable observations, not repeat requests
