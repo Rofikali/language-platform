@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Billing evidence collection (ADR-0116)
+ADR-0116: owner supplies Current Month / Month to date screenshot with Download data explicitly returning No data available for download. Complete baseline billing evidence collection with limitations; no numerical zero balance or all-product inspection inferred. No repeat screenshot/API permission request. Free-only preparation may continue; exact launch and legal/operational acceptance remain separate. [Account evidence](docs/releases/free/cloudflare-account-evidence-2026-12-05.md).
+
 ## Follow-up account review (ADR-0115)
 ADR-0115: reconcile follow-up owner-provided Cloudflare AI report with screenshots. Existing Worker architecture, no bindings/Git, RUM, build-limit status, and MFA enforcement supplied; billing permission denied, actual retention and restricted resource categories unknown. Do not repeat completed checks or request elevated credentials. No release gate or deployment change. See [account evidence](docs/releases/free/cloudflare-account-evidence-2026-12-05.md).
 
