@@ -218,3 +218,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0111 Free publication priority and explicit optional telemetry](0111-free-publication-priority.md)
 
 - [0112 Shared operator evidence and exact rights delta](0112-shared-operator-evidence.md)
+
+- [0113 Exact-source publication readiness report](0113-readiness-report.md)

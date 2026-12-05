@@ -1,0 +1,19 @@
+# Publication readiness report — shared Free release adaptation
+
+Owner requests the quickest responsible publication by reusing IMGENGINE Free work. On 2026-12-05 inspect [IMGENGINE main 78414f0c0d554921038049cac48db909e53353b8](https://github.com/Rofikali/imgengine/commit/78414f0c0d554921038049cac48db909e53353b8), [PR #167](https://github.com/Rofikali/imgengine/pull/167) and its [publication handoff](https://github.com/Rofikali/imgengine/blob/78414f0c0d554921038049cac48db909e53353b8/docs/releases/free/v1.0.0/CODEX_PUBLICATION_HANDOFF.md). New preflight evidence retention is relevant; image file-picker, Nuxt dependency repairs, Pages Direct Upload archives and IMGENGINE-specific signed approval are not Language Platform deployment requirements. Do not import those implementation dependencies, archive format or approval. The source project still records unresolved actual Billable Usage, applicable logging/legal disposition and partial Gmail rehearsal; no fresh clearance found. Prior shared observations remain in [the pinned evidence packet](shared-operator-evidence-2026-12-04.md). Prior user-provided billing display was Current Month / Daily on 23 Nov; actual amounts were not visible. Current period/charges remain unverified.
+
+## Exact-source report without deployment
+
+From a clean committed checkout in the repository root with Node 22+:
+
+```sh
+node infra/release-readiness.mjs
+```
+
+It reuses the existing exact checkout and committed-control-file verification and strict release state validation. Reports the verified Git commit and public asset SHA-256, gate IDs/states, all pending gates, draft notice and configured endpoint flags. It does not print gate evidence strings, account data or credentials. Exit 0 means a review-only report was successfully generated, not publication approval. Exit 1 means source/configuration refusal. Even an all-approved register returns deploymentAuthority NONE and externalApproval NOT_EVALUATED; actual build still requires the existing separate external exact source/tree approval and guarded production branch. Provider settings and live site are not evaluated. The existing review CI prints a compact LP_RELEASE_READINESS record before the expected blocked build; actual frozen audit/dry run and local browser checks still execute. No new workflow, dependency, gate, archive, provider access, or deployment action.
+
+## Current verified baseline and actual remaining work
+
+PR #116 main af119da375dffa6642b262db0c20e0fb6008b362, [run 47326273761](https://github.com/Rofikali/language-platform/actions/runs/47326273761), 397/397, public digest 3fbbc7116cced4c87c645a4f0c1dd9c85640b303f72f16a6f58d2e7f386a6070. Scope approved, nine pending, draft and disabled endpoint retained. No new source assets or repeat of completed IMGENGINE shared work. Codex is not a product-release prerequisite.
+
+Use one consolidated owner response for the remaining shared facts: current Billable Usage period/amount and no paid additions, actual provider access/settings/retention/location, actual remaining support routing/access/retention limitations, and competent shared legal disposition including applicable CERT-In duties and feasible record handling. Do not ask again for historical operator identity, account plan, retention selection or completed synthetic cases. Language Platform-specific final bilingual wording/equivalence, rights/security residual risk disposition and any unverified physical compatibility limitations still need actual acceptance. After these are resolved, integrate accepted final notice bytes, update cache/integrity, verify exact final candidate and obtain separate exact commit/tree and target authorization. Hosted checks and withdrawal verification follow authorized first exposure. No invented PASS or release state change. This report is a diagnostic, not a new prerequisite or reason to delay otherwise authorized work.

@@ -88,10 +88,14 @@ export async function verifyCheckout(){
  return {commit,tree:digest(JSON.stringify(PUBLIC_FILES.map(p=>byPath.get(p))))};
 }
 // Draft notice content cannot be published even with matching approval variables.
-export function assertNoDraftNotice(html){
- assert.ok(!/data-release-notice-status\s*=\s*["']draft["']/i.test(html)&&!html.includes('PRE-LAUNCH DRAFT — NOT APPROVED FOR PUBLICATION'),'Publication blocked: draft public notice');
+export function hasDraftNotice(html){
+ return /data-release-notice-status\s*=\s*["']draft["']/i.test(html)||html.includes('PRE-LAUNCH DRAFT — NOT APPROVED FOR PUBLICATION');
 }
-export async function approvedCheckout(env=process.env){
+export function assertNoDraftNotice(html){
+ assert.ok(!hasDraftNotice(html),'Publication blocked: draft public notice');
+}
+// Shared exact-source inspection; no authorization or deployment side effects.
+export async function readReleaseCheckout(){
  const identity=await verifyCheckout();
  for(const path of ['docs','docs/releases','docs/releases/free','infra','infra/cloudflare-toolchain'])await assertRegularDirectory(path);
  await assertNoLocalOverrides();
@@ -108,6 +112,10 @@ export async function approvedCheckout(env=process.env){
  }
  const register=JSON.parse(verified.get(files[1]).toString('utf8'));
  const config=JSON.parse(verified.get(files[0]).toString('utf8'));
+ return {identity,register,config};
+}
+export async function approvedCheckout(env=process.env){
+ const {identity,register,config}=await readReleaseCheckout();
  assertApprovedBuild({register,config,...identity,env});
  assertNoDraftNotice(await readFile('public/index.html','utf8'));
  return identity;
