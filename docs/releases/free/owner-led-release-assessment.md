@@ -1,5 +1,8 @@
 # Current Free release policy — owner-led assessment
 
+## Focused final publication assessment (ADR-0117)
+ADR-0117: final focused release assessment: exact public inventory/source inspection, verified no bindings and frozen audit; distinguish browser asset distribution from build-only tooling. CERT-In FAQ Q7/Q25 differentiates personal citizens and covered professional/commercial entities; Q35/Q37 clarify location and activity-specific records. No presumed exemption, legal clearance or new release gate. No repeat billing or Codex work. [Assessment and narrow remaining actions](focused-final-assessment-2026-12-05.md).
+
 ## Bilingual notice policy approved in principle (ADR-0091; 2026-12-03)
 Owner expressly approved Privacy, Terms and Support policies in principle, including Assamese and English. [Decision and remaining facts](owner-notice-policy-2026-12-03.md) records the exact statement. PR #93 merged e29b751264fe09e3ef18db4383b6432ce35920bf, main CI 47110123421 passed. v27 candidate integrates consolidated English wording and AI-assisted Assamese equivalent in native same-page disclosures; no new public files or dependencies, no navigation away from unsaved text, draft marker and deployment refusal retained. Preserve v1/v2 and prior satisfactory owner tests as historical evidence. Repeat affected notice/asset/cache/CI checks only. Final native equivalence, operational provider/support facts, legal/rights/security disposition and exact source/manifest approval pending. No gate approved by policy alone; no deployment or account/mailbox change. Both CI checks required.
 

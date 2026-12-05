@@ -1,5 +1,8 @@
 # Engineering skills and reusable workflows
 
+## Focused final publication assessment (ADR-0117)
+ADR-0117: final focused release assessment: exact public inventory/source inspection, verified no bindings and frozen audit; distinguish browser asset distribution from build-only tooling. CERT-In FAQ Q7/Q25 differentiates personal citizens and covered professional/commercial entities; Q35/Q37 clarify location and activity-specific records. No presumed exemption, legal clearance or new release gate. No repeat billing or Codex work. [Assessment and narrow remaining actions](docs/releases/free/focused-final-assessment-2026-12-05.md).
+
 ## Billing evidence collection (ADR-0116)
 ADR-0116: owner supplies Current Month / Month to date screenshot with Download data explicitly returning No data available for download. Complete baseline billing evidence collection with limitations; no numerical zero balance or all-product inspection inferred. No repeat screenshot/API permission request. Free-only preparation may continue; exact launch and legal/operational acceptance remain separate. [Account evidence](docs/releases/free/cloudflare-account-evidence-2026-12-05.md).
 

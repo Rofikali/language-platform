@@ -226,3 +226,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0115 Cloudflare follow-up evidence](0115-cloudflare-followup-evidence.md)
 
 - [0116 Billing evidence collection completion](0116-billing-evidence-completion.md)
+
+- [0117 Focused final release assessment](0117-focused-final-release-assessment.md)

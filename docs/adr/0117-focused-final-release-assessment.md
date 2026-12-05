@@ -1,0 +1,4 @@
+# ADR-0117 — Narrow final release assessment
+
+ADR-0117: final focused release assessment: exact public inventory/source inspection, verified no bindings and frozen audit; distinguish browser asset distribution from build-only tooling. CERT-In FAQ Q7/Q25 differentiates personal citizens and covered professional/commercial entities; Q35/Q37 clarify location and activity-specific records. No presumed exemption, legal clearance or new release gate. No repeat billing or Codex work. 
+Actual 18 public asset source inspection, prior immutable manifest delta and verified main CI; no release-gate promotion or change in public bytes. Official CERT-In FAQ Q7/Q25/Q35/Q37 and Directions read together; no legal clearance inferred. [Review](../releases/free/focused-final-assessment-2026-12-05.md). Preserve no additional spend, no deployment, no account or mailbox mutation. Both CI checks required.
