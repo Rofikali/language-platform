@@ -1,5 +1,8 @@
 # Cloudflare Free through GitHub — gated release plan
 
+## Follow-up account review (ADR-0115)
+ADR-0115: reconcile follow-up owner-provided Cloudflare AI report with screenshots. Existing Worker architecture, no bindings/Git, RUM, build-limit status, and MFA enforcement supplied; billing permission denied, actual retention and restricted resource categories unknown. Do not repeat completed checks or request elevated credentials. No release gate or deployment change. See [account evidence](../releases/free/cloudflare-account-evidence-2026-12-05.md).
+
 ## Current account observations (ADR-0114; 2026-12-05)
 ADR-0114: owner supplies fresh Cloudflare dashboard screenshots and read-only account report. Record sanitized dated sub-observations, no numeric zero-charge or zero-HTTP-traffic claim; effective logging, actual retention and legal assessment remain open. Do not repeat supplied checks or expose private account details. No gate promotion or deployment. [Current evidence and focused remaining checks](../releases/free/cloudflare-account-evidence-2026-12-05.md). This supersedes stale account-observation requests, not historical records or mandatory acceptance.
 

@@ -33,8 +33,8 @@
     "customRoutes": 0,
     "customDomains": 0,
     "workersDevOnlyReported": true,
-    "bindingsVerified": false,
-    "gitIntegrationVerified": false,
+    "bindingsVerified": true,
+    "gitIntegrationVerified": true,
     "invocationWindowDays": 7,
     "invocationDatasetRows": 0,
     "allHttpTrafficVerified": false
@@ -45,7 +45,7 @@
     "accepted": true,
     "userMfaEnabled": true,
     "pendingInvitations": 0,
-    "accountWideMfaEnforcement": null,
+    "accountWideMfaEnforcement": false,
     "tokenScopesVerified": false
   },
   "observability": {
@@ -71,5 +71,100 @@
     "publicationAuthority": false,
     "accountMutation": false,
     "privateIdentifiersRetained": false
+  },
+  "additionalReadOnlyReport": {
+    "receivedDate": "2026-12-05",
+    "source": "OWNER_SUPPLIED_CLOUDFLARE_AI_REPORT",
+    "billing": {
+      "permission": "DENIED",
+      "subscriptionEndpointStatus": 403,
+      "actualCharges": null,
+      "exactPeriod": null
+    },
+    "existingWorker": {
+      "moduleFetchHandler": true,
+      "compatibilityDate": "2026-11-26",
+      "usageModel": "standard",
+      "placement": "default",
+      "workersDevEnabled": true,
+      "previewUrlsEnabled": false,
+      "staticAssetsEnabled": true,
+      "serveDirectly": true,
+      "basePath": "/",
+      "htmlHandling": "auto-trailing-slash",
+      "notFoundHandling": "404-page",
+      "runWorkerFirst": false,
+      "restrictiveHeadersReported": true,
+      "noindexReported": true,
+      "bindingCount": 0,
+      "githubConnected": false,
+      "buildTriggerCount": 0,
+      "deployHookCount": 0,
+      "buildConfigStatus": 404,
+      "deploymentMethod": "dashboard upload",
+      "versionCount": 1,
+      "deploymentCount": 1,
+      "trafficAllocationPercent": 100,
+      "cronTriggerCount": 0
+    },
+    "observability": {
+      "explicitConfiguration": null,
+      "effectiveLogsEnabled": null,
+      "effectiveTracesEnabled": null,
+      "otelDestinations": 0,
+      "customerMetadataBoundaryConfigured": false,
+      "actualStorageLocation": null,
+      "actualRetentionDays": null,
+      "legacyLogsRetentionDays": 3,
+      "legacyLogsEventsPerDay": 200000,
+      "publishedCurrentStandardRetentionDays": 7,
+      "pricingTransition": "2026-12-01"
+    },
+    "analytics": {
+      "webAnalyticsSites": 0,
+      "zones": 0
+    },
+    "builds": {
+      "limitReached": false,
+      "reportedRefreshDate": "2026-12-31",
+      "documentedFreeMonthlyMinutes": 3000,
+      "consumedMinutes": null,
+      "remainingMinutes": null
+    },
+    "access": {
+      "accountWideMfaEnforcement": false
+    },
+    "resourceInventory": {
+      "reportedZero": [
+        "D1",
+        "KV",
+        "Queues",
+        "AI Gateway",
+        "Workflows",
+        "Durable Objects",
+        "Pages",
+        "zones"
+      ],
+      "permissionDenied": [
+        "R2",
+        "Images",
+        "Stream",
+        "Load Balancing",
+        "Registrar",
+        "Vectorize",
+        "Hyperdrive",
+        "subscriptions"
+      ],
+      "greenComputeEnabled": false
+    },
+    "limitations": {
+      "noActualChargesEstablished": true,
+      "noAllTrafficClaim": true,
+      "noAccountWideBuildConsumptionClaim": true,
+      "noEffectiveDefaultLoggingClaim": true,
+      "noCompletePaidResourceInventory": true,
+      "legalClearance": false,
+      "deploymentAuthority": false
+    }
   }
 }
