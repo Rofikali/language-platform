@@ -1,0 +1,13 @@
+# Final static notice preparation — 6 December 2026
+
+Owner directs "i will handle email make it pass and go ahead". Owner handles correspondence; email send permission was declined, no sent email or regulator response established. Prior complete A–F owner answers are authoritative: operating capacity uncertain, no legal clarification, approved bilingual wording and support obligations, conditional public launch. No declaration of exemption.
+
+Baseline main 139de3d98ef3edbf29ac598e7952cb8e58b721bc, [CI](https://github.com/Rofikali/language-platform/actions/runs/47643637823) 404/404 successful, public asset digest cb726e47ab9b952eb45cc3327b011da7b5dfcf3345080e8c0c94d24b9d83d0f2.
+
+## Separate content readiness from deployment
+All eight owner-reviewed bilingual content blocks match the historical v3 review copy byte-for-byte. The notice section is marked accepted and the internal draft status banner removed. Historical review copy remains draft evidence. No policy paragraph, effective-date convention or operational promise changed. Cache v28→v29, integrity regenerated and previous changed-file digests matched before update. No new assets or runtime dependencies.
+
+The prior integration test incorrectly couples approved wording to overall release authorization. Replace it with explicit owner wording-decision verification, draft/accepted state consistency and a regression demonstrating accepted notice content cannot authorize an otherwise unapproved release even with matching synthetic exact-source variables. Keep generic draft refusal, resource restrictions and bilingual byte matching. No change to production guard, register authorization, endpoint, build policy, or provider. NOT_AUTHORIZED remains controlling; workers_dev=false and previews disabled. The manifest/readiness report remains REVIEW_ONLY_NOT_DEPLOYABLE. The final non-draft asset candidate may now be verified without implying legal clearance or publication. Source gate remains pending until exact final source acceptance and clean CI. Five gates approved, five pending; material legal/hosting/security requirements and separate exact-source owner authorization retained.
+
+## Stop and continuation
+No further notice edits or routine documentation PRs unless defects or new evidence. Owner handles CERT-In correspondence; record actual answer and required controls before activation. If a change to notices is required, obtain competent review and regenerate integrity. Verify exact candidate manifest, final source acceptance, actual provider settings and obligations before production enablement; no bypass, paid services, deployment or release tag. Hosted checks must precede stable release.

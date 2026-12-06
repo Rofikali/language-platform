@@ -1,5 +1,8 @@
 # Publication readiness report — shared Free release adaptation
 
+## Final static notice preparation (ADR-0122)
+[Evidence](final-static-notices-2026-12-06.md): accepted wording preserved, draft banner removed, cache v29. Content readiness is not deployment authorization; register NOT_AUTHORIZED, endpoint disabled, five pending gates. Owner handles correspondence; no clearance inferred. No deployment.
+
 ## Final owner acceptance (ADR-0121)
 [Evidence](final-owner-acceptance-2026-12-06.md): explicit bilingual and bounded support acceptance; owner-approved policies, security commitments and Free Git deployment plan. Five gates approved; unresolved operating capacity/legal obligations and exact activation remain conditional. Cache v28, approved content preserved; no deployment.
 
