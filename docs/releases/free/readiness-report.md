@@ -1,5 +1,8 @@
 # Publication readiness report — shared Free release adaptation
 
+## Final notice transition (ADR-0119)
+[Evidence](final-transition-2026-12-06.md): active GitHub ruleset verified; fix permanent-draft test assumption with validated release-state matrix. No actual notice/endpoint/gate change. Final legal/operational acceptance and exact source approval remain required.
+
 ## Targeted provider and support evidence (ADR-0118)
 [Current evidence](provider-support-evidence-2026-12-06.md): routine provider capability investigation complete; synthetic self-intake/reply and manual label verified. No legal clearance, gate promotion or deployment. Resolve remaining actual obligations, final notices and exact approval; protect branches before authorized production connection. No repeat billing/provider or Codex prerequisite.
 
