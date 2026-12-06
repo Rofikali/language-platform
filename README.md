@@ -1,5 +1,8 @@
 # Language Platform | অসমীয়া লিখন
 
+## Individual operator acceptance (ADR-0120)
+[Evidence](docs/releases/free/individual-operator-2026-12-06.md): owner declares responsible individual and requests launch; limited devices and public rights accepted, no legal exemption or exact approval inferred. Reassess changed final bytes; remaining material obligations and seven gates retained. No deployment.
+
 ## Final notice transition (ADR-0119)
 [Evidence](docs/releases/free/final-transition-2026-12-06.md): active GitHub ruleset verified; fix permanent-draft test assumption with validated release-state matrix. No actual notice/endpoint/gate change. Final legal/operational acceptance and exact source approval remain required.
 
