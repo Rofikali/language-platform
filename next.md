@@ -1,5 +1,8 @@
 # Roadmap and next decision
 
+## Targeted provider and support evidence (ADR-0118)
+[Current evidence](docs/releases/free/provider-support-evidence-2026-12-06.md): routine provider capability investigation complete; synthetic self-intake/reply and manual label verified. No legal clearance, gate promotion or deployment. Resolve remaining actual obligations, final notices and exact approval; protect branches before authorized production connection. No repeat billing/provider or Codex prerequisite.
+
 ## Focused final publication assessment (ADR-0117)
 ADR-0117: final focused release assessment: exact public inventory/source inspection, verified no bindings and frozen audit; distinguish browser asset distribution from build-only tooling. CERT-In FAQ Q7/Q25 differentiates personal citizens and covered professional/commercial entities; Q35/Q37 clarify location and activity-specific records. No presumed exemption, legal clearance or new release gate. No repeat billing or Codex work. [Assessment and narrow remaining actions](docs/releases/free/focused-final-assessment-2026-12-05.md).
 

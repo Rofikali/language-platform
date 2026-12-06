@@ -228,3 +228,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0116 Billing evidence collection completion](0116-billing-evidence-completion.md)
 
 - [0117 Focused final release assessment](0117-focused-final-release-assessment.md)
+
+- [0118 Targeted provider and support evidence](0118-provider-support-evidence.md)

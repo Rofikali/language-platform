@@ -1,5 +1,8 @@
 # Engineering operating contract
 
+## Targeted provider and support evidence (ADR-0118)
+[Current evidence](docs/releases/free/provider-support-evidence-2026-12-06.md): routine provider capability investigation complete; synthetic self-intake/reply and manual label verified. No legal clearance, gate promotion or deployment. Resolve remaining actual obligations, final notices and exact approval; protect branches before authorized production connection. No repeat billing/provider or Codex prerequisite.
+
 ## Current engineering checkpoint (ADR-0107–0109)
 Read [combined foundation](docs/engineering/final-independent-batch.md) and [historical replay](docs/engineering/historical-lifecycle-replay.md). ENG-04 accepted; ENG-05 live Codex deferred. Both PR checks mandatory; push-only expected skip and duplicate run refusal retained. Historical checkpoints do not grant dispatch, acceptance, spend, schedule or release. Continue eligible independent work within actual session limits; no arbitrary PR cap. [Session blockers](docs/engineering/session-continuation.md) distinguish genuine stop conditions from completed PRs. Prioritize [Free publication](docs/releases/free/publication-final-review-2026-12-04.md); reuse [shared operator evidence](docs/releases/free/shared-operator-evidence-2026-12-04.md), separate from deferred Codex; preserve all gates. [Final focused assessment](docs/releases/free/focused-final-assessment-2026-12-05.md); [account evidence](docs/releases/free/cloudflare-account-evidence-2026-12-05.md).
 
