@@ -232,3 +232,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0118 Targeted provider and support evidence](0118-provider-support-evidence.md)
 
 - [0119 Final notice transition](0119-final-notice-transition.md)
+
+- [0120 Individual operator and bounded acceptance](0120-individual-operator-acceptance.md)

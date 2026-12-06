@@ -1,5 +1,8 @@
 # Threat model
 
+## Individual operator acceptance (ADR-0120)
+[Evidence](../releases/free/individual-operator-2026-12-06.md): owner declares responsible individual and requests launch; limited devices and public rights accepted, no legal exemption or exact approval inferred. Reassess changed final bytes; remaining material obligations and seven gates retained. No deployment.
+
 ## Targeted provider and support evidence (ADR-0118)
 [Current evidence](../releases/free/provider-support-evidence-2026-12-06.md): routine provider capability investigation complete; synthetic self-intake/reply and manual label verified. No legal clearance, gate promotion or deployment. Resolve remaining actual obligations, final notices and exact approval; protect branches before authorized production connection. No repeat billing/provider or Codex prerequisite.
 
