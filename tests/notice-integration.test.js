@@ -38,3 +38,15 @@ test('native notice disclosures match review wording and avoid active resources'
  const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
  assertNoticeState(html,register,config);
 });
+
+test('owner-approved wording and support record retain conditional publication',async()=>{
+ const {answers}=JSON.parse(await readFile('docs/releases/free/final-owner-acceptance-2026-12-06.json','utf8'));
+ const html=await readFile('public/index.html','utf8');
+ assert.equal(answers.notices.finalWordingApproved,true);assert.equal(answers.notices.assameseMeaningSatisfied,true);
+ assert.equal(answers.support.onlyAuthorizedPerson,true);assert.equal(answers.support.monthlyReviewAnd12MonthRetention,true);
+ assert.equal(answers.operator.personalCapacity,'Not sure');assert.equal(answers.operator.commercialProfessionalActivity,'Not sure');assert.equal(answers.operator.legalAdviceOrOfficialClarification,'No');
+ assert.equal(answers.authorization.deployOnceObligationsAndExactSourceAcceptanceSatisfied,true);
+ const register=JSON.parse(await readFile('docs/releases/free/scope-register.json','utf8'));
+ for(const id of ['language','support'])assert.equal(register.gates.find(g=>g.id===id).state,'APPROVED');
+ if(register.authorization==='NOT_AUTHORIZED')assert.match(html,/The operator has approved the bilingual wording and policies/);
+});

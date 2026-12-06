@@ -1,5 +1,8 @@
 # Engineering skills and reusable workflows
 
+## Final owner acceptance (ADR-0121)
+[Evidence](docs/releases/free/final-owner-acceptance-2026-12-06.md): explicit bilingual and bounded support acceptance; owner-approved policies, security commitments and Free Git deployment plan. Five gates approved; unresolved operating capacity/legal obligations and exact activation remain conditional. Cache v28, approved content preserved; no deployment.
+
 ## Individual operator acceptance (ADR-0120)
 [Evidence](docs/releases/free/individual-operator-2026-12-06.md): owner declares responsible individual and requests launch; limited devices and public rights accepted, no legal exemption or exact approval inferred. Reassess changed final bytes; remaining material obligations and seven gates retained. No deployment.
 

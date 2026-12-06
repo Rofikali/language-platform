@@ -1,5 +1,8 @@
 # Cloudflare Free through GitHub — gated release plan
 
+## Final owner acceptance (ADR-0121)
+[Evidence](../releases/free/final-owner-acceptance-2026-12-06.md): explicit bilingual and bounded support acceptance; owner-approved policies, security commitments and Free Git deployment plan. Five gates approved; unresolved operating capacity/legal obligations and exact activation remain conditional. Cache v28, approved content preserved; no deployment.
+
 ## Targeted provider and support evidence (ADR-0118)
 [Current evidence](../releases/free/provider-support-evidence-2026-12-06.md): routine provider capability investigation complete; synthetic self-intake/reply and manual label verified. No legal clearance, gate promotion or deployment. Resolve remaining actual obligations, final notices and exact approval; protect branches before authorized production connection. No repeat billing/provider or Codex prerequisite.
 

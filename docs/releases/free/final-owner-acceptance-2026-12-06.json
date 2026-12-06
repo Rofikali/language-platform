@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "project": "Rofikali/language-platform",
+  "baseline": "584369a2d01957685f70044736215ecfc7639417",
+  "answers": {
+    "operator": {
+      "personalCapacity": "Not sure",
+      "commercialProfessionalActivity": "Not sure",
+      "monetization": "Possibly in the future",
+      "legalAdviceOrOfficialClarification": "No"
+    },
+    "notices": {
+      "finalWordingApproved": true,
+      "assameseMeaningSatisfied": true,
+      "publicPoliciesApproved": true,
+      "effectiveDate": "first approved public availability"
+    },
+    "support": {
+      "mailboxUnderControl": true,
+      "onlyAuthorizedPerson": true,
+      "monthlyReviewAnd12MonthRetention": true,
+      "privacyAndSecurityRequests": true
+    },
+    "security": {
+      "maintainMfa": true,
+      "secureRecordsAndApplicableRetention": true,
+      "investigateAndReportWithinApplicableDeadlines": true,
+      "withdrawOnSeriousIssue": true
+    },
+    "hosting": {
+      "workersFreeOnly": true,
+      "productionFreeGitIntegration": true,
+      "workersDevEndpoint": true,
+      "excludeAdsPaymentsAccountsAnalyticsAudio": true
+    },
+    "authorization": {
+      "prepareFinalSourceAndCi": true,
+      "deployOnceObligationsAndExactSourceAcceptanceSatisfied": true,
+      "stableTagAfterHostedVerification": true
+    },
+    "additionalInformation": "if anything missed by me should be documented for future currection"
+  }
+}
