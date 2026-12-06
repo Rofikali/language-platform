@@ -1,4 +1,7 @@
 # GitHub operations
+
+## Final notice transition (ADR-0119)
+[Evidence](../releases/free/final-transition-2026-12-06.md): active GitHub ruleset verified; fix permanent-draft test assumption with validated release-state matrix. No actual notice/endpoint/gate change. Final legal/operational acceptance and exact source approval remain required.
 Owner created public Rofikali/language-platform; retain visibility. Initial commit anchors main. Work via bounded branches/PRs, static-ci only. Review exact head, all expected checks, changed files and docs before merge; no bypass. Verify main and post-merge checks. Recommend main protection/ruleset requiring static-checks with no mandatory human reviewer if owner selects this policy; confirm actual GitHub settings separately. Never assume configured. No recurring autopilot or arbitrary PR cap. Manual go ahead continues AGENTS.md.
 
 Use pinned pnpm via Corepack; CI runs frozen install, tests, HTTP, Chromium, WASM benchmark, candidate and lockfile verification. Do not add unrelated native/compiler tests until scoped WASM work requires them. See ADR-0009.
