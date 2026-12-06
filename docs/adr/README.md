@@ -234,3 +234,5 @@ Record decisions with context, alternatives, consequences and validation. Supers
 - [0119 Final notice transition](0119-final-notice-transition.md)
 
 - [0120 Individual operator and bounded acceptance](0120-individual-operator-acceptance.md)
+
+- [0121 Final owner acceptance](0121-final-owner-acceptance.md)
